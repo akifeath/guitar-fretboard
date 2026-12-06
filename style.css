@@ -1522,7 +1522,6 @@ body.intro-running .home-foot { opacity: 0; transition: opacity .18s; }
    普通优先级已经足够 —— 因为淡入是 JS 写内联样式驱动的，
    内联样式本来就高于类选择器。 */
 body.intro-running .layout > .board-panel > *:not(.fretboard-wrap),
-body.intro-running .layout > .side,
 body.intro-running .layout .fretboard-wrap > .fb-bar {
   opacity: 0;
   transform: translateY(14px);
@@ -1536,7 +1535,6 @@ body.intro-running .layout .fretboard-wrap > .fb-bar {
        表现为块先"跳"到位再淡入，观感很怪
    两者都交给 home-intro.js 里的 WAAPI 显式驱动。 */
 body.intro-running.intro-blocks .layout > .board-panel > *:not(.fretboard-wrap),
-body.intro-running.intro-blocks .layout > .side,
 body.intro-running.intro-blocks .layout .fretboard-wrap > .fb-bar {
   pointer-events: auto;
 }
@@ -2579,34 +2577,6 @@ body.intro-running .home-guitar { animation: none; }
   box-shadow: inset 0 0 0 1px rgba(127, 200, 169, .5);
 }
 
-/* 横按按不响：四组手法 */
-.chord-tips {
-  border: 1px solid #453a2f;
-  border-radius: 12px;
-  background: rgba(30, 26, 22, .72);
-  padding: 10px 14px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #cbb9a4;
-}
-.chord-tips[hidden] { display: none !important; }
-.chord-tips > summary {
-  cursor: pointer;
-  font-weight: 700;
-  color: #f0dcc2;
-  letter-spacing: .5px;
-}
-.chord-tips .grp { margin-top: 10px; }
-.chord-tips .grp h4 {
-  margin: 0 0 3px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #dcb98b;
-}
-.chord-tips .grp p { margin: 0; }
-.chord-tips .grp ul { margin: 0; padding-left: 18px; }
-.chord-tips .grp li { margin: 2px 0; }
-
 /* ===================================================================
  *  和弦模式：f2n 自由输入
  * =================================================================== */
@@ -3237,6 +3207,10 @@ body.intro-running .home-guitar { animation: none; }
 .interval-actions {
   padding-top: 14px;
   border-top: 1px solid #ebe1d3;
+}
+@media (min-width: 721px) {
+  .chord-actions { gap: 7px; }
+  .chord-actions .btn { padding: 7px 11px; font-size: 13px; white-space: nowrap; }
 }
 .chord-ref {
   border-color: #d8bd96;
@@ -3877,7 +3851,7 @@ body.intro-running .home-guitar { animation: none; }
   .fb-bar { gap: 8px; padding: 0 2px 4px; }
   .fb-mode,
   .pos-hint { font-size: 11px; line-height: 1.35; }
-  .fretboard-svg { min-height: clamp(140px, 38vw, 168px); }
+  .fretboard-svg { min-height: clamp(112px, 31vw, 140px); }
 
   /* —— 主页：保留双列卡片，同时纳入安全区与明确按压反馈 —— */
   .opt-wrap { bottom: calc(82px + env(safe-area-inset-bottom)); }

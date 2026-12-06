@@ -371,7 +371,7 @@ function judgeA(chosen, correct) {
  *  11. \u73A9\u6CD5 B\uFF1A\u5408\u6CD5\u76EE\u6807\u679A\u4E3E\uFF08\u00A74.3 / \u00A78.3\uFF09
  *
  *  start:  { s, f }
- *  opts:   { intervalId, dir, mode, strings, maxFret }
+ *  opts:   { intervalId, dir, mode, strings, minFret, maxFret }
  *          mode = 'exact' | 'equiv'
  *          dir  = 'up' | 'down'
  *  \u8FD4\u56DE\u6309\u300C\u00A74.5 \u4E3B\u7B54\u6848\u89C4\u5219\u300D\u6392\u597D\u5E8F\u7684\u76EE\u6807\u6570\u7EC4\uFF08\u7B2C\u4E00\u4E2A\u5C31\u662F\u4E3B\u7B54\u6848\uFF09\u3002
@@ -383,7 +383,8 @@ function enumerateTargets(start, opts) {
   if (!it || !it.hasDir) return [];
   const strings = (Array.isArray(o.strings) && o.strings.length ? o.strings : STRING_ORDER)
     .map(Number).filter((n) => STRING_MIDI[n] !== undefined);
-  const maxFret = Number.isFinite(Number(o.maxFret)) ? Number(o.maxFret) : 12;
+  const maxFret = Number.isFinite(Number(o.maxFret)) ? clampNum(Number(o.maxFret), 0, MAX_FRET) : 12;
+  const minFret = Number.isFinite(Number(o.minFret)) ? clampNum(Number(o.minFret), 0, maxFret) : 0;
   const dir = o.dir === 'down' ? 'down' : 'up';
   const mode = o.mode === 'equiv' ? 'equiv' : 'exact';
   /* \u53EF\u9009\u97F3\u7EA7\u8FC7\u6EE4\uFF08\u97F3\u7A0B\u6A21\u5F0F\u81EA\u5DF1\u7684\u5347\u964D\u8C03\u5F00\u5173\uFF09\uFF1A\u8D77\u70B9\u4E0E\u76EE\u6807\u90FD\u5FC5\u987B\u5728\u96C6\u5408\u91CC\u3002
@@ -397,7 +398,7 @@ function enumerateTargets(start, opts) {
   const out = [];
   for (let i = 0; i < strings.length; i++) {
     const s = strings[i];
-    for (let f = 0; f <= maxFret; f++) {
+    for (let f = minFret; f <= maxFret; f++) {
       if (s === Number(start.s) && f === Number(start.f)) continue;
       const m = midiAt(s, f);
       if (pcs && pcs.indexOf(pitchClass(m)) < 0) continue;
@@ -500,18 +501,19 @@ function enumeratePairs(opts) {
   const set = normalizeSet(o.set, false);
   const strings = (Array.isArray(o.strings) && o.strings.length ? o.strings : STRING_ORDER)
     .map(Number).filter((n) => STRING_MIDI[n] !== undefined);
-  const maxFret = Number.isFinite(Number(o.maxFret)) ? Number(o.maxFret) : 12;
+  const maxFret = Number.isFinite(Number(o.maxFret)) ? clampNum(Number(o.maxFret), 0, MAX_FRET) : 12;
+  const minFret = Number.isFinite(Number(o.minFret)) ? clampNum(Number(o.minFret), 0, maxFret) : 0;
   /* \u53EF\u9009\u97F3\u7EA7\u8FC7\u6EE4\uFF08\u97F3\u7A0B\u6A21\u5F0F\u81EA\u5DF1\u7684\u5347\u964D\u8C03\u5F00\u5173\uFF09\uFF1A
      \u7ED9\u4E86 pcs \u5C31\u8981\u6C42\u4E24\u7AEF\u7684\u97F3\u7EA7\u90FD\u5728\u96C6\u5408\u91CC\uFF1B\u4E0D\u7ED9\uFF08\u65E7\u8C03\u7528\u70B9\u3001\u65E7\u6D4B\u8BD5\uFF09\u884C\u4E3A\u5B8C\u5168\u4E0D\u53D8\u3002 */
   const pcs = Array.isArray(o.pcs) && o.pcs.length ? o.pcs.map(Number) : null;
 
   const groups = {};
   for (let i = 0; i < strings.length; i++) {
-    for (let f1 = 0; f1 <= maxFret; f1++) {
+    for (let f1 = minFret; f1 <= maxFret; f1++) {
       const m1 = midiAt(strings[i], f1);
       if (pcs && pcs.indexOf(pitchClass(m1)) < 0) continue;
       for (let j = 0; j < strings.length; j++) {
-        for (let f2 = 0; f2 <= maxFret; f2++) {
+        for (let f2 = minFret; f2 <= maxFret; f2++) {
           if (i === j && f1 === f2) continue;
           const m2 = midiAt(strings[j], f2);
           if (pcs && pcs.indexOf(pitchClass(m2)) < 0) continue;
@@ -701,13 +703,13 @@ function fretZone(fret) {
   return 2;
 }
 
-/* \u9AD8\u628A\u4F4D\u52A0\u65F6\uFF08\u6CBF\u7528\u73B0\u6709\u6863\u4F4D\uFF1A+0 / +1.5 / +3\uFF0C\u6700\u7EC8 clamp \u5230 2..40\uFF09 */
+/* \u9AD8\u628A\u4F4D\u52A0\u65F6\uFF08\u6CBF\u7528\u73B0\u6709\u6863\u4F4D\uFF1A+0 / +1.5 / +3\uFF1B\u6ED1\u5757\u4E0A\u9650 60 \u79D2\uFF0C\u7559\u8DB3 +3 \u79D2\u7A7A\u95F4\uFF0C\u907F\u514D\u9AD8\u57FA\u51C6\u9650\u65F6\u53CD\u800C\u88AB\u94B3\u4F4E\uFF09 */
 const ZONE_SLACK = [0, 1.5, 3];
 
 function withFretSlack(base, fret) {
   const b = Number(base);
   if (!isFinite(b)) return b;
-  return clampNum(b + ZONE_SLACK[fretZone(fret)], 2, 40);
+  return clampNum(b + ZONE_SLACK[fretZone(fret)], 2, 65);
 }
 
 /* \u5BFC\u51FA\u8868 */

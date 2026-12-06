@@ -53,7 +53,7 @@
     posRange: '0-12',       // 1-5 | 0-12 | 0-15 | 0-21
     strings: [6, 5, 4, 3, 2, 1],
     mode: 'note',           // note | pos | chord
-    time: 10,               // \u6BCF\u9898\u9650\u65F6\uFF08\u79D2\uFF09\uFF1B'inf' = \u4E0D\u9650\u65F6
+    time: 15,               // \u6BCF\u9898\u9650\u65F6\uFF08\u79D2\uFF09\uFF1B'inf' = \u4E0D\u9650\u65F6
     timePerString: {},      // \u6BCF\u6839\u5F26\u5355\u72EC\u9650\u65F6\uFF08\u79D2\uFF09\uFF0C\u7F3A\u7701\u7528 time
     timePerFret: 'range',   // range\uFF1A\u7B54\u9898\u8303\u56F4\u5185\u7EDF\u4E00\u9650\u65F6\uFF1B'fret'\uFF1A0\u20133 \u54C1\u8F83\u5FEB\u30014\u20137 \u54C1\u4E2D\u7B49\u30018 \u54C1\u4EE5\u4E0A\u8F83\u6162
     startMode: 'manual',    // manual\uFF1A\u6253\u5F00\u9875\u9762\u540E\u70B9\u201C\u5F00\u59CB\u7EC3\u4E60\u201D\u624D\u8BA1\u65F6\uFF1Bauto\uFF1A\u51FA\u9898\u5373\u8BA1\u65F6\uFF08\u4EC5\u97F3\u540D\u6A21\u5F0F\uFF09
@@ -97,6 +97,17 @@
        B \u4E0B\u9ED8\u8BA4\u5173\u95ED \u2014\u2014 \u6BCF\u9898\u90FD\u8981\u7528\u6237\u81EA\u5DF1\u70B9\u4E00\u6B21\u300C\u5F00\u59CB\u300D\u3002 */
     posAutoStartOnNext: false, // \u70B9\u300C\u4E0B\u4E00\u9898\u300D\u540E\u662F\u5426\u76F4\u63A5\u5F00\u59CB\u4E0B\u4E00\u9898
     posAutoNextOnCorrect: false, // \u7B54\u5BF9\u540E\u662F\u5426\u81EA\u52A8\u8FDB\u5165\u4E0B\u4E00\u9898
+    /* \u627E\u4F4D\u7F6E\u6A21\u5F0F\u72EC\u7ACB\u5B57\u6BB5\uFF1A\u4E0E\u97F3\u540D\u6A21\u5F0F\u5F7B\u5E95\u9694\u79BB\uFF0C\u907F\u514D\u4E24\u8FB9\u4E92\u76F8\u5E72\u6270 */
+    posStrings: [6, 5, 4, 3, 2, 1],
+    posTime: 30,               // \u627E\u4F4D\u7F6E\u6A21\u5F0F\u9ED8\u8BA4 30 \u79D2\uFF08\u8981\u627E\u9F50\u5168\u90E8\u4F4D\u7F6E\uFF09\uFF1B'inf' = \u4E0D\u9650\u65F6
+    posTimePerString: {},      // \u627E\u4F4D\u7F6E\u73A9\u6CD5 A \u6309\u5F26\u5355\u72EC\u9650\u65F6
+    posSize: 10,               // \u627E\u4F4D\u7F6E\u73A9\u6CD5 A \u4E00\u8F6E\u9898\u91CF
+    posNovelty: 'mix',         // mix | new | familiar
+    posAutoSection: true,
+    posAutoPlay: true,
+    posPauseOnWrong: true,
+    posAccidental: 'sharp',    // sharp | flat
+    posAccSel: { nat: true, sharp: true, flat: true },
 
     /* \u2014\u2014 \u548C\u5F26\u6A21\u5F0F \u2014\u2014
        \u9898\u5E93\u5316\u6539\u9020\uFF08\u7B56\u5212\u4E66 \u00A73\u2013\u00A78\uFF09\uFF1A\u9898\u76EE\u4E0D\u518D\u7531\u5206\u6790\u5668\u5B9E\u65F6\u679A\u4E3E\uFF0C\u6539\u4E3A\u4ECE
@@ -112,21 +123,22 @@
       'm6', 'm7', 'm7b5', 'maj', 'maj7', 'min', 'mM7', 'sus2', 'sus4'],
     chordWidthBuild: 'standard',    // \u5DF2\u5E9F\u5F03\uFF1A\u5224\u5206\u6539\u4E3A\u9010\u5F26\u5168\u7B49\uFF0C\u4EC5\u4FDD\u7559\u5B57\u6BB5\u505A\u65E7\u5B58\u6863\u5F80\u8FD4
     chordWidthId: 'strict',         // \u5DF2\u5E9F\u5F03\uFF0C\u540C\u4E0A
-    chordTime: { n2f: 20, f2n: 12 },// \u4E24\u4E2A\u73A9\u6CD5\u7684\u9650\u65F6\uFF08\u79D2\uFF09\uFF0C\u72EC\u7ACB\u5B57\u6BB5
+    chordTime: { n2f: 45, f2n: 30 },// \u4E24\u4E2A\u73A9\u6CD5\u7684\u9650\u65F6\uFF08\u79D2\uFF09\uFF0C\u72EC\u7ACB\u5B57\u6BB5
+    chordTimeTarget: 'a',           // \u8BBE\u7F6E\u9762\u677F\u6B63\u5728\u7F16\u8F91\u54EA\u4E00\u6863\u548C\u5F26\u9650\u65F6\uFF1Aa | b
     chordDir: 'n2f',                // \u517C\u5BB9\u5B57\u6BB5\uFF0C\u7531 chordPlay \u6D3E\u751F\uFF08a\u2192n2f\uFF0Cb\u2192f2n\uFF09
     chordPlay: 'a',                 // a = \u770B\u540D\u5B57\u6446\u6307\u677F\uFF1Bb = \u770B\u6307\u677F\u9009\u540D\u5B57\uFF08\u7B56\u5212\u4E66 \u00A74.7\uFF09
     chordSize: 10,                  // \u4E00\u8F6E\u9898\u91CF
     chordStrings: [],               // \u53D1\u58F0\u5F26\u6570\u7B5B\u9009\uFF083/4/5/6\uFF09\uFF0C\u7A7A\u6570\u7EC4 = \u5168\u90E8
     chordPosition: 'all',           // all | low\uFF081\u20133 \u54C1\uFF09| mid\uFF084\u20137 \u54C1\uFF09| high\uFF088 \u54C1\u4EE5\u4E0A\uFF09
     chordTechnique: 'all',          // all | barre | open | none\uFF08\u4E09\u6001\u4E92\u65A5\uFF0C\u7B56\u5212\u4E66 \u00A73.6\uFF09
-    chordStyle: 'general',          // \u97F3\u4E50\u98CE\u683C\uFF1Ageneral/pop/rock/jazz/classical/other
+    chordStyle: 'general',          // \u97F3\u4E50\u98CE\u683C\uFF1Ageneral/pop/rock/jazz/classical
     chordAEffort: 'common',         // A \u73A9\u6CD5\u504F\u597D\uFF1Acommon \u5E38\u7528 | easy \u7701\u529B\u4F18\u5148
     chordWrongOnly: false,          // \u9898\u91CF\u6863\uFF1A\u53EA\u770B\u300C\u6211\u7684\u9519\u9898\u300D
     chordAnswer: 'choice',          // \u5DF2\u5E9F\u5F03\uFF1A\u81EA\u7531\u8F93\u5165\u5DF2\u79FB\u9664\uFF08\u7B56\u5212\u4E66\u65E0\u6B64\u73A9\u6CD5\uFF09
     chordStrum: 'strum',            // strum\uFF08\u5411\u4E0B 6\u21921\uFF09| strumUp\uFF08\u5411\u4E0A 1\u21926\uFF09| block\uFF08\u540C\u65F6\uFF09
-    chordPreview: 'reference',      // reference | off\uFF08\u53EA\u63A7\u5236\u51FA\u9898\u65F6\u7684\u81EA\u52A8\u64AD\u653E\uFF09
-    chordRevealPlay: 'wrongOnly',   // wrongOnly | always | off\uFF08\u7B54\u6848\u63ED\u6653\u540E\u7684\u64AD\u653E\uFF09
-    chordListenDuringAnswer: true,  // \u7B54\u9898\u4E2D\u662F\u5426\u5141\u8BB8\u624B\u52A8\u8BD5\u542C\u5F53\u524D\u6392\u5E03
+    chordPreview: 'reference',      // \u5DF2\u5E9F\u5F03\u517C\u5BB9\u5B57\u6BB5
+    chordRevealPlay: 'wrongOnly',   // \u5DF2\u5E9F\u5F03\u517C\u5BB9\u5B57\u6BB5
+    chordListenDuringAnswer: true,  // \u5DF2\u5E9F\u5F03\u517C\u5BB9\u5B57\u6BB5
     chordStartMode: 'manual',       // manual | auto\uFF08\u548C\u5F26\u81EA\u5DF1\u7684\u5F00\u59CB\u65B9\u5F0F\uFF0C\u4E0E\u97F3\u540D/\u627E\u4F4D\u7F6E\u4E92\u4E0D\u5F71\u54CD\uFF09
     chordAutoStartOnNext: true,     // \u70B9\u300C\u4E0B\u4E00\u9898\u300D\u540E\u662F\u5426\u76F4\u63A5\u5F00\u59CB\uFF08\u548C\u5F26\u81EA\u5DF1\u7684\u5F00\u5173\uFF09
     chordAutoNextOnCorrect: false,  // \u7B54\u5BF9\u540E\u81EA\u52A8\u4E0B\u4E00\u9898\uFF08\u548C\u5F26\u81EA\u5DF1\u7684\u5F00\u5173\uFF09
@@ -137,15 +149,15 @@
     chordASound: true,              // A\uFF1A\u4F5C\u7B54\u540E\u64AD\u4F60\u6446\u7684\u6392\u5E03
     chordAListen: true,             // A\uFF1A\u7B54\u9898\u4E2D\u5141\u8BB8\u8BD5\u542C
     chordAListenAnswer: true,       // A\uFF1A\u4EA4\u5377\u524D\u5141\u8BB8\u300C\u542C\u6B63\u786E\u7B54\u6848\u300D\uFF08\u9898\u5361\u4E0A\u7684 \uD83C\uDFA7 \u8BD5\u542C\u7B54\u6848\uFF09
-    chordAHint: 'second',           // A\uFF1Afirst \u7B2C\u4E00\u6B21\u9519\u5C31\u9010\u5F26\u8BF4 / second \u7B2C\u4E8C\u6B21\u624D\u8BF4 / off \u4E0D\u7ED9
+    chordAHint: 'second',           // A\uFF1Afirst \u7B2C\u4E00\u6B21\u9519\u5C31\u9010\u5F26\u8BF4 / second \u53EA\u62A5\u9519\u5F26 / off \u53EA\u62A5\u5BF9\u9519
+    chordAutoRevealAnswer: true,    // A\uFF1A\u7B54\u9519\u540E\u81EA\u52A8\u788E\u88C2\u7EA2\u661F\u5E76\u590D\u73B0\u8FDE\u7EBF\u6B63\u786E\u7B54\u6848\uFF08\u5173=\u624B\u52A8\u70B9\u300C\u63ED\u6653\u6307\u6CD5\u300D\uFF09
     chordAPreview: 'off',           // A\uFF1A\u51FA\u9898\u65F6\u81EA\u52A8\u64AD\u4E00\u904D\u53C2\u8003\u6392\u5E03\uFF08off | reference\uFF09
     chordBOptionCount: 4,           // B\uFF1A\u9009\u9879\u4E2A\u6570 3\u20136
     chordBDistractor: 'mixed',      // B\uFF1A\u5E72\u6270\u9879\u6765\u6E90 sameRoot | sameQuality | mixed
     chordBSound: true,              // B\uFF1A\u4F5C\u7B54\u540E\u64AD\u9898\u9762\u6392\u5E03
-    chordBReveal: 'wrongOnly',      // B\uFF1AwrongOnly | always | off
-    chordBHint: 'second',           // B\uFF1A\u9519\u4E24\u6B21\u540E\u6392\u9664\u4E00\u4E2A\u9519\u8BEF\u9009\u9879\uFF08second | off\uFF09
+    chordBReveal: 'always',         // B\uFF1Aalways\uFF08\u7B54\u5B8C\u63ED\u6653\u7B54\u6848\u4E0E\u89E3\u6790\uFF09| off\uFF08\u4EC5\u62A5\u5BF9\u9519\uFF09
+    chordBHint: 'off',              // B\uFF1Aoff\uFF08\u76F4\u63A5\u7ED3\u7B97\uFF0C\u4E0D\u6392\u9664\uFF09| first\uFF08\u7B2C\u4E00\u6B21\u9519\u6392\u9664\u4E00\u4E2A\u9519\u9879\u5E76\u91CD\u8BD5\uFF09
     chordBStrict: false,            // B\uFF1A\u53EA\u51FA\u300C\u5355\u4E00\u540D\u5B57\u300D\u7684\u9898\uFF084,968 / 5,828\uFF09
-    chordAutoBarreHint: true,       // \u542B\u6A2A\u6309\u7684\u9898\u7B54\u9519\u540E\u81EA\u52A8\u5C55\u5F00\u6A2A\u6309\u624B\u6CD5\u63D0\u793A\uFF08\u7B56\u5212\u4E66 \u00A77.2\uFF09
 
     /* \u2014\u2014 \u97F3\u7A0B\u6A21\u5F0F\uFF08\u89C4\u683C\uFF1AINTERVAL-MODE-PLAN v11\uFF1B\u5168\u90E8\u5B57\u6BB5\u72EC\u7ACB\uFF0C\u7EDD\u4E0D\u4E0E\u5176\u4ED6\u6A21\u5F0F\u5171\u7528\uFF09\u2014\u2014 */
     intervalPlay: 'a',                 // a = \u4E24\u70B9\u5224\u97F3\u7A0B\uFF1Bb = \u8D77\u70B9+\u97F3\u7A0B\u627E\u4F4D\u7F6E
@@ -158,8 +170,8 @@
     intervalEquiv: false,              // \u73A9\u6CD5 B\uFF1A\u5141\u8BB8\u8DE8\u516B\u5EA6\u5339\u914D\uFF08\u53EA\u5F71\u54CD B\uFF0CD1\uFF09
     intervalShowRootName: true,        // \u73A9\u6CD5 B\uFF1A\u663E\u793A\u8D77\u70B9\u97F3\u540D\uFF08D5\uFF09
     intervalClickSound: false,         // \u73A9\u6CD5 B\uFF1A\u70B9\u9009\u53D1\u58F0\uFF08\u9ED8\u8BA4\u5173\uFF0CD22\uFF09
-    intervalTimeA: 10,                 // \u73A9\u6CD5 A \u9650\u65F6\uFF08\u79D2\uFF09\uFF0C\u9ED8\u8BA4 10
-    intervalTimeB: 15,                 // \u73A9\u6CD5 B \u9650\u65F6\uFF08\u79D2\uFF09\uFF0C\u9ED8\u8BA4 15
+    intervalTimeA: 20,                 // \u73A9\u6CD5 A \u9650\u65F6\uFF08\u79D2\uFF09\uFF0C\u9ED8\u8BA4 20
+    intervalTimeB: 30,                 // \u73A9\u6CD5 B \u9650\u65F6\uFF08\u79D2\uFF09\uFF0C\u9ED8\u8BA4 30
     intervalTimeTarget: 'a',           // \u8BBE\u7F6E\u9762\u677F\u6B63\u5728\u7F16\u8F91\u54EA\u4E00\u6863\u9650\u65F6\uFF1Aa | b
     intervalPerFret: false,            // \u9AD8\u628A\u4F4D\u52A0\u65F6\u5F00\u5173\uFF08D27\uFF0C\u72EC\u7ACB\u4E8E timePerFret\uFF09
     intervalSize: 10,                  // \u4E00\u8F6E\u9898\u91CF 5\u201350\uFF08D36\uFF09
@@ -175,9 +187,9 @@
     intervalAccSel: { nat: true, sharp: true, flat: true },
   };
 
-  // \u9057\u5FD8\u66F2\u7EBF\u95F4\u9694\uFF08\u5206\u949F\uFF09\uFF1A\u7B54\u5BF9\u4E00\u6B21\u5347\u4E00\u7EA7\uFF1B1 = \u7B54\u9519\u540E\u7684\u201C\u91CD\u5B66\u201D
+  // \u9057\u5FD8\u66F2\u7EBF\u95F4\u9694\uFF08\u5206\u949F\uFF09\uFF1A\u7B54\u5BF9\u4E00\u6B21\u5347\u4E00\u7EA7\uFF081\u20138\uFF09\uFF1B0 = \u7B54\u9519\u540E\u7684\u201C\u91CD\u5B66\u4E2D\u201D\uFF08\u4ECE\u672A\u7EC3\u8FC7\u7684\u5361\u7247\u5355\u72EC\u5224\u4E3A\u201C\u672A\u63A5\u89E6\u201D\uFF09
   const SRS_INTERVALS = [2, 10, 60 * 24, 60 * 72, 60 * 24 * 7, 60 * 24 * 15, 60 * 24 * 30, 60 * 24 * 60];
-  const LEVEL_LABEL = ['\u672A\u63A5\u89E6', '\u91CD\u5B66\u4E2D', '\u521D\u5B66', '\u719F\u6089', '\u826F\u597D', '\u7A33\u56FA', '\u7CBE\u901A', '\u5927\u5E08'];
+  const LEVEL_LABEL = ['\u91CD\u5B66\u4E2D', '\u521D\u5B66', '\u5DE9\u56FA', '\u719F\u6089', '\u826F\u597D', '\u7A33\u56FA', '\u719F\u7EC3', '\u7CBE\u901A', '\u5927\u5E08'];
 
   /* ---------------------------------------------------------------
    *  \u6BCF\u9898\u9650\u65F6\uFF1A\u6309\u201C\u5F26 + \u54C1\u533A\u201D\u51B3\u5B9A
@@ -195,17 +207,69 @@
      \u6240\u4EE5 pos \u4E0B\u76F4\u63A5\u8DF3\u8FC7 timePerFret \u7684\u52A0\u65F6\uFF08\u4E0D\u662F\u9690\u85CF UI\uFF0C\u662F\u4ECE\u903B\u8F91\u4E0A\u5173\u6389\uFF0C
      \u8001\u5B58\u6863\u91CC timePerFret:'fret' \u4E5F\u4E0D\u4F1A\u5077\u5077\u751F\u6548\uFF09\u3002
      \u97F3\u7A0B\u6A21\u5F0F\u8D70\u81EA\u5DF1\u7684 intervalLimitFor / intervalPerFret\uFF0C\u5B8C\u5168\u4E0D\u53D7\u5F71\u54CD\u3002 */
+  function timeFor(mode) {
+    const m = mode || store.settings.mode;
+    const raw = m === 'pos' ? store.settings.posTime : store.settings.time;
+    if (raw === 'inf' || raw === Infinity) return 'inf';
+    const n = Number(raw);
+    return isFinite(n) && n > 0 ? clamp(n, 3, 60) : (m === 'pos' ? 30 : 15);
+  }
+  function timePerStringFor(mode) {
+    const m = mode || store.settings.mode;
+    const key = m === 'pos' ? 'posTimePerString' : 'timePerString';
+    if (!store.settings[key] || typeof store.settings[key] !== 'object') store.settings[key] = {};
+    return store.settings[key];
+  }
+  function stringsFor(mode) {
+    const m = mode || store.settings.mode;
+    const arr = m === 'pos' ? store.settings.posStrings : store.settings.strings;
+    return Array.isArray(arr) ? arr : DEFAULT_SETTINGS.strings.slice();
+  }
+  function sizeFor(mode) {
+    const m = mode || store.settings.mode;
+    const raw = m === 'pos' ? store.settings.posSize : store.settings.size;
+    return clamp(Number(raw) || 10, 5, 30);
+  }
+  function noveltyFor(mode) {
+    const m = mode || store.settings.mode;
+    const v = m === 'pos' ? store.settings.posNovelty : store.settings.novelty;
+    return (v === 'new' || v === 'familiar') ? v : 'mix';
+  }
+  function autoSectionFor(mode) {
+    const m = mode || store.settings.mode;
+    return (m === 'pos' ? store.settings.posAutoSection : store.settings.autoSection) !== false;
+  }
+  function autoPlayFor(mode) {
+    const m = mode || store.settings.mode;
+    return (m === 'pos' ? store.settings.posAutoPlay : store.settings.autoPlay) !== false;
+  }
+  function pauseOnWrongFor(mode) {
+    const m = mode || store.settings.mode;
+    return (m === 'pos' ? store.settings.posPauseOnWrong : store.settings.pauseOnWrong) !== false;
+  }
+  function rangeLabel(r) {
+    const parts = String(r || '0-12').split('-');
+    const a = Number(parts[0]);
+    const b = Number(parts[1]);
+    if (isFinite(a) && isFinite(b)) return a + '\u2013' + b + ' \u54C1';
+    return '0\u201312 \u54C1';
+  }
+
   function timeLimitFor(s, f) {
     const st = store.settings;
+    const mode = st.mode === 'pos' ? 'pos' : 'note';
+    const curTime = timeFor(mode);
     // \u65E0\u9650\u65F6\u957F\uFF08\u5012\u8BA1\u65F6\u9009\u9879\u4E4B\u4E00\uFF09\uFF1A\u6C38\u8FDC\u4E0D\u8D85\u65F6
-    if (st.time === 'inf') return Infinity;
+    if (curTime === 'inf') return Infinity;
     /* \u627E\u4F4D\u7F6E\u73A9\u6CD5 B\uFF1A\u4E00\u9898\u626B\u6574\u5757\u6307\u677F\uFF0C\u6CA1\u6709\u300C\u67D0\u4E00\u6839\u5F26\u300D\u53EF\u8C08\uFF0C
        \u6309\u5F26\u9650\u65F6\u4E5F\u5C31\u6CA1\u6709\u5BF9\u8C61\uFF08\u8001\u5B58\u6863\u91CC\u914D\u8FC7\u7684\u503C\u540C\u6837\u4E0D\u751F\u6548\uFF09\u3002 */
-    const posB = st.mode === 'pos' && st.posPlay !== 'a';
-    const perString = !posB && st.timePerString && st.timePerString[s];
-    const base = perString ? Number(perString) : Number(st.time) || 10;
-    if (st.mode === 'pos') return base;
-    if (st.timePerFret === 'fret') return clamp(base + ZONE_SLACK[fretZone(f)], 2, 40);
+    const posB = mode === 'pos' && st.posPlay !== 'a';
+    const tps = timePerStringFor(mode);
+    const perString = !posB && tps && tps[s];
+    const base = perString ? Number(perString) : Number(curTime) || (mode === 'pos' ? 20 : 10);
+    if (mode === 'pos') return base;
+    /* \u6ED1\u5757\u4E0A\u9650 60 \u79D2 + \u9AD8\u628A\u4F4D\u52A0\u65F6\u6700\u591A +3 \u79D2 = 63 \u79D2\uFF0C\u4E0A\u9650\u653E\u5BBD\u81F3 65 \u907F\u514D\u9AD8\u57FA\u51C6\u9650\u65F6\u88AB\u53CD\u6263 */
+    if (st.timePerFret === 'fret') return clamp(base + ZONE_SLACK[fretZone(f)], 2, 65);
     return base;
   }
   // \u5269\u4F59\u65F6\u95F4 / \u6BD4\u4F8B\uFF08\u65E0\u9650\u65F6\u957F\u8FD4\u56DE Infinity / 1\uFF09
@@ -229,12 +293,17 @@
   const nowMs = () => Date.now();
   const pcOf = (midi) => ((midi % 12) + 12) % 12;
 
-  /* \u97F3\u540D\u5199\u6CD5\uFF1A\u9898\u76EE\u201C\u53EA\u51FA\u5347\u53F7\u201D\u65F6\u56FA\u5B9A\u5199 \u266F\uFF0C\u201C\u53EA\u51FA\u964D\u53F7\u201D\u65F6\u56FA\u5B9A\u5199 \u266D\uFF1B\u6DF7\u5408\u6A21\u5F0F\u6309\u7528\u6237\u504F\u597D */
+  /* \u97F3\u540D\u5199\u6CD5\uFF1A\u9898\u76EE\u201C\u53EA\u51FA\u5347\u53F7\u201D\u65F6\u56FA\u5B9A\u5199 \u266F\uFF0C\u201C\u53EA\u51FA\u964D\u53F7\u201D\u65F6\u56FA\u5B9A\u5199 \u266D\uFF1B\u6DF7\u5408\u6A21\u5F0F\u6309\u5F53\u524D\u6A21\u5F0F\u7684\u7528\u6237\u504F\u597D */
+  function accidentalPrefFor(mode) {
+    const m = mode || store.settings.mode;
+    const v = m === 'pos' ? store.settings.posAccidental : store.settings.accidental;
+    return v === 'flat' ? 'flat' : 'sharp';
+  }
   function displayAccidental() {
     const sel = accSel();
     if (!sel.flat && sel.sharp) return 'sharp';
     if (sel.flat && !sel.sharp) return 'flat';
-    return store.settings.accidental;
+    return accidentalPrefFor(store.settings.mode);
   }
   function noteName(pc) {
     const n = SEMI[pc];
@@ -265,28 +334,33 @@
     return noteNameSharp(pc);
   }
   const NATURAL_PCS = [0, 2, 4, 5, 7, 9, 11];
+  const ACCIDENTAL_PCS = [1, 3, 6, 8, 10];   // \u5168\u90E8 5 \u4E2A\u53D8\u5316\u97F3\u7EA7\uFF1AC\u266F/D\u266D, D\u266F/E\u266D, F\u266F/G\u266D, G\u266F/A\u266D, A\u266F/B\u266D
 
-  // \u5F53\u524D\u201C\u9898\u76EE\u5347\u964D\u8C03\u201D\u7684\u9009\u62E9\uFF08\u591A\u9009\uFF09\uFF1A{ nat, sharp, flat }\uFF0C\u81F3\u5C11\u4FDD\u7559\u4E00\u9879
-  function accSel() {
+  // \u5F53\u524D\u201C\u9898\u76EE\u5347\u964D\u8C03\u201D\u7684\u9009\u62E9\uFF08\u591A\u9009\uFF09\uFF1A{ nat, sharp, flat }\uFF0C\u6309\u97F3\u540D/\u627E\u4F4D\u7F6E\u72EC\u7ACB\u4FDD\u5B58\uFF0C\u81F3\u5C11\u4FDD\u7559\u4E00\u9879
+  function accSelFor(mode) {
     const s = store.settings;
-    if (!s.accSel) s.accSel = { nat: true, sharp: true, flat: true };
-    return s.accSel;
+    const key = mode === 'pos' ? 'posAccSel' : 'accSel';
+    if (!s[key] || typeof s[key] !== 'object') s[key] = { nat: true, sharp: true, flat: true };
+    return s[key];
   }
-  // \u5F53\u524D\u9898\u76EE\u8BBE\u7F6E\u4E0B\u5141\u8BB8\u51FA\u73B0\u7684\u97F3\u7EA7\u96C6\u5408\uFF08\u81EA\u7136\u97F3 / \u5347\u53F7 / \u964D\u53F7\u4EFB\u610F\u7EC4\u5408\uFF09
+  function accSel() {
+    return accSelFor(store.settings.mode === 'pos' ? 'pos' : 'note');
+  }
+  // \u5F53\u524D\u9898\u76EE\u8BBE\u7F6E\u4E0B\u5141\u8BB8\u51FA\u73B0\u7684\u97F3\u7EA7\u96C6\u5408\uFF08\u81EA\u7136\u97F3 / \u5347\u53F7 / \u964D\u53F7\u4EFB\u610F\u7EC4\u5408\uFF0C\u5305\u542B\u5168\u90E8 5 \u4E2A\u53D8\u5316\u97F3\uFF09
   function allowedPcs() {
     const sel = accSel();
     const out = [];
     if (sel.nat) NATURAL_PCS.forEach((p) => out.push(p));
-    if (sel.sharp) [1, 6, 10].forEach((p) => { if (out.indexOf(p) < 0) out.push(p); });
-    if (sel.flat) [3, 8, 10].forEach((p) => { if (out.indexOf(p) < 0) out.push(p); });   // A\u266F / B\u266D \u540C\u97F3\uFF0C\u53EA\u7B97\u4E00\u6B21
+    if (sel.sharp || sel.flat) ACCIDENTAL_PCS.forEach((p) => { if (out.indexOf(p) < 0) out.push(p); });
+    if (!out.length) NATURAL_PCS.forEach((p) => out.push(p));
     return out.sort((a, b) => a - b);
   }
   // \u7531\u65E7\u8BBE\u7F6E / \u8C03\u8BD5\u6761\u6309\u94AE\u751F\u6210\u591A\u9009\u7EC4\u5408
   function accSelFromMode(mode) {
     if (mode === 'natural') return { nat: true, sharp: false, flat: false };
-    if (mode === 'sharp') return { nat: true, sharp: true, flat: false };
-    if (mode === 'flat') return { nat: true, sharp: false, flat: true };
-    if (mode === 'sharpflat') return { nat: true, sharp: true, flat: true };   // \u5347\u53F7 + \u964D\u53F7\u90FD\u51FA\u73B0
+    if (mode === 'sharp') return { nat: false, sharp: true, flat: false };
+    if (mode === 'flat') return { nat: false, sharp: false, flat: true };
+    if (mode === 'sharpflat') return { nat: false, sharp: true, flat: true };   // \u4EC5\u5347\u964D\u97F3\uFF08\u4E0D\u542B\u81EA\u7136\u97F3\uFF09
     return { nat: true, sharp: true, flat: true };
   }
   function accModeName() {
@@ -318,15 +392,13 @@
     if (parts.length === 3) return '\u266F\u266D \u5168\u90E8';
     return parts.join(' + ') || '\u81EA\u7136\u97F3';
   }
-  /* \u97F3\u7A0B\u51FA\u9898\u5141\u8BB8\u7684\u97F3\u7EA7\u96C6\u5408\u3002\u4E0E allowedPcs() \u540C\u4E00\u5957\u97F3\u7EA7\u5B9A\u4E49\uFF0C\u4F46\u8BFB\u7684\u662F\u97F3\u7A0B\u81EA\u5DF1\u7684\u5F00\u5173\u3002
-     \u6CE8\u610F\uFF1A\u4E09\u9879\u5168\u5173\u65F6\u9000\u56DE\u81EA\u7136\u97F3\uFF08\u4E0E\u97F3\u540D\u6A21\u5F0F\u300C\u4E24\u4E2A\u5F00\u5173\u90FD\u5173\u6389 = \u53EA\u51FA\u81EA\u7136\u97F3\u300D\u4E00\u81F4\uFF09\uFF0C
-     \u7EDD\u4E0D\u8FD4\u56DE\u7A7A\u6570\u7EC4 \u2014\u2014 \u7A7A\u96C6\u5408\u4F1A\u8BA9\u6574\u8F6E\u65E0\u9898\u53EF\u51FA\u3002 */
+  /* \u97F3\u7A0B\u51FA\u9898\u5141\u8BB8\u7684\u97F3\u7EA7\u96C6\u5408\u3002\u4E0E allowedPcs() \u540C\u4E00\u5957\u97F3\u7EA7\u5B9A\u4E49\uFF08\u8986\u76D6\u5168\u90E8 5 \u4E2A\u53D8\u5316\u97F3\uFF09\uFF0C\u8BFB\u97F3\u7A0B\u81EA\u5DF1\u7684\u5F00\u5173\u3002
+     \u4E09\u9879\u5168\u5173\u65F6\u9000\u56DE\u81EA\u7136\u97F3\uFF0C\u7EDD\u4E0D\u8FD4\u56DE\u7A7A\u6570\u7EC4\u3002 */
   function intervalAllowedPcs() {
     const sel = intervalAccSel();
     const out = [];
     if (sel.nat) NATURAL_PCS.forEach((p) => out.push(p));
-    if (sel.sharp) [1, 6, 10].forEach((p) => { if (out.indexOf(p) < 0) out.push(p); });
-    if (sel.flat) [3, 8, 10].forEach((p) => { if (out.indexOf(p) < 0) out.push(p); });   // A\u266F / B\u266D \u540C\u97F3\uFF0C\u53EA\u7B97\u4E00\u6B21
+    if (sel.sharp || sel.flat) ACCIDENTAL_PCS.forEach((p) => { if (out.indexOf(p) < 0) out.push(p); });
     if (!out.length) NATURAL_PCS.forEach((p) => out.push(p));
     return out.sort((a, b) => a - b);
   }
@@ -349,24 +421,27 @@
   }
 
   /* \u5728\u6307\u677F\u4E0A\u627E\u4E00\u4E2A\u300C\u97F3\u7EA7 = pc\u3001\u4E14\u4E0D\u662F correctCell\u300D\u7684\u683C\u5B50\uFF0C\u7528\u4E8E\u6807\u51FA\u7528\u6237\u7B54\u9519\u7684\u4F4D\u7F6E\u3002
-     \u4F18\u5148\u540C\u4E00\u6839\u5F26\uFF08\u7528\u6237\u591A\u534A\u662F\u542C\u9519\u5F26/\u770B\u9519\u4F4D\u7F6E\uFF09\uFF0C\u5426\u5219\u53D6\u6700\u8FD1\u7684\u5F26\u3002
-     \u8FD4\u56DE null \u8868\u793A\u627E\u4E0D\u5230\uFF08\u7406\u8BBA\u4E0A\u4E0D\u4F1A\uFF1A12 \u4E2A\u97F3\u7EA7\u5728 0\u201312 \u54C1\u5185\u90FD\u81F3\u5C11\u51FA\u73B0\u4E00\u6B21\uFF09\u3002 */
+     \u4F18\u5148\u843D\u5728\u5F53\u524D\u7B54\u9898\u533A\u95F4 [minF, maxF] \u5185\uFF08\u540C\u5F26\u4F18\u5148\uFF0C\u5176\u6B21\u6700\u8FD1\u7684\u5F26\u4E0E\u54C1\uFF09\uFF0C
+     \u786E\u4FDD 5\u201312 / 12\u201321 \u805A\u7126\u89C6\u89D2\u4E0B\u7EA2\u661F\u6C38\u8FDC\u53EF\u89C1\uFF1B\u82E5\u7A84\u533A\u95F4\u771F\u627E\u4E0D\u5230\u518D\u515C\u5E95\u626B 0..maxF\u3002 */
   function cellForPc(pc, correctCell) {
+    const minF = rangeFretMin();
     const maxF = rangeFretMax();
-    let best = null;
-    let bestScore = Infinity;
-    for (const st of STRINGS) {
-      for (let f = 0; f <= maxF; f++) {
-        if (pcOf(midiOf(st.n, f)) !== pc) continue;
-        if (correctCell && st.n === correctCell.s && f === correctCell.f) continue;
-        /* \u8BC4\u5206\uFF1A\u540C\u5F26\u4F18\u5148\uFF08\u6743\u91CD 0\uFF09\uFF0C\u7136\u540E\u6309\u5F26\u8DDD + \u54C1\u8DDD\u53D6\u6700\u8FD1 */
-        const ds = correctCell ? Math.abs(st.n - correctCell.s) : 0;
-        const df = correctCell ? Math.abs(f - correctCell.f) : 0;
-        const score = ds * 100 + df;
-        if (score < bestScore) { bestScore = score; best = { s: st.n, f: f }; }
+    const search = (lo, hi) => {
+      let best = null;
+      let bestScore = Infinity;
+      for (const st of STRINGS) {
+        for (let f = lo; f <= hi; f++) {
+          if (pcOf(midiOf(st.n, f)) !== pc) continue;
+          if (correctCell && st.n === correctCell.s && f === correctCell.f) continue;
+          const ds = correctCell ? Math.abs(st.n - correctCell.s) : 0;
+          const df = correctCell ? Math.abs(f - correctCell.f) : 0;
+          const score = ds * 100 + df;
+          if (score < bestScore) { bestScore = score; best = { s: st.n, f: f }; }
+        }
       }
-    }
-    return best;
+      return best;
+    };
+    return search(minF, maxF) || (minF > 0 ? search(0, maxF) : null);
   }
   function fmtClock(ts) {
     const d = new Date(ts);
@@ -498,6 +573,36 @@
         if (!store.settings.accSel) {
           store.settings.accSel = accSelFromMode(store.settings.accidentalMode || 'both');
         }
+        store.settings.accSel = normalizeAccSel(store.settings.accSel);
+        /* \u8FC1\u79FB\uFF1A\u627E\u4F4D\u7F6E\u72EC\u7ACB\u5B57\u6BB5\uFF08\u65E7\u5B58\u6863\u65E0\u8FD9\u4E9B\u952E\u65F6\uFF0C\u7EE7\u627F\u65E7\u5171\u4EAB\u503C\uFF0C\u4FDD\u8BC1\u5347\u7EA7\u5E73\u6ED1\uFF09 */
+        const rawSet = raw.settings || {};
+        const hasRaw = (k) => Object.prototype.hasOwnProperty.call(rawSet, k);
+        if (!hasRaw('posStrings')) store.settings.posStrings = (Array.isArray(rawSet.strings) && rawSet.strings.length) ? rawSet.strings.slice() : DEFAULT_SETTINGS.posStrings.slice();
+        if (!Array.isArray(store.settings.posStrings) || !store.settings.posStrings.length) {
+          store.settings.posStrings = DEFAULT_SETTINGS.posStrings.slice();
+        }
+        if (!hasRaw('posTime') && hasRaw('time')) store.settings.posTime = rawSet.time;
+        if (!hasRaw('posTimePerString') && rawSet.timePerString && typeof rawSet.timePerString === 'object') {
+          store.settings.posTimePerString = Object.assign({}, rawSet.timePerString);
+        }
+        if (!store.settings.posTimePerString || typeof store.settings.posTimePerString !== 'object') {
+          store.settings.posTimePerString = {};
+        }
+        if (!hasRaw('posSize') && hasRaw('size')) store.settings.posSize = rawSet.size;
+        if (!hasRaw('posNovelty') && hasRaw('novelty')) store.settings.posNovelty = rawSet.novelty;
+        if (!hasRaw('posAutoSection') && hasRaw('autoSection')) store.settings.posAutoSection = rawSet.autoSection !== false;
+        if (!hasRaw('posAutoPlay') && hasRaw('autoPlay')) store.settings.posAutoPlay = rawSet.autoPlay !== false;
+        if (!hasRaw('posPauseOnWrong') && hasRaw('pauseOnWrong')) store.settings.posPauseOnWrong = rawSet.pauseOnWrong !== false;
+        if (!hasRaw('posAccidental') && hasRaw('accidental')) store.settings.posAccidental = rawSet.accidental === 'flat' ? 'flat' : 'sharp';
+        if (!hasRaw('posAccSel')) store.settings.posAccSel = normalizeAccSel(store.settings.accSel);
+        else store.settings.posAccSel = normalizeAccSel(store.settings.posAccSel);
+        /* \u8FC1\u79FB\uFF1A\u548C\u5F26\u7CBE\u7B80\u540E\u7684\u679A\u4E3E\u503C\u517C\u5BB9 */
+        if (store.settings.chordBReveal === 'wrongOnly') store.settings.chordBReveal = 'always';
+        if (store.settings.chordBReveal !== 'off') store.settings.chordBReveal = 'always';
+        if (store.settings.chordBHint === 'second') store.settings.chordBHint = 'off';
+        if (store.settings.chordBHint !== 'first') store.settings.chordBHint = 'off';
+        if (store.settings.chordStyle === 'other') store.settings.chordStyle = 'general';
+        if (store.settings.chordTimeTarget !== 'b') store.settings.chordTimeTarget = 'a';
         /* \u97F3\u7A0B\u6A21\u5F0F\u81EA\u5DF1\u7684\u5347\u964D\u8C03\u5F00\u5173\uFF1A\u65E7\u5B58\u6863\u6CA1\u6709\u8FD9\u4E2A\u5B57\u6BB5 \u2192 \u9ED8\u8BA4\u4E09\u9879\u5168\u5F00\uFF0C
            \u7B49\u4E8E\u4FDD\u6301\u5347\u7EA7\u524D\u300C\u5168\u97F3\u7EA7\u300D\u7684\u51FA\u9898\u8303\u56F4\uFF08\u4E0D\u6539\u884C\u4E3A\uFF09\u3002\u810F\u503C\u53EA\u505A\u5E03\u5C14\u5F52\u4E00\u3002 */
         store.settings.intervalAccSel = normalizeAccSel(store.settings.intervalAccSel);
@@ -526,8 +631,8 @@
           n2f: chordTimeOf(store.settings, 'n2f'),
           f2n: chordTimeOf(store.settings, 'f2n'),
         };
-        store.settings.intervalTimeA = intervalTimeOf(store.settings.intervalTimeA, 10);
-        store.settings.intervalTimeB = intervalTimeOf(store.settings.intervalTimeB, 15);
+        store.settings.intervalTimeA = intervalTimeOf(store.settings.intervalTimeA, 20);
+        store.settings.intervalTimeB = intervalTimeOf(store.settings.intervalTimeB, 30);
         if (!Array.isArray(store.settings.strings) || !store.settings.strings.length) {
           store.settings.strings = DEFAULT_SETTINGS.strings.slice();
         }
@@ -660,6 +765,112 @@
     round.snapshot = freezeSnapshot(round.queue || [], 'note');
     round.streak = 0; round.bestStreak = 0; round.results = []; round.lastKey = null;
     flushSave();
+  }
+
+  /* \u7EDF\u4E00\u7684\u300C\u6E05\u7A7A\u5F53\u524D\u6A21\u5F0F\u672C\u8F6E\u8BB0\u5F55\u300D\uFF1A\u56DB\u4E2A\u6A21\u5F0F\u53E3\u5F84\u4E00\u81F4\uFF0C\u53EA\u6E05\u672C\u8F6E\u6210\u7EE9/\u8FDE\u5BF9/\u5B8C\u6210\u8BA1\u6570\uFF0C\u4E0D\u52A8\u5361\u7247\u4E0E\u5386\u53F2 */
+  function resetModeRound(mode) {
+    const m = (mode === 'pos' || mode === 'chord' || mode === 'interval') ? mode : 'note';
+    if (m === 'chord') {
+      chordRound.results = [];
+      chordRound.streak = 0;
+      chordRound.bestStreak = 0;
+      modeStatOf('chord').streak = 0;
+      if (chordRound.snapshot) chordRound.snapshot.done.clear();
+      flushSave();
+      return;
+    }
+    if (m === 'interval') {
+      intervalRound.results = [];
+      intervalRound.streak = 0;
+      intervalRound.bestStreak = 0;
+      modeStatOf('interval').streak = 0;
+      if (intervalRound.snapshot) intervalRound.snapshot.done.clear();
+      flushSave();
+      return;
+    }
+    if (m === 'pos') {
+      round.results = [];
+      round.streak = 0;
+      round.bestStreak = 0;
+      modeStatOf('pos').streak = 0;
+      store.posBStats.done = 0;
+      store.posBStats.full = 0;
+      store.posBStats.streak = 0;
+      store.posBStats.bestCombo = 0;
+      store.posBStats.last = null;
+      if (round.snapshot) round.snapshot.done.clear();
+      flushSave();
+      return;
+    }
+    round.results = [];
+    round.streak = 0;
+    round.bestStreak = 0;
+    modeStatOf('note').streak = 0;
+    if (round.snapshot) round.snapshot.done.clear();
+    flushSave();
+  }
+
+  /* \u56DB\u4E2A\u6A21\u5F0F\u5404\u81EA\u7684\u8BBE\u7F6E\u952E\u767D\u540D\u5355\uFF1A\u6062\u590D\u9ED8\u8BA4\u8BBE\u7F6E\u65F6\u53EA\u8FD8\u539F\u5F53\u524D\u6A21\u5F0F\u81EA\u5DF1\u7684\u952E\uFF0C\u7EDD\u4E0D\u6CE2\u53CA\u5176\u5B83\u6A21\u5F0F\u4E0E\u5B66\u4E60\u6570\u636E */
+  const MODE_SETTINGS_KEYS = {
+    note: [
+      'noteRange', 'strings', 'time', 'timePerString', 'timePerFret',
+      'startMode', 'size', 'accidental', 'accidentalMode', 'accSel',
+      'optionCount', 'pauseOnWrong', 'autoStartOnNext', 'autoNextOnCorrect',
+      'autoPlay', 'noteMuted', 'noteVolume', 'novelty', 'autoSection',
+    ],
+    pos: [
+      'posRange', 'posPlay', 'posStartMode', 'posAutoStartOnNext', 'posAutoNextOnCorrect',
+      'posStrings', 'posTime', 'posTimePerString', 'posSize', 'posNovelty',
+      'posAutoSection', 'posAutoPlay', 'posPauseOnWrong', 'posAccidental', 'posAccSel',
+      'posClickSound', 'posFreeClick', 'posShowAllNames', 'posMuted', 'posVolume',
+    ],
+    chord: [
+      'chordRange', 'chordRoots', 'chordQualities', 'chordTime', 'chordTimeTarget',
+      'chordDir', 'chordPlay', 'chordSize', 'chordStrings', 'chordPosition',
+      'chordTechnique', 'chordStyle', 'chordAEffort', 'chordWrongOnly', 'chordStrum',
+      'chordPreview', 'chordRevealPlay', 'chordListenDuringAnswer',
+      'chordStartMode', 'chordAutoStartOnNext', 'chordAutoNextOnCorrect',
+      'chordAccidental', 'chordNameLang', 'chordClickSound',
+      'chordASound', 'chordAListen', 'chordAListenAnswer', 'chordAHint',
+      'chordAutoRevealAnswer', 'chordAPreview',
+      'chordBOptionCount', 'chordBDistractor', 'chordBSound', 'chordBReveal',
+      'chordBHint', 'chordBStrict', 'chordMuted', 'chordVolume',
+    ],
+    interval: [
+      'intervalPlay', 'intervalRange', 'intervalStrings', 'intervalSetA', 'intervalSetB',
+      'intervalOptionCount', 'intervalDirB', 'intervalEquiv', 'intervalShowRootName',
+      'intervalClickSound', 'intervalTimeA', 'intervalTimeB', 'intervalTimeTarget',
+      'intervalPerFret', 'intervalSize', 'intervalStartMode',
+      'intervalAutoNextOnCorrect', 'intervalAutoStartNext', 'intervalNovelty',
+      'intervalAutoSection', 'intervalPreview', 'intervalListenDuringAnswer',
+      'intervalAccidental', 'intervalAccSel', 'intervalMuted', 'intervalVolume',
+    ],
+  };
+
+  /* \u6062\u590D\u5F53\u524D\u6A21\u5F0F\u7684\u9ED8\u8BA4\u8BBE\u7F6E\uFF08\u4E0D\u52A8\u5B66\u4E60\u8BB0\u5F55\u3001\u5361\u7247\u3001\u7EDF\u8BA1\uFF0C\u4E5F\u4E0D\u52A8\u5176\u5B83\u4E09\u4E2A\u6A21\u5F0F\u7684\u8BBE\u7F6E\uFF09 */
+  function resetModeSettings(mode) {
+    const m = MODE_SETTINGS_KEYS[mode] ? mode : (MODE_SETTINGS_KEYS[store.settings.mode] ? store.settings.mode : 'note');
+    MODE_SETTINGS_KEYS[m].forEach((k) => {
+      const def = DEFAULT_SETTINGS[k];
+      store.settings[k] = (def !== null && typeof def === 'object')
+        ? JSON.parse(JSON.stringify(def))
+        : def;
+    });
+    if (m === 'chord') chordPoolCache = { key: '', list: [] };
+    if (m === 'interval') {
+      intervalAPoolCache = { key: '', list: [] };
+      intervalBPoolCache = { key: '', list: [] };
+      setIntervalGuardNote('');
+    }
+    syncLegacyRange();
+    syncLegacySound();
+    if (audio && typeof audio.applyModeGain === 'function') audio.applyModeGain();
+    flushSave();
+    syncSettingsUI();
+    applySettingsScope();
+    if (store.settings.mode === m) applySettingsChange(true);
+    refreshHome();
+    return m;
   }
 
   /* \u300C\u91CD\u7F6E\u5168\u90E8\u6570\u636E\u300D= \u5B66\u4E60\u8BB0\u5F55 + \u8BBE\u7F6E\u4E00\u8D77\u56DE\u9ED8\u8BA4\uFF08\u4E3B\u9875\u53F3\u4E0B\u89D2\u90A3\u4E2A\u5165\u53E3\uFF09\u3002
@@ -986,11 +1197,25 @@
     return fixed;
   }
 
-  /* \u548C\u5F26\u6A21\u5F0F\u8303\u56F4 \u2192 \u6700\u5927\u54C1\u6570 */
+  /* \u548C\u5F26\u6A21\u5F0F\u8303\u56F4 \u2192 \u6700\u5C0F/\u6700\u5927\u54C1\u6570\uFF08\u652F\u6301 5-12 \u5C01\u95ED\u628A\u4F4D\uFF09 */
+  function chordRangeFretMin() {
+    const r = String(store.settings.chordRange || '0-12');
+    const a = Number(r.split('-')[0]);
+    return isFinite(a) ? clamp(a, 0, 12) : 0;
+  }
+
   function chordRangeFretMax() {
-    const r = String(store.settings.chordRange || '0-5');
+    const r = String(store.settings.chordRange || '0-12');
     const n = Number(r.split('-')[1]);
-    return isFinite(n) ? clamp(n, 1, 21) : 5;
+    return isFinite(n) ? clamp(n, 1, 21) : 12;
+  }
+
+  function chordRowInRange(r) {
+    const minF = chordRangeFretMin();
+    const maxF = chordRangeFretMax();
+    if (r.maxF > maxF) return false;
+    if (minF > 0 && (r.isOpen || r.minF < minF)) return false;
+    return true;
   }
 
   /* =================================================================
@@ -1193,26 +1418,26 @@
   }
 
   /* -------------------- \u97F3\u4E50\u98CE\u683C\uFF08\u7B56\u5212\u4E66 \u00A73.8\uFF09 -------------------- */
-  const CHORD_STYLE_ORDER = ['general', 'pop', 'rock', 'jazz', 'classical', 'other'];
+  const CHORD_STYLE_ORDER = ['general', 'pop', 'rock', 'jazz', 'classical'];
   const CHORD_STYLE_NAME = {
-    general: '\u901A\u7528', pop: '\u6D41\u884C', rock: '\u6447\u6EDA', jazz: '\u7235\u58EB', classical: '\u53E4\u5178', other: '\u5176\u4ED6'
+    general: '\u901A\u7528', pop: '\u6D41\u884C', rock: '\u6447\u6EDA', jazz: '\u7235\u58EB', classical: '\u53E4\u5178'
   };
   /* \u4E8C\u503C\u79FB\u9664\uFF1A\u53EA\u4FDD\u7559\u300C\u8BED\u6599\u660E\u786E\u4E3A\u96F6\u300D\u7684\u4E24\u6761\u3002\u987A\u5E8F\u662F\u300C\u5148\u79FB\u9664\u3001\u518D\u4E58\u6743\u91CD\u300D\u3002 */
   const CHORD_STYLE_REMOVE = { rock: ['9'], jazz: ['5'] };
-  /* \u516D\u9884\u8BBE\u6743\u91CD\uFF1A[\u901A\u7528, \u6D41\u884C, \u6447\u6EDA, \u7235\u58EB, \u53E4\u5178, \u5176\u4ED6]\uFF1B\u8868\u5916\u7684 6 \u79CD\u65E0\u8BED\u6599\u8D28\u91CF\u6052 1.0 */
+  /* \u4E94\u9884\u8BBE\u6743\u91CD\uFF1A[\u901A\u7528, \u6D41\u884C, \u6447\u6EDA, \u7235\u58EB, \u53E4\u5178]\uFF1B\u8868\u5916\u7684 6 \u79CD\u65E0\u8BED\u6599\u8D28\u91CF\u6052 1.0 */
   const CHORD_STYLE_W = {
-    maj: [1, 1.2, 1.5, 0.7, 1.2, 1],
-    min: [1, 1.2, 1.3, 0.8, 1.1, 1],
-    7: [1, 1.1, 0.7, 2.2, 1, 1],
-    m7: [1, 1.1, 0.6, 1.8, 0.8, 1],
-    maj7: [1, 0.9, 0.5, 1.5, 1.2, 1],
-    m7b5: [1, 0.6, 0.3, 1.4, 0.6, 1],
-    dim7: [1, 0.6, 0.3, 1.2, 1, 1],
-    dim: [1, 0.6, 0.4, 0.8, 1.3, 1],
-    aug: [1, 0.5, 0.3, 0.9, 0.7, 1],
-    5: [1, 0.9, 1.7, 0.15, 0.3, 1],
-    sus2: [1, 1, 0.6, 0.9, 0.5, 1],
-    sus4: [1, 1, 0.6, 0.9, 0.5, 1]
+    maj: [1, 1.2, 1.5, 0.7, 1.2],
+    min: [1, 1.2, 1.3, 0.8, 1.1],
+    7: [1, 1.1, 0.7, 2.2, 1],
+    m7: [1, 1.1, 0.6, 1.8, 0.8],
+    maj7: [1, 0.9, 0.5, 1.5, 1.2],
+    m7b5: [1, 0.6, 0.3, 1.4, 0.6],
+    dim7: [1, 0.6, 0.3, 1.2, 1],
+    dim: [1, 0.6, 0.4, 0.8, 1.3],
+    aug: [1, 0.5, 0.3, 0.9, 0.7],
+    5: [1, 0.9, 1.7, 0.15, 0.3],
+    sus2: [1, 1, 0.6, 0.9, 0.5],
+    sus4: [1, 1, 0.6, 0.9, 0.5]
   };
 
   function chordStyleCol(style) {
@@ -1284,7 +1509,7 @@
       if (chordRowTechnique(r) !== s.chordTechnique) return false;
     }
     if (skip !== 'wrong' && s.chordWrongOnly && !chordRowWrong(r)) return false;
-    if (r.maxF > chordRangeFretMax()) return false;
+    if (!chordRowInRange(r)) return false;
     if (chordPlayMode() === 'a') {
       if (s.chordAEffort === 'easy' && !r.best) return false;
     } else {
@@ -1363,7 +1588,7 @@
     const rows = bankRows();
     const inRange = [];
     for (let i = 0; i < rows.length; i += 1) {
-      if (rows[i].maxF <= chordRangeFretMax()) inRange.push(rows[i]);
+      if (chordRowInRange(rows[i])) inRange.push(rows[i]);
     }
     out.total = inRange.length;
 
@@ -1428,15 +1653,15 @@
     if (!bankData()) return '\u548C\u5F26\u9898\u5E93\u672A\u8F7D\u5165\uFF08chord-bank-data.js \u6CA1\u52A0\u8F7D\u6210\u529F\uFF09\u3002';
     const s = store.settings;
     const all = bankRows();
-    const inRange = all.filter((r) => r.maxF <= chordRangeFretMax());
+    const inRange = all.filter((r) => chordRowInRange(r));
     if (!inRange.length) {
-      return '0\u2013' + chordRangeFretMax() + ' \u54C1\u5185\u6CA1\u6709\u9898\u5E93\u91CC\u7684\u4EFB\u4F55\u6307\u6CD5\u3002\u8BF7\u628A\u8303\u56F4\u653E\u5BBD\u5230 0\u201312 \u54C1\u3002';
+      return rangeLabel(s.chordRange || '0-12') + '\u5185\u6CA1\u6709\u9898\u5E93\u91CC\u7684\u4EFB\u4F55\u6307\u6CD5\u3002\u8BF7\u628A\u8303\u56F4\u653E\u5BBD\u5230 0\u201312 \u54C1\u3002';
     }
-    /* \u5148\u67E5\u300C\u6574\u6761\u8F74\u90FD\u7A7A\u7740\u300D\uFF1A\u8FD9\u7C7B\u7A7A\u96C6\u7684\u771F\u6B63\u539F\u56E0\u5C31\u662F\u90A3\u4E00\u8F74\uFF0C\u8BF4\u522B\u7684\u90FD\u662F\u8BEF\u5BFC */
+    /* \u5148\u67E5\u300C\u6574\u6761\u8F74\u90FD\u7A7A\u7740\u300D\uFF1A\u8FD9\u7C7B\u7A7A\u96C6\u7684\u771F\u6B63\u539F\u56E0\u5C31\u662F\u90A3\u4E00\u8F74\uFF0C\u8BF4\u522B\u7684\u90FD\u662F\u8BEF\u5BFC\u3002
+       \u6CE8\u610F chordStrings \u7684\u7A7A\u6570\u7EC4\u8BED\u4E49\u662F\u300C\u5168\u90E8\u5F26\u6570\u300D\uFF08\u89C1 defaultSettings\uFF09\uFF0C\u4E0D\u662F\u300C0 \u5F26\u300D\u3002 */
     const empties = [
       [Array.isArray(s.chordQualities) ? s.chordQualities : [], '\u548C\u5F26\u8D28\u91CF', '\u4E00\u4E2A\u8D28\u91CF\u90FD\u6CA1\u9009'],
-      [Array.isArray(s.chordRoots) ? s.chordRoots : [], '\u6839\u97F3', '\u4E00\u4E2A\u6839\u97F3\u90FD\u6CA1\u9009'],
-      [Array.isArray(s.chordStrings) ? s.chordStrings : [], '\u53D1\u58F0\u5F26\u6570', '\u4E00\u4E2A\u5F26\u6570\u90FD\u6CA1\u9009']
+      [Array.isArray(s.chordRoots) ? s.chordRoots : [], '\u6839\u97F3', '\u4E00\u4E2A\u6839\u97F3\u90FD\u6CA1\u9009']
     ];
     for (let i = 0; i < empties.length; i += 1) {
       if (!empties[i][0].length) {
@@ -1454,8 +1679,9 @@
     for (let i = 0; i < axes.length; i += 1) {
       const axis = axes[i][0];
       const label = axes[i][1];
-      if (inRange.some((r) => chordRowMatch(r, s, axis))) continue;
-      return label + ' \u8FD9\u4E00\u9879\u628A\u9898\u5168\u6392\u9664\u4E86\u3002\u70B9\u300C\u56DE\u5230\u5168\u90E8\u300D\u6216\u653E\u5BBD\u8FD9\u4E00\u9879\u3002';
+      if (inRange.some((r) => chordRowMatch(r, s, axis))) {
+        return label + ' \u8FD9\u4E00\u9879\u628A\u9898\u5168\u6392\u9664\u4E86\u3002\u70B9\u300C\u56DE\u5230\u5168\u90E8\u300D\u6216\u653E\u5BBD\u8FD9\u4E00\u9879\u3002';
+      }
     }
     const mode = chordPlayMode();
     if (mode === 'b') {
@@ -1561,10 +1787,9 @@
         this.dry.connect(send);
         send.connect(this.reverb);
 
-        // \u6CDB\u97F3\u5C42\uFF1A\u8865\u8DB3\u9AD8\u628A\u4F4D\uFF08\u5347\u8C03\u540E\uFF09\u7F3A\u5931\u7684\u9AD8\u9891\u6CDB\u97F3\uFF0C\u8BA9\u62E8\u5F26\u97F3\u66F4\u771F\u5B9E
+        // \u6CDB\u97F3\u5C42\uFF1A\u8865\u8DB3\u9AD8\u628A\u4F4D\uFF08\u5347\u8C03\u540E\uFF09\u7F3A\u5931\u7684\u9AD8\u9891\u6CDB\u97F3\uFF0C\u8BA9\u62E8\u5F26\u97F3\u66F4\u771F\u5B9E\uFF08\u4EC5\u7531\u5347\u516B\u5EA6\u6CDB\u97F3\u652F\u8DEF\u63A5\u5165\uFF09
         this.harmonic = this.ctx.createGain();
         this.harmonic.gain.value = 0.12;
-        this.dry.connect(this.harmonic);
         this.harmonic.connect(this.master);
 
         // \u5148\u52A0\u8F7D\u6700\u5E38\u7528\u7684\u4E2D\u97F3\u533A\uFF0C\u8BA9\u7B2C\u4E00\u58F0\u5C3D\u5FEB\u80FD\u54CD\uFF1B\u5176\u4F59\u653E\u5728\u540E\u53F0\u52A0\u8F7D
@@ -1773,7 +1998,7 @@
         // \u91C7\u6837\u8FD8\u6CA1\u52A0\u8F7D\u5B8C\u65F6\uFF0C\u5148\u8BB0\u4E0B\u6765\uFF0C\u52A0\u8F7D\u5B8C\u6210\u540E\u8865\u653E
         const ctxReady = this.loadingPromise;
         (ctxReady || Promise.resolve()).then(() => {
-          if (this.ready && this.lastMidi === midi) this.play(midi, vel);
+          if (this.ready && this.lastMidi === midi) this.play(midi, vel, opts);
         });
         return false;
       }
@@ -2307,15 +2532,15 @@
    *  \u9898\u76EE\u8303\u56F4
    * --------------------------------------------------------------- */
   function buildCandidates() {
-    const s = store.settings;
     const out = [];
-    /* \u7528\u5F53\u524D\u6A21\u5F0F\u81EA\u5DF1\u7684\u8303\u56F4\uFF08noteRange / posRange\uFF09\uFF0C\u4E0D\u518D\u8BFB\u5171\u4EAB\u7684 range */
+    /* \u7528\u5F53\u524D\u6A21\u5F0F\u81EA\u5DF1\u7684\u8303\u56F4\uFF08noteRange / posRange\uFF09\u4E0E\u5F26\u9009\u62E9\uFF08strings / posStrings\uFF09 */
     const parts = currentRange().split('-');
     const a = Number(parts[0]);
     const b = Number(parts[1]);
     const allowed = allowedPcs();
+    const activeStrings = stringsFor(store.settings.mode);
     STRINGS.forEach((st) => {
-      if (!s.strings.includes(st.n)) return;
+      if (!activeStrings.includes(st.n)) return;
       for (let f = a; f <= b; f++) {
         if (allowed.indexOf(pcOf(st.midi + f)) < 0) continue;   // \u6309\u201C\u9898\u76EE\u5347\u964D\u8C03\u201D\u7684\u591A\u9009\u8FC7\u6EE4
         out.push({ s: st.n, f: f, key: posKey(st.n, f) });
@@ -2342,10 +2567,26 @@
     return '0-12';
   }
 
+  function parseRange(r) {
+    const s = String(r || '0-12');
+    if (s === 'natural') return { min: 0, max: 12 };
+    const parts = s.split('-');
+    const a = Number(parts[0]);
+    const b = Number(parts[1]);
+    if (isFinite(a) && isFinite(b)) {
+      const max = clamp(Math.round(b), 1, 21);
+      const min = clamp(Math.round(a), 0, max);
+      return { min, max };
+    }
+    return { min: 0, max: 12 };
+  }
+
+  function rangeFretMin() {
+    return parseRange(currentRange()).min;
+  }
+
   function rangeFretMax() {
-    const r = currentRange();
-    if (r === 'natural') return 12;
-    return Number(r.split('-')[1]);
+    return parseRange(currentRange()).max;
   }
 
   /* \u517C\u5BB9\u5B57\u6BB5 range \u59CB\u7EC8\u8DDF\u968F\u5F53\u524D\u6A21\u5F0F\uFF0C\u5916\u90E8\u811A\u672C / \u65E7\u6D4B\u8BD5\u8BFB\u5B83\u4E0D\u4F1A\u62FF\u5230\u8FC7\u671F\u503C\u3002
@@ -2534,9 +2775,13 @@
   function buildSchedule(roundSize, lastKey, excludeKeys) {
     const cands = buildCandidates();
     let pool = cands;
-    if (store.settings.novelty === 'familiar') {
+    const nov = noveltyFor('note');
+    if (nov === 'familiar') {
       const fam = cands.filter((c) => store.cards[c.key] && store.cards[c.key].a > 0);
       pool = fam.length >= 4 ? fam : cands;
+    } else if (nov === 'new') {
+      const freshCands = cands.filter((c) => !store.cards[c.key] || !(store.cards[c.key].a > 0));
+      pool = freshCands.length >= 4 ? freshCands : cands;
     }
     if (excludeKeys && excludeKeys.length) {
       const ex = new Set(excludeKeys);
@@ -2592,7 +2837,7 @@
      \u514D\u5F97\u5728\u627E\u4F4D\u7F6E\u91CC\u6539\u4E00\u4E0B\u5C31\u628A\u97F3\u540D\u6A21\u5F0F\u7684\u5168\u5C40\u9ED8\u8BA4\u5E26\u8DD1\u3002
      \u00B7 \u7B54\u9519\u540E\u5148\u505C\u4F4F\uFF1A\u53EA\u6709\u73A9\u6CD5 A \u6709\u300C\u672C\u8F6E\u4E0B\u4E00\u9898\u300D\u53EF\u505C\uFF0CB \u4E00\u9898\u4E00\u56DE\u5408 \u2192 \u65E0\u5BF9\u8C61\uFF1B
      \u00B7 \u70B9\u4E0B\u4E00\u9898\u81EA\u52A8\u5F00\u59CB / \u7B54\u5BF9\u81EA\u52A8\u4E0B\u4E00\u9898\uFF1A\u4E24\u79CD\u73A9\u6CD5\u90FD\u6210\u7ACB\uFF0C\u9ED8\u8BA4\u5173\u3002 */
-  function posPauseOnWrong() { return posPlayA() && store.settings.pauseOnWrong !== false; }
+  function posPauseOnWrong() { return posPlayA() && pauseOnWrongFor('pos'); }
   function posAutoNextOnCorrect() { return store.settings.posAutoNextOnCorrect === true; }
   function posAutoStartOnNext() { return store.settings.posAutoStartOnNext === true; }
 
@@ -2620,7 +2865,8 @@
     const out = [];
     const pcs = allowedPcs();
     if (posPlayA()) {
-      const chosen = STRINGS.filter((st) => store.settings.strings.indexOf(st.n) >= 0);
+      const activeStrings = stringsFor('pos');
+      const chosen = STRINGS.filter((st) => activeStrings.indexOf(st.n) >= 0);
       chosen.forEach((st) => {
         pcs.forEach((pc) => {
           const cells = posCellsFor(st.n, pc);
@@ -2673,9 +2919,13 @@
    *  B \u4E0B size \u4E0D\u751F\u6548\uFF08\u4E00\u9898\u4E00\u56DE\u5408\uFF09\uFF0C\u8C03\u7528\u65B9\u4F20 1\u3002 */
   function buildPosSchedule(roundSize, lastKey, excludeKeys) {
     let pool = posUnits();
-    if (store.settings.novelty === 'familiar') {
+    const nov = noveltyFor('pos');
+    if (nov === 'familiar') {
       const fam = pool.filter(posUnitSeen);
       pool = fam.length >= 4 ? fam : pool;
+    } else if (nov === 'new') {
+      const freshUnits = pool.filter((u) => !posUnitSeen(u));
+      pool = freshUnits.length >= 4 ? freshUnits : pool;
     }
     if (excludeKeys && excludeKeys.length) {
       const ex = new Set(excludeKeys);
@@ -2734,12 +2984,12 @@
     if (round.timer) clearInterval(round.timer);
     if (round.pendingNext) { clearTimeout(round.pendingNext); round.pendingNext = null; }
     if (store.settings.mode === 'pos') {
-      /* \u627E\u4F4D\u7F6E\uFF1A\u73A9\u6CD5 B \u4E00\u9898\u5373\u4E00\u56DE\u5408\uFF08size \u4E0D\u751F\u6548\uFF09\uFF0CA \u7167\u65E7\u6309\u9898\u91CF\u3002
+      /* \u627E\u4F4D\u7F6E\uFF1A\u73A9\u6CD5 B \u4E00\u9898\u5373\u4E00\u56DE\u5408\uFF08size \u4E0D\u751F\u6548\uFF09\uFF0CA \u7167\u65E7\u6309 posSize\u3002
          \u300C\u672C\u8F6E\u5168\u5BF9 N/M\u300D\u7684 M \u4E5F\u8DDF\u961F\u5217\u957F\u5EA6\u8D70 \u2014\u2014 B \u4E0B\u6052\u4E3A 1\u3002 */
-      const n = posPlayA() ? Math.max(1, Number(store.settings.size) || 10) : 1;
+      const n = posPlayA() ? Math.max(1, sizeFor('pos')) : 1;
       round.queue = buildPosSchedule(n, round.lastKey);
     } else {
-      round.queue = buildSchedule(store.settings.size, round.lastKey);
+      round.queue = buildSchedule(sizeFor('note'), round.lastKey);
     }
     round.idx = 0;
     round.results = [];
@@ -2781,11 +3031,9 @@
     round.chosenPc = null;
     round.lastOk = null;
     // \u624B\u52A8\u6A21\u5F0F\u9ED8\u8BA4\u7B49\u7528\u6237\u70B9\u201C\u5F00\u59CB\u201D\uFF1BautoStart=true \u65F6\u89C6\u4E3A\u201C\u70B9\u51FB\u4E0B\u4E00\u9898\u81EA\u52A8\u5F00\u59CB\u201D
-    /* \u627E\u4F4D\u7F6E\u6A21\u5F0F\uFF1A\u73A9\u6CD5 B \u4E00\u9898\u5373\u4E00\u56DE\u5408\uFF0C\u6BCF\u9898\u90FD\u505C\u5728\u906E\u7F69\u4E0A\u7B49\u4E00\u6B21\u70B9\u51FB\uFF08Q29\uFF09\uFF0C
-       \u53EA\u6709\u628A\u300C\u70B9\u4E0B\u4E00\u9898\u81EA\u52A8\u5F00\u59CB\u300D\u6253\u5F00\u624D\u4F1A\u8DF3\u8FC7\uFF1B\u73A9\u6CD5 A \u7528\u627E\u4F4D\u7F6E\u81EA\u5DF1\u7684 posStartMode
-       \uFF08\u7B2C 7 \u6761\uFF1A\u4E0D\u518D\u501F\u7528\u97F3\u540D\u6A21\u5F0F\u7684 startMode\uFF09\u3002 */
+    /* \u627E\u4F4D\u7F6E\u6A21\u5F0F\uFF1A\u73A9\u6CD5 A / B \u90FD\u9075\u5B88 posStartMode\uFF08\u624B\u52A8=\u505C\u5728\u906E\u7F69\uFF0C\u81EA\u52A8=\u51FA\u9898\u5373\u8BA1\u65F6\uFF09\u3002 */
     round.waitStart = !autoStart && (isPos
-      ? (posPlayA() ? startModeOf('pos') === 'manual' : true) || ui.screen !== 'practice'
+      ? (startModeOf('pos') === 'manual' || ui.screen !== 'practice')
       : (startModeOf('note') === 'manual' || ui.screen !== 'practice'));
     round.limit = timeLimitFor(item.s, item.f);
     setPrompt(round.current);
@@ -2876,11 +3124,12 @@
     /* \u70B9\u5F00\u59CB\u540E waitStart \u5DF2\u53D8 false\uFF1A\u56FE1 \u7684\u300C\uFF1F \u00B7 \uFF1F\u300D\u8FD9\u624D\u8BE5\u6362\u6210\u771F\u5B9E\u7684\u300CN \u5F26 \u00B7 \u97F3\u540D\u300D */
     renderSidebar();
     const item = round.current;
-    if (store.settings.autoPlay) {
+    if (autoPlayFor(store.settings.mode)) {
       const key = item.key;
+      const isPos = store.settings.mode === 'pos';
       ensureAudio().then(() => {
         if (round.current && round.current.key === key && round.state === 'asking' && !round.waitStart) {
-          audio.play(questionToneMidi(item));
+          audio.play(questionToneMidi(item), undefined, isPos ? { skipVisual: true } : undefined);
         }
       });
     }
@@ -2960,6 +3209,7 @@
    *  \u73A9\u6CD5 A \u53EA\u8003\u4E00\u6839\u5F26\uFF1A\u5176\u5B83\u5F26\u65E2\u4E0D\u60AC\u505C\u4E5F\u70B9\u4E0D\u4E2D\uFF08Q2/Q23\uFF09\uFF0C\u70B9\u4E86\u76F4\u63A5\u5FFD\u7565\u3002 */
   function togglePick(cell) {
     if (round.state !== 'asking' || round.waitStart || !cell) return;
+    if (cell.f < rangeFretMin() || cell.f > rangeFretMax()) return;
     if (posPlayA() && round.current && round.current.s != null && cell.s !== round.current.s) return;
     const i = pos.picks.findIndex((p) => sameCell(p, cell));
     if (i >= 0) {
@@ -2967,7 +3217,7 @@
     } else {
       pos.picks.push({ s: cell.s, f: cell.f });
       if (store.settings.posClickSound !== false && !soundOf('pos').muted) {
-        ensureAudio().then(() => audio.play(midiOf(cell.s, cell.f), 0.8));
+        ensureAudio().then(() => audio.play(midiOf(cell.s, cell.f), 0.8, { cell: { s: cell.s, f: cell.f } }));
       }
     }
     syncPosUI();
@@ -2977,7 +3227,7 @@
   /** \u968F\u610F\u70B9\u51FB\uFF08\u8C03\u8BD5\uFF09\uFF1A\u70B9\u54EA\u54CD\u54EA\uFF0C\u4E0D\u4EA7\u751F\u4EFB\u4F55\u6807\u8BB0 */
   function freeClickPlay(cell) {
     if (!cell) return;
-    ensureAudio().then(() => audio.play(midiOf(cell.s, cell.f), 0.85));
+    ensureAudio().then(() => audio.play(midiOf(cell.s, cell.f), 0.85, { cell: { s: cell.s, f: cell.f } }));
   }
 
   /** \u63D0\u4EA4\uFF1A\u8981\u6C42\u9009\u4E2D\u7684\u6070\u597D\u7B49\u4E8E\u76EE\u6807\u5168\u96C6\uFF0C\u591A\u9009\u3001\u6F0F\u9009\u90FD\u7B97\u9519 */
@@ -3027,7 +3277,7 @@
     frets: [-1, -1, -1, -1, -1, -1],
     waitStart: false,
     startAt: 0, deadline: 0, limit: 20, infinite: false,
-    timer: null, pendingNext: null,
+    timer: null, pendingNext: null, pendingReveal: null,
     streak: 0, bestStreak: 0,
     lastKey: null,
     /* \u9898\u76EE\u5F00\u59CB\u65F6\u5FEB\u7167\u4E0B\u6765\u7684\u8BBE\u7F6E\uFF1A\u4E2D\u9014\u6539\u8BBE\u7F6E\u4E0D\u5F71\u54CD\u5F53\u524D\u9898 */
@@ -3066,7 +3316,7 @@
     const raw = s.chordTime && s.chordTime[dir];
     if (raw === 'inf') return 'inf';
     const n = Number(raw);
-    return isFinite(n) && n > 0 ? clamp(n, 5, 120) : (dir === 'f2n' ? 12 : 20);
+    return isFinite(n) && n > 0 ? clamp(n, 5, 120) : (dir === 'f2n' ? 30 : 45);
   }
 
   /** \u628A\u300C\u9650\u65F6\u8BBE\u7F6E\u503C\u300D\u6362\u6210\u6BEB\u79D2/Infinity \u53EF\u7528\u7684\u79D2\u6570 */
@@ -3088,7 +3338,8 @@
       play: play,
       /* dir \u73B0\u5728\u53EA\u662F play \u7684\u6D3E\u751F\uFF08a\u2192n2f / b\u2192f2n\uFF09\uFF0C\u7559\u7740\u662F\u4E3A\u4E86\u65E7\u5B58\u6863\u4E0E\u65E7\u65AD\u8A00\u8FD8\u80FD\u8BFB */
       dir: play === 'b' ? 'f2n' : 'n2f',
-      range: String(s.chordRange || '0-5'),
+      range: String(s.chordRange || '0-12'),
+      minFret: chordRangeFretMin(),
       maxFret: chordRangeFretMax(),
       style: s.chordStyle || 'general',
       effort: s.chordAEffort === 'easy' ? 'easy' : 'common',
@@ -3109,13 +3360,12 @@
       /* A / B \u5404\u81EA\u7684\u58F0\u97F3\u5F00\u5173\uFF08\u7B56\u5212\u4E66 \u00A74.8\uFF09 */
       soundOn: play === 'b' ? (s.chordBSound !== false) : (s.chordASound !== false),
       hint: play === 'b'
-        ? (s.chordBHint || 'second')
+        ? (s.chordBHint === 'first' ? 'first' : 'off')
         : (s.chordAHint || 'second'),
-      revealB: s.chordBReveal || 'wrongOnly',
+      revealB: s.chordBReveal === 'off' ? 'off' : 'always',
       optionCount: clamp(Number(s.chordBOptionCount) || 4, 3, 6),
       distractor: s.chordBDistractor || 'mixed',
       strict: !!s.chordBStrict,
-      autoBarreHint: s.chordAutoBarreHint !== false,
     };
   }
 
@@ -3248,16 +3498,17 @@
     while (picked.length < size && picked.length < pool.length) {
       let row = null;
 
-      /* \u2460 \u7C7B\u522B\u8986\u76D6 \u2014\u2014 \u8FD9\u4E00\u8F6E\u91CC\u6CA1\u51FA\u8FC7\u7684\u683C\u624D\u7B97\uFF0C\u5426\u5219 216 \u683C\u4F1A\u88AB\u51E0\u4E2A\u683C\u5403\u6EE1 */
+      const styleNow = store.settings.chordStyle || 'general';
+      /* \u2460 \u7C7B\u522B\u8986\u76D6 \u2014\u2014 \u8FD9\u4E00\u8F6E\u91CC\u6CA1\u51FA\u8FC7\u7684\u683C\u624D\u7B97\uFF0C\u6309\u98CE\u683C\u6743\u91CD\u6E29\u548C\u52A0\u6743\uFF0C\u8BA9\u5207\u98CE\u683C\u7ACB\u523B\u53EF\u611F\u77E5 */
       const t1 = cellStats.filter((cs) => !usedCell.has(cs.cell)
         && !(cs.card && cs.card.seen) && allowed(cs.cell));
       if (t1.length) {
-        const cs = t1[Math.floor(Math.random() * t1.length)];
+        const cs = weightedPick(t1, (c) => chordStyleWeight(c.rows[0].q, styleNow));
         const rows = cs.rows.filter((r) => !usedRow.has(r.rk) && !usedKey.has(r.key));
         if (rows.length) row = rows[Math.floor(Math.random() * rows.length)];
       }
 
-      /* \u2461 \u683C\u5185\u8986\u76D6 \u2014\u2014 \u683C\u5B50\u91CC\u8FD8\u6CA1\u89C1\u8FC7\u7684\u9898\uFF0C\u8DE8\u683C\u5747\u5300\u62BD */
+      /* \u2461 \u683C\u5185\u8986\u76D6 \u2014\u2014 \u683C\u5B50\u91CC\u8FD8\u6CA1\u89C1\u8FC7\u7684\u9898\uFF0C\u8DE8\u683C\u6309\u98CE\u683C\u6743\u91CD\u62BD */
       if (!row) {
         const flat = [];
         cellStats.forEach((cs) => {
@@ -3270,7 +3521,7 @@
             flat.push(r);
           });
         });
-        if (flat.length) row = flat[Math.floor(Math.random() * flat.length)];
+        if (flat.length) row = weightedPick(flat, (r) => chordStyleWeight(r.q, styleNow));
       }
 
       /* \u2462 \u9519\u7387\u52A0\u6743 \u2014\u2014 \u683C\u5B50\u7EC3\u5F00\u4E86\u624D\u9760\u6743\u91CD\uFF0C\u5426\u5219\u65B0\u683C\u4F1A\u88AB\u8001\u9519\u9898\u4E00\u76F4\u538B\u7740 */
@@ -3327,7 +3578,11 @@
   function startChordRound() {
     if (chordRound.timer) clearInterval(chordRound.timer);
     if (chordRound.pendingNext) { clearTimeout(chordRound.pendingNext); chordRound.pendingNext = null; }
+    if (chordRound.pendingReveal) { clearTimeout(chordRound.pendingReveal); chordRound.pendingReveal = null; }
     audio.stopChord();
+    if (window.luthierFx && typeof window.luthierFx.clearChordStars === 'function') {
+      window.luthierFx.clearChordStars('chordFretboard');
+    }
     chordRound.queue = buildChordSchedule(store.settings.chordSize, chordRound.lastKey);
     chordRound.idx = 0;
     chordRound.results = [];
@@ -3337,6 +3592,11 @@
     chordRound.verdict = null;
     chordRound.reference = null;
     chordRound.submitted = false;
+    chordRound.revealed = false;
+    chordRound.revealAnswer = false;
+    chordRound.barres = [];
+    chordRound.preview = null;
+    chordRound.previewBarre = null;
     /* \u4E0A\u4E00\u8F6E\u7684\u9898\u540D\u4E0D\u80FD\u8DDF\u7740\u8FDB\u65B0\u8F6E\uFF1AB \u73A9\u6CD5\u7B54\u5B8C\u624D\u4F1A\u7528\u5230\u5B83\uFF0C\u7559\u7740\u53EA\u4F1A\u8BA9
        \u300C\u672C\u8F6E\u8FD8\u6CA1\u5F00\u59CB\u5C31\u6709\u4E00\u4E2A\u4E0A\u8F6E\u7684\u540D\u5B57\u300D\u8FD9\u79CD\u9690\u60A3\u7559\u5728\u72B6\u6001\u91CC\u3002 */
     chordRound.answerName = null;
@@ -3484,7 +3744,11 @@
   function nextChordQuestion(autoStart) {
     if (chordRound.timer) clearInterval(chordRound.timer);
     if (chordRound.pendingNext) { clearTimeout(chordRound.pendingNext); chordRound.pendingNext = null; }
+    if (chordRound.pendingReveal) { clearTimeout(chordRound.pendingReveal); chordRound.pendingReveal = null; }
     audio.stopChord();
+    if (window.luthierFx && typeof window.luthierFx.clearChordStars === 'function') {
+      window.luthierFx.clearChordStars('chordFretboard');
+    }
     if (chordRound.idx >= chordRound.queue.length) { finishChordRound(); return; }
 
     const item = chordRound.queue[chordRound.idx];
@@ -3497,6 +3761,7 @@
     chordRound.attempts = 0;
     chordRound.excluded = [];
     chordRound.revealed = false;
+    chordRound.revealAnswer = false;
     chordRound.question = null;
     chordRound.chosen = null;
     chordRound.options = [];
@@ -3536,11 +3801,11 @@
       chordRound.options = buildBankOptions(item, chordRound.snap.optionCount, chordRound.snap.distractor);
     }
 
-    /* \u65B0\u9898\u5F00\u59CB\uFF1A\u6E05\u6389\u4E0A\u4E00\u9898\u7684\u53CD\u9988\uFF0C\u5426\u5219\u300C\u2714 \u5BF9\u4E86\uFF1AG7sus4\u300D\u4F1A\u4E00\u76F4\u6302\u5728\u4E0B\u4E00\u9898\u4E0B\u9762\uFF0C
-       \u7528\u6237\u4F1A\u4EE5\u4E3A\u8FD9\u9898\u7684\u7B54\u6848\u5DF2\u7ECF\u63ED\u6653\u4E86\uFF08\u5355\u97F3\u6A21\u5F0F nextQuestion \u91CC\u4E5F\u505A\u540C\u4E00\u4EF6\u4E8B\uFF09\u3002 */
+    /* \u65B0\u9898\u5F00\u59CB\uFF1A\u6E05\u6389\u4E0A\u4E00\u9898\u7684\u53CD\u9988\u4E0E\u53C2\u8003\u5BF9\u7167\uFF0C\u907F\u514D\u8DE8\u9898\u6B8B\u7559\u3002 */
     updateChordFeedback('', '');
     renderChordPrompt();
     renderChordOptions();
+    renderChordReference();
     syncChordUI();
     renderChordFretboard();
     /* current \u5230\u8FD9\u4E00\u6B65\u624D\u5C31\u4F4D\uFF1A\u56FE1 \u7684\u8BAD\u7EC3\u5BF9\u8C61\u3001\u56FE4 \u7684\u5F53\u524D\u77E5\u8BC6\u70B9\u90FD\u4F9D\u8D56\u5B83\uFF0C
@@ -3611,7 +3876,11 @@
     ensureAudio();
     const snapNow = chordRound.snap || chordSettingsSnapshot();
     const previewOn = (chordRound.play || 'a') === 'a' && store.settings.chordAPreview === 'reference';
-    if (previewOn && snapNow.soundOn !== false) playChordAnswer();
+    /* \u51FA\u9898\u65F6\u8BD5\u542C\u72EC\u7ACB\u4E8E\u300C\u4F5C\u7B54\u540E\u64AD\u653E\u300D(chordASound)\uFF0C\u53EA\u53D7 chordAPreview \u4E0E\u548C\u5F26\u9759\u97F3\u63A7\u5236 */
+    if (previewOn && !soundOf('chord').muted) {
+      const ans = chordRound.answer || (chordRound.current ? chordRound.current.fr : null);
+      if (ans && ans.some((f) => f >= 0)) playChordFromFrets(ans, snapNow.strum);
+    }
     /* \u5F00\u59CB\u8BA1\u65F6\u540E waitStart \u53D8 false\uFF0C\u56FE1 \u7684\u300C\uFF1F \u00B7 \uFF1F\u300D\u624D\u8BE5\u6362\u6210\u771F\u5B9E\u548C\u5F26\u540D */
     renderSidebar();
   }
@@ -3742,18 +4011,18 @@
     if (chordRound.state === 'idle') return false;
     const snap = chordRound.snap || chordSettingsSnapshot();
     const asking = chordRound.state === 'asking';
+    const playNow = chordRound.play || 'a';
     /* \u8FD9\u4E00\u9879\u8BFB**\u5B9E\u65F6\u8BBE\u7F6E**\u800C\u4E0D\u662F\u51FA\u9898\u5FEB\u7167\uFF1A\u7528\u6237\u5728\u8BBE\u7F6E\u91CC\u628A\u5B83\u6253\u5F00\uFF0C
        \u671F\u671B\u7ACB\u523B\u80FD\u542C\uFF0C\u800C\u4E0D\u662F\u300C\u7B49\u4E0B\u4E00\u9898\u300D\u3002\u5B83\u662F\u7EAF UI \u8BB8\u53EF\uFF0C\u4E0D\u53C2\u4E0E\u5224\u5B9A\uFF0C
        \u6240\u4EE5\u4E0D\u9002\u7528\u300C\u4E2D\u9014\u6539\u8BBE\u7F6E\u4E0D\u5F71\u54CD\u5F53\u524D\u9898\u300D\u90A3\u6761\u89C4\u5219\uFF08\u90A3\u6761\u662F\u4E3A\u4E86\u5224\u9898\u516C\u5E73\uFF09\u3002
-
-       \u73A9\u6CD5\u5316\u6539\u9020\u540E\u6309\u73A9\u6CD5\u5206\u522B\u8BFB\uFF1AA \u542C chordAListen\u3001B \u542C chordBSound \u90A3\u8FB9\u7684
-       \u540C\u540D\u5F00\u5173\u4E0D\u5B58\u5728\uFF08B \u6CA1\u6709\u300C\u6211\u6446\u7684\u300D\u53EF\u542C\uFF09\uFF0C\u6CBF\u7528 chordAListen \u7684\u8BED\u4E49\u5373\u53EF\u3002 */
-    const listenKey = 'chordAListen';
-    const allowListen = store.settings[listenKey] !== false
-      && store.settings.chordListenDuringAnswer !== false;
-    if (asking && !allowListen) {
-      updateChordFeedback('\u8BBE\u7F6E\u91CC\u5173\u6389\u4E86\u300C\u7B54\u9898\u4E2D\u8BD5\u542C\u300D\uFF0C\u7B54\u5B8C\u8FD9\u4E00\u9898\u5C31\u80FD\u542C', 'info');
-      return false;
+       \u6CE8\u610F\uFF1AchordAListen \u662F A \u73A9\u6CD5\u4E13\u5C5E\u5F00\u5173\uFF0CB \u73A9\u6CD5\u6CA1\u6709\u8BE5\u5F00\u5173\uFF0C\u4E0D\u5E94\u8BEF\u62E6 B \u73A9\u6CD5\u7684\u300C\u542C\u300D\u3002 */
+    if (playNow === 'a') {
+      const allowListen = store.settings.chordAListen !== false
+        && store.settings.chordListenDuringAnswer !== false;
+      if (asking && !allowListen) {
+        updateChordFeedback('\u8BBE\u7F6E\u91CC\u5173\u6389\u4E86\u300C\u7B54\u9898\u4E2D\u8BD5\u542C\u300D\uFF0C\u7B54\u5B8C\u8FD9\u4E00\u9898\u5C31\u80FD\u542C', 'info');
+        return false;
+      }
     }
     const strum = snap.strum || store.settings.chordStrum || 'strum';
     const ok = playChordFromFrets(chordRound.frets, strum);
@@ -3860,11 +4129,9 @@
     chordRound.answerName = answerName;
 
     /* B \u73A9\u6CD5\u7684\u300C\u6392\u9664\u4E00\u4E2A\u9519\u8BEF\u9009\u9879\u300D\uFF08chordBHint = first\uFF09\uFF1A
-       \u7B2C\u4E00\u6B21\u9009\u9519\u4E0D\u7ED3\u7B97\uFF0C\u6392\u6389\u4E00\u4E2A\u9519\u9879\u8BA9\u7528\u6237\u518D\u9009\u4E00\u6B21\uFF1B\u7B2C\u4E8C\u6B21\u9009\u9519\u624D\u7ED3\u7B97\u3002
-       \u9ED8\u8BA4\u6863 second \u4E0E off \u90FD\u662F\u300C\u4E00\u6B21\u5B9A\u6848\u300D\u2014\u2014 \u672C\u5DE5\u7A0B\u6CA1\u6709\u540C\u9898\u91CD\u8BD5\u7684\u7ED3\u7B97\u6D41\u7A0B\uFF0C
-       \u65E2\u6709\u6D4B\u8BD5\u4E5F\u628A\u300C\u9009\u9519\u5373 answered\u300D\u9489\u6B7B\u4E86\uFF0C\u6240\u4EE5\u53EA\u7ED9 first \u5F00\u8FD9\u6761\u8DEF\u3002 */
-    if (play === 'b' && !isCorrect && (snap.hint || 'second') === 'first'
-        && chordRound.attempts === 0 && chordRound.chosen) {
+       \u7B2C\u4E00\u6B21\u9009\u9519\u4E0D\u7ED3\u7B97\uFF0C\u6392\u6389\u4E00\u4E2A\u9519\u9879\u5E76\u91CD\u542F\u5012\u8BA1\u65F6\u8BA9\u7528\u6237\u518D\u9009\u4E00\u6B21\uFF1B\u7B2C\u4E8C\u6B21\u9009\u9519\u624D\u7ED3\u7B97\u3002 */
+    if (play === 'b' && !isCorrect && snap.hint === 'first'
+        && chordRound.attempts === 0 && chordRound.chosen && !timedOut) {
       chordRound.attempts = 1;
       chordRound.submitted = false;
       chordRound.state = 'asking';
@@ -3874,6 +4141,7 @@
         const drop = wrongPool[Math.floor(Math.random() * wrongPool.length)];
         chordRound.excluded = (chordRound.excluded || []).concat([drop.qi + ':' + drop.pc]);
         chordRound.chosen = null;
+        startChordTimer();
         renderChordOptions();
         updateChordFeedback('\u2718 \u4E0D\u5BF9\u3002\u5DF2\u7ECF\u6392\u9664\u4E00\u4E2A\u9519\u8BEF\u9009\u9879\uFF0C\u518D\u9009\u4E00\u6B21\u3002', 'bad');
         return;
@@ -3978,14 +4246,23 @@
     playChordAnswer(isCorrect);
 
     if (!isCorrect) {
-      /* \u7B54\u9519\u5148\u505C\u4F4F\uFF1A\u7B2C 1 \u6B21\u9519\u53EA\u8BF4\u54EA\u51E0\u6839\u5F26\u4E0D\u5BF9\uFF0C\u7B2C 2 \u6B21\u9519\u624D\u628A\u7B54\u6848\u753B\u51FA\u6765\u3002
-         \u542B\u6A2A\u6309\u7684\u9898\u81EA\u52A8\u5C55\u5F00\u6A2A\u6309\u624B\u6CD5\uFF08\u7B56\u5212\u4E66 \u00A77.2\uFF09\u3002 */
+      /* \u7B54\u9519\u5148\u505C\u4F4F\uFF1A\u5C55\u793A\u8BCA\u65AD\u6001\uFF08\u7EA2=\u9519\u3001\u9EC4=\u6F0F\u3001\u7EFF=\u5BF9\uFF09\u3002
+         \u65B9\u6848 C\uFF1A\u5F00\u542F\u81EA\u52A8\u590D\u73B0\u4E14\u63D0\u793A\u672A\u5173\u65F6\uFF0C\u7EA6 1.25 \u79D2\u540E\u81EA\u52A8\u788E\u88C2\u7EA2\u661F\u5E76\u590D\u73B0\u8FDE\u7EBF\u6B63\u786E\u7B54\u6848\uFF1B
+         \u671F\u95F4\u6216\u5173\u95ED\u81EA\u52A8\u65F6\uFF0C\u968F\u65F6\u53EF\u70B9\u51FB\u300C\u770B\u7B54\u6848\u300D\u624B\u52A8\u89E6\u53D1\u3002 */
       const next = $('#chordNext');
       if (next) {
         next.hidden = false;
         next.textContent = '\u770B\u61C2\u4E86\uFF0C\u4E0B\u4E00\u9898 \u203A';
       }
-      if (snap.autoBarreHint && item.barre > 0) revealBarreTips();
+      if (play === 'a' && store.settings.chordAutoRevealAnswer !== false && (snap.hint || 'second') !== 'off') {
+        if (chordRound.pendingReveal) clearTimeout(chordRound.pendingReveal);
+        const revealQ = item;
+        chordRound.pendingReveal = setTimeout(() => {
+          chordRound.pendingReveal = null;
+          if (chordRound.current !== revealQ) return;
+          triggerChordRevealAfterWrong(true);
+        }, 1250);
+      }
       return;
     }
 
@@ -4024,13 +4301,6 @@
     return playChordFromFrets(frets, snap.strum);
   }
 
-  /** \u5C55\u5F00\u300C\u6A2A\u6309\u6309\u4E0D\u54CD\uFF1F\u300D\uFF08\u5224\u9519 + \u542B\u6A2A\u6309\u624D\u81EA\u52A8\u5C55\u5F00\uFF0C\u7B56\u5212\u4E66 \u00A77.2\uFF09 */
-  function revealBarreTips() {
-    const tips = $('#chordTips');
-    if (tips) tips.hidden = false;
-    if (tips && tips.tagName === 'DETAILS') tips.open = true;
-  }
-
   /**
    * \u5F53\u524D\u9898\u7684\u548C\u5F26\u540D\uFF08\u82F1\u6587\u5199\u6CD5\uFF0C\u8DDF chordAccidental \u8D70\uFF09\u3002
    * \u9898\u5E93\u884C\u6709 18 \u79CD\u8D28\u91CF\uFF0C\u5206\u6790\u5668\u7684 formatChordName \u53EA\u8BA4 10 \u79CD \u2014\u2014
@@ -4052,7 +4322,11 @@
     chordRound.waitStart = false;
     if (chordRound.timer) { clearInterval(chordRound.timer); chordRound.timer = null; }
     if (chordRound.pendingNext) { clearTimeout(chordRound.pendingNext); chordRound.pendingNext = null; }
+    if (chordRound.pendingReveal) { clearTimeout(chordRound.pendingReveal); chordRound.pendingReveal = null; }
     audio.stopChord();
+    if (window.luthierFx && typeof window.luthierFx.clearChordStars === 'function') {
+      window.luthierFx.clearChordStars('chordFretboard');
+    }
     const n = chordRound.results.length;
     const right = chordRound.results.filter((r) => r.ok === true).length;
     const nameEl = $('#chordName');
@@ -4070,6 +4344,12 @@
     const mask = $('#chordStartMask');
     if (mask) mask.hidden = true;
     chordRound.frets = [-1, -1, -1, -1, -1, -1];
+    chordRound.barres = [];
+    chordRound.revealed = false;
+    chordRound.revealAnswer = false;
+    chordRound.options = [];
+    renderChordOptions();
+    renderChordReference();
     renderChordFretboard();
     syncChordUI();
     const next = $('#chordNext');
@@ -4148,10 +4428,12 @@
     return T.normalizeSet(list, true);
   }
 
+  function intervalFretMin() {
+    return parseRange(store.settings.intervalRange || '0-12').min;
+  }
+
   function intervalFretMax() {
-    const r = String(store.settings.intervalRange || '0-12');
-    const n = Number(r.split('-')[1]);
-    return isFinite(n) ? clamp(n, 1, 21) : 12;
+    return parseRange(store.settings.intervalRange || '0-12').max;
   }
 
   function intervalStrings() {
@@ -4182,6 +4464,7 @@
     return {
       play: play,
       range: String(s.intervalRange || '0-12'),
+      minFret: intervalFretMin(),
       maxFret: intervalFretMax(),
       strings: intervalStrings(),
       setA: setA,
@@ -4198,8 +4481,8 @@
       autoStartNext: s.intervalAutoStartNext !== false,
       novelty: s.intervalNovelty === 'new' ? 'new' : (s.intervalNovelty === 'familiar' ? 'familiar' : 'mix'),
       perFret: !!s.intervalPerFret,
-      timeA: intervalTimeOf(s.intervalTimeA, 10),
-      timeB: intervalTimeOf(s.intervalTimeB, 15),
+      timeA: intervalTimeOf(s.intervalTimeA, 20),
+      timeB: intervalTimeOf(s.intervalTimeB, 30),
       preview: s.intervalPreview !== 'off',
       listenDuringAnswer: s.intervalListenDuringAnswer !== false,
       /* \u97F3\u7A0B\u81EA\u5DF1\u7684\u5347\u964D\u8C03\u5F00\u5173 \u2192 \u51FA\u9898\u5141\u8BB8\u7684\u97F3\u7EA7\u96C6\u5408\uFF08\u5FEB\u7167\u91CC\u51BB\u7ED3\uFF0C\u6539\u8BBE\u7F6E\u4E0D\u4F1A\u4E2D\u9014\u6362\u6C60\uFF09 */
@@ -4237,8 +4520,8 @@
 
   function intervalAPoolKey() {
     const s = intervalRound.snap || intervalSnapshot();
-    /* \u97F3\u7EA7\u96C6\u5408\u5FC5\u987B\u8FDB\u7F13\u5B58\u952E\uFF1A\u5426\u5219\u6539\u4E86\u5347\u964D\u8C03\u5F00\u5173\u8FD8\u4F1A\u590D\u7528\u4E0A\u4E00\u4EFD\u300C\u5168\u97F3\u7EA7\u300D\u7684\u6C60\u3002 */
-    return 'a|' + s.setA.join(',') + '|' + s.strings.join(',') + '|' + s.maxFret
+    /* \u97F3\u7EA7\u96C6\u5408\u4E0E\u8D77\u6B62\u54C1\u4F4D\u5FC5\u987B\u8FDB\u7F13\u5B58\u952E\uFF1A\u5426\u5219\u6539\u4E86\u5347\u964D\u8C03\u5F00\u5173\u6216 0-12 \u2194 5-12 \u4F1A\u590D\u7528\u65E7\u6C60\u3002 */
+    return 'a|' + s.setA.join(',') + '|' + s.strings.join(',') + '|' + (s.minFret || 0) + '-' + s.maxFret
       + '|' + (s.pcs || []).join(',');
   }
 
@@ -4248,7 +4531,7 @@
     if (!T) return [];
     const key = intervalAPoolKey();
     if (intervalAPoolCache.key === key) return intervalAPoolCache.list;
-    const list = T.enumeratePairs({ set: s.setA, strings: s.strings, maxFret: s.maxFret, pcs: s.pcs });
+    const list = T.enumeratePairs({ set: s.setA, strings: s.strings, minFret: s.minFret || 0, maxFret: s.maxFret, pcs: s.pcs });
     intervalAPoolCache = { key: key, list: list };
     return list;
   }
@@ -4259,9 +4542,8 @@
 
   function intervalBPoolKey() {
     const s = intervalRound.snap || intervalSnapshot();
-    /* \u65B9\u5411\u8BBE\u7F6E\u5FC5\u987B\u8FDB\u7F13\u5B58\u952E\uFF1A\u5B83\u51B3\u5B9A\u6C60\u91CC\u6709\u6CA1\u6709 down \u5206\u652F\uFF0C
-       \u6F0F\u4E86\u5B83\u4F1A\u8BA9\u300C\u6539\u6210\u53EA\u5411\u4E0B\u300D\u7EE7\u7EED\u590D\u7528\u4E0A\u4E00\u4EFD\u300C\u53EA\u5411\u4E0A\u300D\u7684\u6C60\u3002 */
-    return 'b|' + s.setB.join(',') + '|' + s.strings.join(',') + '|' + s.maxFret
+    /* \u65B9\u5411\u8BBE\u7F6E\u4E0E\u8D77\u6B62\u54C1\u4F4D\u5FC5\u987B\u8FDB\u7F13\u5B58\u952E\uFF1A\u907F\u514D\u5207\u6362\u533A\u95F4\u6216\u65B9\u5411\u540E\u547D\u4E2D\u65E7\u6C60\u3002 */
+    return 'b|' + s.setB.join(',') + '|' + s.strings.join(',') + '|' + (s.minFret || 0) + '-' + s.maxFret
       + '|' + s.equiv + '|' + s.dirSetting + '|' + (s.pcs || []).join(',');
   }
 
@@ -4277,13 +4559,14 @@
     const mode = s.equiv ? 'equiv' : 'exact';
     const set = s.setB;
     const strings = s.strings;
+    const minFret = s.minFret || 0;
     const maxFret = s.maxFret;
     const list = [];
 
     /* \u679A\u4E3E\u5168\u90E8\u8D77\u70B9 */
     for (let i = 0; i < strings.length; i++) {
       const s1 = strings[i];
-      for (let f1 = 0; f1 <= maxFret; f1++) {
+      for (let f1 = minFret; f1 <= maxFret; f1++) {
         /* \u8D77\u70B9\u4E5F\u8981\u8FC7\u97F3\u7EA7\u8FC7\u6EE4\uFF1A\u5173\u6389\u964D\u53F7\u540E\uFF0C\u300C\u8D77\u70B9\u662F B\u266D\u300D\u7684\u9898\u4E0D\u8BE5\u518D\u51FA */
         if (s.pcs && s.pcs.length) {
           const m1 = T.midiAt(s1, f1);
@@ -4296,7 +4579,7 @@
           for (let d = 0; d < dirs.length; d++) {
             const dir = dirs[d];
             const targets = T.enumerateTargets({ s: s1, f: f1 }, {
-              intervalId: iv, dir: dir, mode: mode, strings: strings, maxFret: maxFret, pcs: s.pcs,
+              intervalId: iv, dir: dir, mode: mode, strings: strings, minFret: minFret, maxFret: maxFret, pcs: s.pcs,
             });
             if (!targets.length) continue;   // \u65E0\u89E3\u8D77\u70B9\u76F4\u63A5\u6392\u9664
             const main = targets[0];
@@ -4657,11 +4940,12 @@
 
   /* ---------- \u58F0\u97F3 ---------- */
 
-  /* \u53EA\u64AD\u8D77\u70B9\u97F3\uFF1A\u73A9\u6CD5 A \u64AD A\uFF1B\u73A9\u6CD5 B \u64AD\u8D77\u70B9\uFF08\u00A710.2 / \u00A710.3\uFF09 */
+  /* \u53EA\u64AD\u8D77\u70B9\u97F3\uFF1A\u73A9\u6CD5 A \u64AD A\uFF1B\u73A9\u6CD5 B \u64AD\u8D77\u70B9\uFF08\u00A710.2 / \u00A710.3\uFF09
+     \u300C\u7B54\u9898\u4E2D\u5141\u8BB8\u91CD\u542C\u8D77\u70B9\u97F3\u300D\u4EC5\u5728\u7B54\u9898\u4E2D\uFF08state==='asking'\uFF09\u9650\u5236\uFF0C\u7B54\u5B8C\u63ED\u6653\u540E\u653E\u884C\u91CD\u542C */
   function playIntervalStartOnly(reason) {
     const snap = intervalRound.snap || intervalSnapshot();
     if (soundOf('interval').muted) return;
-    if (reason === 'manual' && !snap.listenDuringAnswer) return;
+    if (reason === 'manual' && intervalRound.state === 'asking' && !snap.listenDuringAnswer) return;
     const cell = intervalRound.play === 'b' ? intervalRound.start : intervalRound.cellA;
     if (!cell) return;
     const midi = midiOf(cell.s, cell.f);
@@ -4681,14 +4965,17 @@
     } else {
       from = intervalRound.start;
       const main = intervalRound.targets && intervalRound.targets.length ? intervalRound.targets[0] : null;
-      to = main;
+      to = (intervalRound.lastOk && intervalRound.pick) ? intervalRound.pick : main;
     }
     if (!from || !to) return;
     const m1 = midiOf(from.s, from.f);
     const m2 = midiOf(to.s, to.f);
     ensureAudio().then(() => {
-      /* \u590D\u7528\u73B0\u6709\u548C\u5F26\u64AD\u653E\u5668\uFF1A\u5148\u8D77\u70B9\u3001\u540E\u76EE\u6807\uFF0C\u5F62\u6210\u6E05\u6670\u7684\u300C\u4E24\u4E2A\u97F3\u300D */
-      audio.playChord([m1, m2], { strum: 'strum', msPerString: 450 });
+      /* \u590D\u7528\u73B0\u6709\u548C\u5F26\u64AD\u653E\u5668\uFF1A\u4F20\u663E\u5F0F { midi, s, f }\uFF08\u4E0D\u4F20 stringNumber \u4FDD\u6301\u4E25\u683C\u8D77\u70B9\u2192\u76EE\u6807\u987A\u5E8F\uFF09\uFF0C\u675C\u7EDD\u89C6\u89C9\u8BEF\u5339\u914D\u5230 ifaint */
+      audio.playChord(
+        [{ midi: m1, s: from.s, f: from.f }, { midi: m2, s: to.s, f: to.f }],
+        { strum: 'strum', msPerString: 450 }
+      );
     });
   }
 
@@ -4710,6 +4997,7 @@
     if (intervalRound.submitted) return;
     if (!cell) return;
     const snap = intervalRound.snap || intervalSnapshot();
+    if (cell.f < (snap.minFret || 0) || cell.f > snap.maxFret) return;
 
     const same = intervalRound.pick && sameCell(intervalRound.pick, cell);
     if (same) {
@@ -4819,11 +5107,11 @@
     /* \u7B54\u540E\u64AD\u653E\u5B8C\u6574\u97F3\u7A0B\uFF08\u7B54\u5BF9\u7B54\u9519\u90FD\u64AD\uFF09 */
     playIntervalReveal();
 
-    /* \u81EA\u52A8\u8FDB\u5165\u4E0B\u4E00\u9898 */
+    /* \u81EA\u52A8\u8FDB\u5165\u4E0B\u4E00\u9898\uFF08\u5E76\u76F4\u63A5\u5F00\u59CB\u8BA1\u65F6\uFF0C\u4E0D\u53D7\u300C\u624B\u52A8\u70B9\u4E0B\u4E00\u9898\u662F\u5426\u81EA\u52A8\u5F00\u59CB\u300D\u7275\u5236\uFF09 */
     if (ok && snap.autoNextOnCorrect) {
       intervalRound.pendingNext = setTimeout(() => {
         intervalRound.pendingNext = null;
-        if (intervalRound.state === 'answered') advanceInterval();
+        if (intervalRound.state === 'answered') advanceInterval(true);
       }, 900);
     }
   }
@@ -4894,13 +5182,10 @@
   }
 
   /* \u4E0B\u4E00\u9898 / \u65B0\u4E00\u8F6E */
-  function advanceInterval() {
+  function advanceInterval(forceAutoStart) {
     if (intervalRound.state === 'answered') {
       intervalRound.idx++;
-      /* \u300C\u70B9\u4E0B\u4E00\u9898\u81EA\u52A8\u5F00\u59CB\u300D\uFF1A\u53EA\u5BF9\u300C\u624B\u52A8\u5F00\u59CB\u300D\u7684\u4EBA\u6709\u610F\u4E49 \u2014\u2014
-         \u81EA\u52A8\u5F00\u59CB\u6A21\u5F0F\u4E0B waitStart \u672C\u6765\u5C31\u662F false\uFF0C\u4F20\u4EC0\u4E48\u503C\u90FD\u4E0D\u5F71\u54CD\u3002
-         \u4EE5\u524D\u8FD9\u91CC\u5199\u6B7B false\uFF0C\u7B49\u4E8E\u624B\u52A8\u6A21\u5F0F\u4E0B\u70B9\u4E0B\u4E00\u9898\u6C38\u8FDC\u505C\u5728\u906E\u7F69\u4E0A\u3002 */
-      nextIntervalQuestion(store.settings.intervalAutoStartNext !== false);
+      nextIntervalQuestion(forceAutoStart === true || store.settings.intervalAutoStartNext !== false);
       return;
     }
     if (intervalRound.state === 'idle') {
@@ -4967,7 +5252,7 @@
          B\uFF1A\u9898\u76EE\u662F\u300C\u67D0\u4E2A\u97F3\u300D\uFF0C\u526F\u6807\u9898\u8BF4\u660E\u5B83\u5728\u591A\u5C11\u54C1\u4EE5\u5185\u3001\u4E00\u5171\u51E0\u4E2A\u4F4D\u7F6E\u3002 */
       const scope = playA
         ? '\u627E\u51FA\u7B2C ' + q.s + ' \u5F26\u4E0A\u7684\u5168\u90E8 ' + name
-        : '\u627E\u51FA\u5B83\u5728 ' + rangeFretMax() + ' \u54C1\u4EE5\u5185\u7684\u5168\u90E8 ' + n + ' \u4E2A\u4F4D\u7F6E';
+        : '\u627E\u51FA\u5B83\u5728 ' + rangeLabel(currentRange()) + ' \u5185\u7684\u5168\u90E8 ' + n + ' \u4E2A\u4F4D\u7F6E';
       $('#posSub').textContent = round.waitStart
         ? (playA ? '\u7B2C ' + q.s + ' \u5F26 \u00B7 \u70B9\u4E0B\u65B9\u300C\u5F00\u59CB\u300D\u540E\u8BA1\u65F6\u5E76\u51FA\u58F0' : '\u70B9\u4E0B\u65B9\u300C\u5F00\u59CB\u300D\u540E\u8BA1\u65F6\u5E76\u51FA\u58F0')
         : asking
@@ -5236,7 +5521,7 @@
       }
     }
     // \u7B54\u9519\u540E\u5148\u505C\u4F4F\uFF1A\u7528\u6237\u53EF\u4EE5\u53CD\u590D\u70B9\u300C\u518D\u542C\u4E00\u6B21\u300D\uFF0C\u786E\u8BA4\u6B63\u786E\u97F3\u540E\u518D\u9760 Enter / \u70B9\u6309\u94AE\u8FDB\u5165\u4E0B\u4E00\u9898
-    const pauseOnWrong = !isCorrect && (posMode ? posPauseOnWrong() : store.settings.pauseOnWrong);
+    const pauseOnWrong = !isCorrect && (posMode ? posPauseOnWrong() : pauseOnWrongFor('note'));
     setNextCard(pauseOnWrong ? '\u5DF2\u542C\u61C2\u4E86\uFF0C\u4E0B\u4E00\u9898 \u203A' : '\u4E0B\u4E00\u9898 \u203A',
       pauseOnWrong ? '\u5EFA\u8BAE\u5148\u6309\u7A7A\u683C\u91CD\u542C\u6B63\u786E\u7684\u58F0\u97F3' : 'Enter \u7ACB\u5373\u8FDB\u5165', true);
     renderSidebar();
@@ -5250,20 +5535,18 @@
     // \u7B54\u9519\u540E\u6682\u505C\uFF1A\u7528\u6237\u542C\u5B8C/\u786E\u8BA4\u540E\u6309 Enter \u6216\u70B9\u6309\u94AE\u518D\u8FDB\u5165\u4E0B\u4E00\u9898
     if (pauseOnWrong) return;
 
-    /* \u81EA\u52A8\u8FDB\u5165\u4E0B\u4E00\u9898\uFF08Q44\uFF1Apos \u8BFB\u81EA\u5DF1\u90A3\u4EFD\u5F00\u5173\uFF09\u3002
-       \u627E\u4F4D\u7F6E\u73A9\u6CD5 B \u4E00\u9898\u5373\u4E00\u56DE\u5408 \u2192 \u81EA\u52A8\u8FDB\u5165 = \u76F4\u63A5\u5F00\u65B0\u56DE\u5408\uFF0C\u800C\u4E0D\u662F idx++\u3002 */
+    /* \u81EA\u52A8\u8FDB\u5165\u4E0B\u4E00\u9898\uFF08pos \u4E0E note \u5404\u81EA\u8BFB\u81EA\u5DF1\u7684\u5F00\u5173\uFF09\u3002
+       \u627E\u4F4D\u7F6E\u73A9\u6CD5 B \u4E00\u9898\u5373\u4E00\u56DE\u5408 \u2192 \u81EA\u52A8\u8FDB\u5165 = \u76F4\u63A5\u5F00\u65B0\u56DE\u5408\u5E76\u5F00\u59CB\u8BA1\u65F6\uFF0C\u4F46\u5FC5\u987B\u4EC5\u5728\u7B54\u5BF9\u65F6\u89E6\u53D1\u3002 */
     const autoNext = posMode ? posAutoNextOnCorrect() : store.settings.autoNextOnCorrect;
-    /* A \u7528\u627E\u4F4D\u7F6E\u81EA\u5DF1\u7684 posStartMode\uFF08\u7B2C 7 \u6761\uFF1A\u4E0D\u518D\u501F\u7528\u97F3\u540D\u6A21\u5F0F\u7684 startMode\uFF09\uFF1B
-       B \u4E00\u9898\u4E00\u56DE\u5408\uFF0C\u81EA\u52A8\u63A8\u8FDB\u5C31\u7B49\u4EF7\u4E8E\u300C\u4E0B\u4E00\u9898\u8981\u4E0D\u8981\u81EA\u52A8\u5F00\u59CB\u300D\uFF08Q29\uFF09\u3002 */
     const autoMode = posMode
-      ? (posPlayA() ? startModeOf('pos') === 'auto' : posAutoStartOnNext())
+      ? startModeOf('pos') === 'auto'
       : startModeOf('note') === 'auto';
-    if (posMode && !posPlayA() && autoNext) {
+    if (posMode && !posPlayA() && isCorrect && autoNext) {
       setNextCard('\u81EA\u52A8\u4E0B\u4E00\u9898\u2026', '\u6309 Enter \u7ACB\u5373\u8FDB\u5165', true);
       round.pendingNext = setTimeout(() => {
         round.pendingNext = null;
         if (round.state !== 'answered' || !round.current || round.current.key !== key) return;
-        userAdvance();
+        userAdvance(true);
       }, 900);
       return;
     }
@@ -5286,15 +5569,15 @@
         round.pendingNext = null;
         if (round.state !== 'answered' || !round.current || round.current.key !== key) return;
         /* B \u4E00\u9898\u4E00\u56DE\u5408\uFF1A\u81EA\u52A8\u8FDB\u5165 = \u76F4\u63A5\u5F00\u65B0\u56DE\u5408\uFF0C\u4E0D\u80FD\u8D70 idx++\uFF08\u5426\u5219\u4F1A\u649E\u4E0A finishRound\uFF09 */
-        if (posMode && !posPlayA()) { userAdvance(); return; }
+        if (posMode && !posPlayA()) { userAdvance(true); return; }
         round.idx++;
         nextQuestion();
       }, delay);
     }
   }
 
-  /* \u70B9\u51FB\u201C\u4E0B\u4E00\u9898\u201D\u65F6\uFF1A\u82E5\u5F00\u542F\u4E86\u201C\u70B9\u51FB\u4E0B\u4E00\u9898\u81EA\u52A8\u5F00\u59CB\u201D\uFF0C\u76F4\u63A5\u5F00\u59CB\u4E0B\u4E00\u9898\u8BA1\u65F6 */
-  function userAdvance() {
+  /* \u70B9\u51FB\u201C\u4E0B\u4E00\u9898\u201D\u65F6\uFF1A\u82E5\u5F00\u542F\u4E86\u201C\u70B9\u51FB\u4E0B\u4E00\u9898\u81EA\u52A8\u5F00\u59CB\u201D\u6216\u7531\u81EA\u52A8\u4E0B\u4E00\u9898\u89E6\u53D1\uFF0C\u76F4\u63A5\u5F00\u59CB\u4E0B\u4E00\u9898\u8BA1\u65F6 */
+  function userAdvance(forceAutoStart) {
     /* \u672C\u8F6E\u5DF2\u7ED3\u675F\uFF08state = 'idle'\uFF09\uFF1A\u6B64\u65F6\u300C\u4E0B\u4E00\u9898\u300D\u6309\u94AE\u7684\u6587\u6848\u662F\u300C\u5F00\u59CB\u65B0\u4E00\u8F6E\u300D\uFF0C
        \u70B9\u5B83/\u6309 Enter \u5E94\u8BE5\u5F00\u65B0\u4E00\u8F6E\u3002\u4EE5\u524D\u8FD9\u91CC\u76F4\u63A5 return\uFF0C\u5BFC\u81F4\u4E00\u8F6E\u7B54\u5B8C\u540E
        \u6309\u94AE\u548C Enter \u90FD\u6CA1\u53CD\u5E94\u3002 */
@@ -5306,25 +5589,23 @@
       return;
     }
     if (round.state !== 'answered' || !round.current) return;
-    /* \u627E\u4F4D\u7F6E\u73A9\u6CD5 B\uFF1A\u4E00\u9898\u5373\u4E00\u56DE\u5408 \u2014\u2014 \u70B9\u300C\u4E0B\u4E00\u9898\u300D\u4E0D\u662F\u300C\u8FDB\u5165\u672C\u8F6E\u4E0B\u4E00\u9898\u300D\uFF0C
-       \u800C\u662F\u76F4\u63A5\u5F00\u65B0\u7684\u4E00\u56DE\u5408\uFF08\u65B0\u97F3\u3001\u65B0\u8BA1\u65F6\uFF09\uFF0C\u6C38\u8FDC\u4E0D\u51FA\u73B0\u300C\u672C\u8F6E\u5B8C\u6210\u300D\u3002
-       Q44\uFF1A\u4E0B\u4E00\u9898\u8981\u4E0D\u8981\u81EA\u52A8\u5F00\u59CB\uFF0C\u7531 pos \u81EA\u5DF1\u90A3\u4E2A\u5F00\u5173\u51B3\u5B9A\uFF08\u9ED8\u8BA4\u5173\uFF09\u3002 */
+    /* \u627E\u4F4D\u7F6E\u73A9\u6CD5 B\uFF1A\u4E00\u9898\u5373\u4E00\u56DE\u5408 \u2014\u2014 \u70B9\u300C\u4E0B\u4E00\u9898\u300D\u76F4\u63A5\u5F00\u65B0\u56DE\u5408\u3002 */
     if (store.settings.mode === 'pos' && !posPlayA()) {
       if (round.pendingNext) { clearTimeout(round.pendingNext); round.pendingNext = null; }
       setNextCard('\u4E0B\u4E00\u9898 \u203A', '', false);
       const pn = $('#posNext');
       if (pn) pn.hidden = true;
-      /* \u300C\u672C\u9898\u6210\u7EE9\u300D\u53EA\u4FDD\u7559\u5230\u70B9\u4E0B\u4E00\u9898\u4E3A\u6B62\uFF08D67\uFF09\uFF1A\u6E05\u6389\u540E\u56FE2 \u56DE\u5230\u5168 `\u2014`\u3001
-         \u56FE1 \u638C\u63E1\u533A\u56DE\u5230 `\uFF1F`\uFF0C\u4E0B\u4E00\u9898\u5F00\u59CB\u524D\u4E0D\u4F1A\u6CC4\u9732\u672C\u9898\u7684\u683C\u5B50\u4FE1\u606F\u3002 */
       if (store.posBStats) store.posBStats.last = null;
       startRound();
-      const auto = posAutoStartOnNext();
-      if (auto && round.current) { round.waitStart = false; applyWaitingUI(false); beginQuestion(); }
+      const auto = forceAutoStart === true || posAutoStartOnNext() || startModeOf('pos') === 'auto';
+      if (auto && round.current && round.waitStart) { round.waitStart = false; applyWaitingUI(false); beginQuestion(); }
       return;
     }
-    const autoStart = store.settings.mode === 'pos'
-      ? posAutoStartOnNext()
-      : store.settings.autoStartOnNext !== false;    if (round.pendingNext) { clearTimeout(round.pendingNext); round.pendingNext = null; }
+    const autoStart = forceAutoStart === true
+      || (store.settings.mode === 'pos'
+        ? posAutoStartOnNext()
+        : store.settings.autoStartOnNext !== false);
+    if (round.pendingNext) { clearTimeout(round.pendingNext); round.pendingNext = null; }
     setNextCard('\u4E0B\u4E00\u9898 \u203A', '', false);
     round.idx++;
     if (autoStart) {
@@ -5435,16 +5716,21 @@
     const requested = store.settings.optionCount === 'inf' ? Infinity : Number(store.settings.optionCount);
     let pcs;
     if (requested === Infinity) {
-      // \u65E0\u9650\u9009\u9879\uFF1A\u5217\u51FA\u5168\u90E8 12 \u4E2A\u97F3\uFF08\u987A\u5E8F\u968F\u673A\uFF09\uFF0C\u6BCF\u4E2A\u90FD\u5E26\u8BD5\u542C\u6309\u94AE
-      pcs = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+      // \u5168\u90E8\u5141\u8BB8\u97F3\u7EA7\uFF1A\u5217\u51FA\u5F53\u524D\u5347\u964D\u8C03\u8BBE\u7F6E\u5141\u8BB8\u7684\u5168\u90E8\u97F3\uFF08\u987A\u5E8F\u968F\u673A\uFF09\uFF0C\u4E0D\u518D\u65E0\u89C6\u5347\u964D\u8C03\u8FC7\u6EE4
+      pcs = shuffle(allowedPcs());
     } else {
       pcs = makeOptionSet(correctPc, requested);
     }
     q.options = pcs;
-    // \u9009\u9879\u591A\u65F6\u81EA\u52A8\u53D8\u5C0F\u5B57\uFF0C\u4FDD\u8BC1\u4E00\u884C\u653E\u5F97\u4E0B
+    // \u9009\u9879\u591A\u65F6\u81EA\u52A8\u53D8\u5C0F\u5B57\uFF0C\u4FDD\u8BC1\u4E00\u5C4F\u653E\u5F97\u4E0B\uFF1B\u5F85\u5F00\u59CB\u9636\u6BB5\u4E25\u683C\u4FDD\u7559 masked \u6298\u53E0\u6001\uFF0C\u9632\u6B62\u6539\u8BBE\u7F6E\u65F6\u63D0\u524D\u6491\u51FA\u6EDA\u52A8\u6761
     const n = pcs.length;
+    const isMasked = !!(round.waitStart && store.settings.mode !== 'pos');
+    const useTwoRows = requested === Infinity && n > 7;
     box.style.setProperty('--opt-count', String(n));
-    box.className = 'options ' + (n <= 4 ? 'few' : n <= 7 ? 'mid' : n <= 10 ? 'many' : 'max') + (requested === Infinity ? ' inf-opts' : '');
+    box.className = 'options '
+      + (n <= 4 ? 'few' : n <= 7 ? 'mid' : n <= 10 ? 'many' : 'max')
+      + (useTwoRows ? ' inf-opts' : '')
+      + (isMasked ? ' masked' : '');
     pcs.forEach((pc, i) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -5606,23 +5892,29 @@
   }
   /* \u53EA\u4FDD\u7559 SVG \u6307\u677F\u771F\u6B63\u4F1A\u8BFB\u7684\u72B6\u6001\uFF1A\u60AC\u505C\u683C \u4E0E \u5F53\u524D\u8303\u56F4\u54C1\u6570\u3002
      \uFF08\u539F\u6765\u7684 W/H/rows/xNut/fretT \u7B49\u662F Canvas \u624B\u7ED8\u7684\u51E0\u4F55\u53C2\u6570\uFF0C\u5DF2\u968F\u7ED8\u5236\u4EE3\u7801\u79FB\u9664\u3002\uFF09 */
-  const board = { hover: null, maxFret: 12 };
+  const board = { hover: null, minFret: 0, maxFret: 12 };
 
-  function computeLayout() {
-    const maxFret = rangeFretMax();
-    board.maxFret = maxFret;
-    /* SVG \u6307\u677F\u4E5F\u8981\u8DDF\u7740\u53EA\u663E\u793A\u5230\u5BF9\u5E94\u54C1\u6570\uFF08\u539F\u6765\u5199\u6B7B 12 \u54C1\uFF0C
-       \u5BFC\u81F4\u8BBE\u7F6E\u91CC\u9009\u300C0-5 \u54C1\u300D\u65F6\u6307\u677F\u4ECD\u7136\u753B\u6EE1 12 \u54C1\uFF09\u3002
-       \u4E09\u5757\u6307\u677F\u5404\u6709\u5404\u7684\u8303\u56F4\uFF0C\u5FC5\u987B\u5206\u522B\u8BBE\u7F6E\uFF1A
-         #fretboard      \u2190 noteRange\uFF08\u97F3\u540D\u6A21\u5F0F\uFF09
-         #posFretboard   \u2190 posRange \uFF08\u627E\u4F4D\u7F6E\u6A21\u5F0F\uFF09
-         #chordFretboard \u2190 chordRange\uFF08\u548C\u5F26\u6A21\u5F0F\uFF09
-       \u4EE5\u524D\u524D\u4E24\u5757\u5171\u7528 settings.range\uFF0C\u4E8E\u662F\u4EFB\u4E00\u6A21\u5F0F\u6539\u8303\u56F4\u53E6\u4E00\u5757\u4E5F\u8DDF\u7740\u53D8\u3002 */
+  function computeLayout(opts) {
+    const curR = parseRange(currentRange());
+    board.minFret = curR.min;
+    board.maxFret = curR.max;
+    /* \u56DB\u5757\u6307\u677F\u5404\u6709\u5404\u7684\u8303\u56F4 [minFret, maxFret]\uFF0C\u5FC5\u987B\u5206\u522B\u8BBE\u7F6E\uFF1A
+         #fretboard         \u2190 noteRange\uFF08\u97F3\u540D\u6A21\u5F0F\uFF09
+         #posFretboard      \u2190 posRange \uFF08\u627E\u4F4D\u7F6E\u6A21\u5F0F\uFF09
+         #chordFretboard    \u2190 chordRange\uFF08\u548C\u5F26\u6A21\u5F0F\uFF09
+         #intervalFretboard \u2190 intervalRange\uFF08\u97F3\u7A0B\u6A21\u5F0F\uFF09 */
     if (typeof boardSvg !== 'undefined' && boardSvg.loaded && typeof boardSvg.setRange === 'function') {
-      boardSvg.setRange(Number(store.settings.noteRange.split('-')[1]) || 12, ['fretboard']);
-      boardSvg.setRange(Number(store.settings.posRange.split('-')[1]) || 12, ['posFretboard']);
-      boardSvg.setRange(chordRangeFretMax(), ['chordFretboard']);
-      boardSvg.setRange(intervalFretMax(), ['intervalFretboard']);
+      const nr = parseRange(store.settings.noteRange);
+      const pr = parseRange(store.settings.posRange);
+      const ir = parseRange(store.settings.intervalRange);
+      const crMin = chordRangeFretMin();
+      const crMax = chordRangeFretMax();
+      const o = opts || null;
+      const optFor = (bid) => (o && o.targetId === bid ? o : null);
+      boardSvg.setRange(nr.min, nr.max, ['fretboard'], optFor('fretboard'));
+      boardSvg.setRange(pr.min, pr.max, ['posFretboard'], optFor('posFretboard'));
+      boardSvg.setRange(crMin, crMax, ['chordFretboard'], optFor('chordFretboard'));
+      boardSvg.setRange(ir.min, ir.max, ['intervalFretboard'], optFor('intervalFretboard'));
     }
   }
 
@@ -5713,9 +6005,10 @@
     if (store.settings.mode === 'pos' && store.settings.posShowAllNames) {
       allNames = [];
       const F = BOARD.fretX;
+      const minFret = typeof boardSvg.minFretOf === 'function' ? boardSvg.minFretOf(paintId) : rangeFretMin();
       const maxFret = boardSvg.maxFretOf(paintId);
       STRINGS.forEach((st) => {
-        for (let f = 0; f <= maxFret; f++) {
+        for (let f = minFret; f <= maxFret; f++) {
           /* \u54C1\u683C k \u5360 [F[k-1], F[k]]\uFF1B\u7A7A\u5F26\u6CA1\u6709\u54C1\u683C\uFF0C\u5BBD\u5EA6\u6309\u52A0\u7C97\u7434\u6795\u7B97\u3002
              \u4EE5\u524D\u6309 [F[f], F[f+1]] \u7B97\uFF0C\u6574\u6761\u6307\u677F\u7684\u97F3\u540D\u4E5F\u8DDF\u7740\u53F3\u504F\u4E00\u683C\u3002 */
           const cellW = f === 0 ? BOARD.nutW : (F[f] - F[f - 1]);
@@ -5725,10 +6018,9 @@
       });
     }
 
-    /* \u627E\u4F4D\u7F6E\u73A9\u6CD5 A \u53EA\u8003\u4E00\u6839\u5F26\uFF1A\u628A\u5176\u4F59\u4E94\u6761\u538B\u6697\uFF0C\u53EA\u7559\u9898\u76EE\u5F26\u4E00\u6761\u4EAE\u5E26\uFF08Q23/Q27\uFF09\u3002
-       \u8FD9\u662F\u300C\u544A\u8BC9\u4F60\u8BE5\u770B\u54EA\u6839\u5F26\u300D\uFF0C\u4E0D\u662F\u7ED9\u7B54\u6848 \u2014\u2014 \u5F26\u5728\u526F\u6807\u9898\u91CC\u5DF2\u7ECF\u5199\u4E86\u3002 */
+    /* \u627E\u4F4D\u7F6E\u73A9\u6CD5 A \u53EA\u8003\u4E00\u6839\u5F26\uFF1A\u628A\u5176\u4F59\u4E94\u6761\u538B\u6697\uFF0C\u53EA\u7559\u9898\u76EE\u5F26\u4E00\u6761\u4EAE\u5E26\uFF08\u4EC5\u5728\u5F00\u59CB\u7B54\u9898\u540E\u5C55\u793A\uFF0C\u7B49\u5F85\u906E\u7F69\u4E0B\u4E0D\u900F\u9898\uFF09\u3002 */
     let dimStrings = null;
-    if (store.settings.mode === 'pos' && posPlayA() && q && q.s != null) {
+    if (store.settings.mode === 'pos' && posPlayA() && q && q.s != null && !round.waitStart) {
       dimStrings = { keep: q.s };
     }
 
@@ -5771,16 +6063,13 @@
     const item = chordRound.current;
     const play = chordRound.play || 'a';
     const paint = { marks: [], picks: [], dimCols: [], barres: [] };
-    if (!item) { boardSvg.paint(paint, 'chordFretboard'); return; }
+    if (!item || chordRound.waitStart) { boardSvg.paint(paint, 'chordFretboard'); return; }
 
     /* \u9898\u9762\u4E09\u6837\u4E4B\u4E00\uFF1A\u4E0D\u53D1\u58F0\u7684\u5F26\u538B\u6697\uFF08\u4E24\u79CD\u73A9\u6CD5\u90FD\u6709\uFF0CA \u662F\u300C\u9898\u9762\u5DF2\u538B\u6697\u300D\uFF0CB \u662F\u9898\u9762\u672C\u8EAB\uFF09 */
     paint.dimCols = chordDimStrings(item);
 
     if (play === 'b') {
-      /* B \u73A9\u6CD5\uFF1A\u9898\u9762 = \u4E00\u6574\u6761\u6307\u6CD5\uFF0C\u4E2D\u6027\u8272\u3001\u53EA\u8BFB\u3001\u4E0D\u753B\u6700\u4F4E\u6309\u54C1\u4EAE\u6846\uFF08\u00A74.7\uFF09\u3002
-         \u7B49\u5F85\u5F00\u59CB\u9636\u6BB5\u5FC5\u987B\u4EC0\u4E48\u70B9\u90FD\u4E0D\u753B \u2014\u2014 \u6307\u677F\u672C\u8EAB\u5C31\u662F\u8FD9\u9053\u9898\u7684\u9898\u9762\uFF0C
-         \u906E\u7F69\u8FD8\u6CA1\u70B9\u5F00\u5C31\u753B\u51FA\u6765\u7B49\u4E8E\u63D0\u524D\u6CC4\u9898\uFF08\u00A74.7.4 \u9632\u6CC4\u9898\u7B2C 2 \u6761\uFF09\u3002 */
-      if (chordRound.waitStart) { boardSvg.paint(paint, 'chordFretboard'); return; }
+      /* B \u73A9\u6CD5\uFF1A\u9898\u9762 = \u4E00\u6574\u6761\u6307\u6CD5\uFF0C\u4E2D\u6027\u8272\u3001\u53EA\u8BFB\u3001\u4E0D\u753B\u6700\u4F4E\u6309\u54C1\u4EAE\u6846\uFF08\u00A74.7\uFF09\u3002 */
       item.fr.forEach((f, i) => {
         if (f >= 0) paint.marks.push({ s: 6 - i, f: f, kind: 'given' });
       });
@@ -5802,6 +6091,7 @@
 
     if (chordRound.state === 'asking' && !chordRound.waitStart) {
       /* \u7B54\u9898\u4E2D\uFF1A\u7528\u6237\u6446\u7684\u843D\u5B50\uFF08\u6A59\u8272\uFF09\u3002\u9489\u5B50\u5355\u72EC\u4E00\u79CD\u989C\u8272\uFF0C\u4E0D\u753B\u6210\u843D\u5B50\u3002 */
+      paint.chordPhase = 'asking';
       for (let i = 0; i < 6; i++) {
         const f = frets[i];
         if (f == null || f < 0) continue;
@@ -5810,18 +6100,45 @@
         paint.picks.push({ s: s, f: f });
       }
     } else if (chordRound.state === 'answered') {
-      /* \u7B54\u5B8C\uFF1A\u9010\u5F26\u548C\u9898\u5E93\u90A3\u4E00\u884C\u6BD4\u3002
-         answer = \u4E0E\u7B54\u6848\u76F8\u540C\uFF1Bwrong = \u6446\u4E86\u4F46\u7B54\u6848\u4E0D\u8FD9\u4E48\u6446\uFF1B
-         missed = \u7B54\u6848\u8981\u54CD\u4F46\u7528\u6237\u6CA1\u6446\uFF08\u53EA\u5728\u7B54\u9519\u65F6\u6807\uFF0C\u7B54\u5BF9\u65F6\u4E0D\u5B58\u5728\uFF09\u3002 */
       const ans = chordRound.answer || item.fr;
-      for (let i = 0; i < 6; i++) {
-        const want = ans[i];
-        const got = frets[i];
-        const s = 6 - i;
-        if (got != null && got >= 0) {
-          paint.marks.push({ s: s, f: got, kind: got === want ? 'answer' : 'wrong' });
-        } else if (want >= 0 && chordRound.lastOk === false) {
-          paint.marks.push({ s: s, f: want, kind: 'missed' });
+      if (chordRound.lastOk === true) {
+        /* \u5168\u90E8\u7B54\u5BF9\uFF1A\u4FDD\u7559\u661F\u661F\u539F\u8272\u5E76\u5404\u81EA\u6563\u53D1\u7EFF\u8272\u5149\u6655\uFF08luthier-fx.js \u6309 chordPhase==='correct' \u7ED8\u5236\uFF09 */
+        paint.chordPhase = 'correct';
+        for (let i = 0; i < 6; i++) {
+          const want = ans[i];
+          if (want < 0) continue;
+          const s = 6 - i;
+          if (item.pins.indexOf(s) >= 0) continue;
+          paint.marks.push({ s: s, f: want, kind: 'answer' });
+        }
+      } else if (chordRound.revealAnswer) {
+        /* \u7B2C\u4E8C\u62CD\uFF08\u7EA2\u661F\u7834\u788E\u540E\uFF09\uFF1A\u53EA\u5448\u73B0\u5B8C\u6574\u6B63\u786E\u7B54\u6848\u5E76\u8FDE\u7EBF\uFF08\u542B\u6A2A\u6309\uFF09\uFF0C\u4E0D\u518D\u6B8B\u7559\u7EA2/\u9EC4\u8BCA\u65AD\u70B9 */
+        paint.chordPhase = 'revealed';
+        for (let i = 0; i < 6; i++) {
+          const f = ans[i];
+          if (f < 0) continue;
+          const s = 6 - i;
+          if (item.pins.indexOf(s) >= 0) continue;
+          paint.marks.push({ s: s, f: f, kind: 'answer' });
+        }
+        if (item.barre > 0) {
+          const sp = chordSoundingSpan(ans);
+          if (sp.s1 && sp.s2 > sp.s1) {
+            paint.barres.push({ s1: sp.s1, s2: sp.s2, f: item.barre, kind: 'answer' });
+          }
+        }
+      } else {
+        /* \u7B2C\u4E00\u62CD\uFF08\u8BCA\u65AD\u6001\uFF09\uFF1A\u7B54\u5BF9\u7684\u661F\u663E\u793A\u7EFF\u8272\uFF0C\u7B54\u9519\u7684\u661F\u663E\u793A\u7EA2\u8272\uFF0C\u672A\u7B54\u7684\u661F\u663E\u793A\u9EC4\u8272 */
+        paint.chordPhase = 'diagnose';
+        for (let i = 0; i < 6; i++) {
+          const want = ans[i];
+          const got = frets[i];
+          const s = 6 - i;
+          if (got != null && got >= 0) {
+            paint.marks.push({ s: s, f: got, kind: got === want ? 'answer' : 'wrong' });
+          } else if (want >= 0) {
+            paint.marks.push({ s: s, f: want, kind: 'missed' });
+          }
         }
       }
     }
@@ -5833,28 +6150,12 @@
       if (f >= 0) paint.marks.push({ s: s, f: f, kind: 'pin' });
     });
 
-    /* \u7528\u6237\u6446\u7684\u6A2A\u6309 */
-    (chordRound.barres || []).forEach((b) => {
-      if (item.pins.indexOf(b.s1) >= 0 && item.pins.indexOf(b.s2) >= 0) return;
-      paint.barres.push({ s1: b.s1, s2: b.s2, f: b.f, kind: 'picked' });
-    });
-
-    /* \u770B\u7B54\u6848 / \u7B2C\u4E8C\u6B21\u7B54\u9519\uFF1A\u628A\u7B54\u6848\u6574\u6761\u753B\u51FA\u6765 */
-    if (chordRound.revealAnswer && chordRound.answer) {
-      const ans = chordRound.answer;
-      for (let i = 0; i < 6; i++) {
-        const f = ans[i];
-        if (f < 0) continue;
-        const s = 6 - i;
-        if (item.pins.indexOf(s) >= 0) continue;    // \u9489\u5B50\u5DF2\u7ECF\u753B\u4E86
-        paint.marks.push({ s: s, f: f, kind: 'answer' });
-      }
-      if (item.barre > 0) {
-        const sp = chordSoundingSpan(ans);
-        if (sp.s1 && sp.s2 > sp.s1) {
-          paint.barres.push({ s1: sp.s1, s2: sp.s2, f: item.barre, kind: 'answer' });
-        }
-      }
+    /* \u7528\u6237\u6446\u7684\u6A2A\u6309\uFF08\u7EA2\u661F\u7834\u788E\u590D\u73B0\u7B54\u6848\u540E\u4E0D\u518D\u53E0\u52A0\u7528\u6237\u65E7\u6A2A\u6309\uFF09 */
+    if (!(chordRound.state === 'answered' && chordRound.revealAnswer && chordRound.lastOk === false)) {
+      (chordRound.barres || []).forEach((b) => {
+        if (item.pins.indexOf(b.s1) >= 0 && item.pins.indexOf(b.s2) >= 0) return;
+        paint.barres.push({ s1: b.s1, s2: b.s2, f: b.f, kind: 'picked' });
+      });
     }
 
     /* \u6A2A\u6309\u8986\u76D6\u7684\u5F26\u4E0A\u4E0D\u518D\u753B\u540C\u54C1\u5706\u70B9\uFF1A\u4E00\u6839\u6A2A\u6309\u5DF2\u7ECF\u628A\u8FD9\u51E0\u6839\u5F26\u538B\u5728\u4E00\u8D77\u4E86\uFF0C
@@ -5930,6 +6231,27 @@
     return item.fr[6 - s] >= 0;
   }
 
+  /** \u8FD9\u4E2A\u54C1\u4F4D\u5728\u8FD9\u9053\u9898\u91CC\u5141\u8BB8\u843D\u5B50\u5417\uFF1A
+   *  \u84DD\u6846\uFF08item.minF\uFF09\u662F\u6700\u4F4E\u6309\u54C1\uFF0C\u84DD\u6846\u5DE6\u4FA7\u7684\u6309\u54C1\u533A\uFF081..minF-1\uFF09\u4E0D\u53EF\u70B9\u51FB\uFF1B
+   *  0 \u54C1\u4E3A\u7A7A\u5F26\uFF08\u7434\u6795\uFF09\uFF0C\u5F00\u653E\u548C\u5F26\uFF08\u5982 D/Em \u6700\u4F4E\u6309\u54C1\u5728 2 \u54C1\u4F46\u542B\u7A7A\u5F26\uFF09\u4ECD\u9700\u53EF\u70B9\u3002 */
+  function chordFretAllowed(f) {
+    if (f == null || f < 0) return false;
+    const snap = chordRound.snap;
+    const minR = snap && typeof snap.minFret === 'number' ? snap.minFret : chordRangeFretMin();
+    const maxR = snap && typeof snap.maxFret === 'number' ? snap.maxFret : chordRangeFretMax();
+    if (f > maxR) return false;
+    if (minR > 0 && f < minR) return false;
+    if (f === 0) return true;
+    const item = chordRound.current;
+    if (item && item.minF > 0 && f < item.minF) return false;
+    return true;
+  }
+
+  /** \u8BE5\u5F26-\u54C1\u683C\u5728\u5F53\u524D A \u73A9\u6CD5\u9898\u9762\u4E0B\u662F\u5426\u5141\u8BB8\u4EA4\u4E92 */
+  function chordCellAllowed(s, f) {
+    return !chordIsPinned(s) && chordStringAllowed(s) && chordFretAllowed(f);
+  }
+
   /** \u70B9\u843D\u5728\u54EA\u6761\u5DF2\u6709\u6A2A\u6309\u4E0A */
   function chordBarreAt(cell) {
     const list = chordRound.barres || [];
@@ -5947,12 +6269,12 @@
     return chordBarreAt({ s: s, f: f }) >= 0;
   }
 
-  /** \u843D\u4E00\u4E2A\u6309\u54C1\u70B9\uFF08\u540C\u683C\u518D\u70B9 = \u64A4\u56DE\uFF09\u3002\u9489\u4F4F\u7684\u5F26\u62D2\u7EDD\u3002 */
+  /** \u843D\u4E00\u4E2A\u6309\u54C1\u70B9\uFF08\u540C\u683C\u518D\u70B9 = \u64A4\u56DE\uFF09\u3002\u9489\u4F4F\u7684\u5F26\u3001\u538B\u6697\u5F26\u3001\u84DD\u6846\u5DE6\u4FA7\u6309\u54C1\u533A\u62D2\u7EDD\u3002 */
   function chordPlace(s, f) {
     if (chordRound.state !== 'asking' || chordRound.waitStart) return false;
     if ((chordRound.play || 'a') !== 'a') return false;
     if (chordIsPinned(s)) return false;
-    if (f < 0) return false;
+    if (!chordFretAllowed(f)) return false;
     if (!chordStringAllowed(s)) return false;
     const idx = 6 - s;
     const cur = chordRound.frets[idx];
@@ -6000,7 +6322,7 @@
   function chordAddBarre(s1, s2, f) {
     if (chordRound.state !== 'asking' || chordRound.waitStart) return false;
     if ((chordRound.play || 'a') !== 'a') return false;
-    if (!(f > 0)) return false;
+    if (!(f > 0) || !chordFretAllowed(f)) return false;
     const lo = Math.min(s1, s2);
     const hi = Math.max(s1, s2);
     if (hi - lo < 1) return false;
@@ -6042,15 +6364,67 @@
     renderChordFretboard();
   }
 
-  /** \u770B\u7B54\u6848\uFF1A\u628A\u7B54\u6848\u6574\u6761\u753B\u51FA\u6765\uFF08\u8BB0\u4E3A\u300C\u770B\u8FC7\u7B54\u6848\u300D\uFF0C\u7B56\u5212\u4E66 \u00A74.6\uFF09 */
-  function chordRevealAnswer() {
-    if (chordRound.state !== 'asking' || chordRound.waitStart) return false;
+  /** \u7B54\u9519\u540E\u7B2C\u4E8C\u62CD\uFF08\u81EA\u52A8 1.25 \u79D2\u5230\u8FBE\u6216\u624B\u52A8\u70B9\u51FB\u300C\u770B\u7B54\u6848\u300D\uFF09\uFF1A
+   *  1) \u628A\u6240\u6709\u7B54\u9519\u7684\u7EA2\u661F\u5F15\u7206\u7834\u788E\u6D88\u6563\uFF1B
+   *  2) \u590D\u73B0\u5B8C\u6574\u6B63\u786E\u7B54\u6848\u5E76\u9010\u9897\u8FDE\u7EBF\uFF0C\u540C\u6B65\u626B\u5F26\u64AD\u4E00\u6B21\u6B63\u786E\u548C\u5F26\u3002 */
+  function triggerChordRevealAfterWrong(fromAuto) {
+    if (chordRound.pendingReveal) {
+      clearTimeout(chordRound.pendingReveal);
+      chordRound.pendingReveal = null;
+    }
     if ((chordRound.play || 'a') !== 'a') return false;
+    if (chordRound.state !== 'answered' || chordRound.lastOk !== false || chordRound.revealAnswer) return false;
+    const item = chordRound.current;
+    if (!item) return false;
+    const ans = chordRound.answer || item.fr;
+    const wrongCells = [];
+    for (let i = 0; i < 6; i++) {
+      const got = chordRound.frets[i];
+      if (got != null && got >= 0 && got !== ans[i]) {
+        wrongCells.push({ s: 6 - i, f: got });
+      }
+    }
+    if (wrongCells.length && window.luthierFx && typeof window.luthierFx.shatterCells === 'function') {
+      window.luthierFx.shatterCells('chordFretboard', wrongCells);
+    }
+    chordRound.revealAnswer = true;
+    renderChordFretboard();
+    syncChordUI();
+    /* \u590D\u73B0\u6B63\u786E\u7B54\u6848\u65F6\u626B\u5F26\u64AD\u4E00\u6B21\u6B63\u786E\u6307\u6CD5\uFF0C\u5F62\u6210\u300C\u542C\u9519 \u2192 \u7EA2\u661F\u788E\u88C2 \u2192 \u542C\u5BF9+\u8FDE\u7EBF\u300D\u95ED\u73AF */
+    const snap = chordRound.snap || chordSettingsSnapshot();
+    if (snap.soundOn !== false && !soundOf('chord').muted && ans && ans.some((f) => f >= 0)) {
+      playChordFromFrets(ans, snap.strum);
+    }
+    return true;
+  }
+
+  /** \u770B\u7B54\u6848\uFF1A\u628A\u7B54\u6848\u6574\u6761\u753B\u51FA\u6765\uFF08\u8BB0\u4E3A\u300C\u770B\u8FC7\u7B54\u6848\u300D\uFF0C\u7B56\u5212\u4E66 \u00A74.6\uFF09\u3002
+   *  \u82E5\u5DF2\u7B54\u9519\u5904\u4E8E\u7B2C\u4E00\u62CD\u8BCA\u65AD\u6001\uFF0C\u5219\u76F4\u63A5\u89E6\u53D1\u7EA2\u661F\u7834\u788E\u5E76\u590D\u73B0\u8FDE\u7EBF\u6B63\u786E\u7B54\u6848\uFF08\u4E0D\u91CD\u590D\u8BA1\u5206\uFF09\u3002 */
+  function chordRevealAnswer() {
+    if ((chordRound.play || 'a') !== 'a') return false;
+    if (chordRound.state === 'answered' && chordRound.lastOk === false && !chordRound.revealAnswer) {
+      return triggerChordRevealAfterWrong(false);
+    }
+    if (chordRound.state !== 'asking' || chordRound.waitStart) return false;
+    if (chordRound.pendingReveal) {
+      clearTimeout(chordRound.pendingReveal);
+      chordRound.pendingReveal = null;
+    }
     chordRound.revealed = true;
     chordRound.revealAnswer = true;
     const item = chordRound.current;
     if (!item) return false;
     const ans = chordRound.answer || item.fr;
+    const wrongCells = [];
+    for (let i = 0; i < 6; i++) {
+      const got = chordRound.frets[i];
+      if (got != null && got >= 0 && got !== ans[i]) {
+        wrongCells.push({ s: 6 - i, f: got });
+      }
+    }
+    if (wrongCells.length && window.luthierFx && typeof window.luthierFx.shatterCells === 'function') {
+      window.luthierFx.shatterCells('chordFretboard', wrongCells);
+    }
     const next = ans.slice();
     item.pins.forEach((s) => { next[6 - s] = ans[6 - s]; });
     chordRound.frets = next;
@@ -6062,7 +6436,6 @@
     chordRound.interactive = false;
     renderChordFretboard();
     renderChordFeedback(false, false, chordRound.verdict || { errors: [] });
-    if (item.barre > 0 && (chordRound.snap ? chordRound.snap.autoBarreHint : true)) revealBarreTips();
     /* \u770B\u7B54\u6848 = \u672C\u9898\u6CA1\u7B54\u5BF9\uFF0C\u4F46\u8981\u505C\u4F4F\u7B49\u7528\u6237\u70B9\u300C\u4E0B\u4E00\u9898\u300D */
     chordRound.submitted = true;
     chordRound.state = 'answered';
@@ -6100,9 +6473,9 @@
    * --------------------------------------------------------------- */
 
   /* \u7EDF\u4E00\u547D\u4E2D\u5165\u53E3\uFF1A\u5750\u6807\u6362\u7B97\u4E0E\u683C\u5B50\u5224\u5B9A\u90FD\u4EA4\u7ED9 boardSvg\uFF08\u5B83\u6309 viewBox \u7B97\uFF0C\u4E0E\u8303\u56F4\u65E0\u5173\uFF09 */
-  function boardHit(cv, ev) {
+  function boardHit(cv, ev, opts) {
     if (typeof boardSvg === 'undefined' || !boardSvg.loaded) return null;
-    return boardSvg.hitTest(ev.clientX, ev.clientY, cv.id || 'fretboard');
+    return boardSvg.hitTest(ev.clientX, ev.clientY, cv.id || 'fretboard', opts);
   }
 
   // \u627E\u4F4D\u7F6E\u6A21\u5F0F\uFF1A\u70B9\u51FB = \u9009\u4E2D/\u53D6\u6D88\u4E00\u4E2A\u683C\u5B50\uFF08\u4E0D\u518D\u7528\u201C\u540C\u5F26\u6216\u540C\u54C1\u201D\u7684\u5BBD\u677E\u5224\u5B9A\uFF09
@@ -6112,7 +6485,8 @@
       if (store.settings.mode !== 'pos') return;
       // \u968F\u610F\u70B9\u51FB\u6A21\u5F0F\u4E0B\u4E0D\u505A hover \u63CF\u8FB9\uFF08\u4E0D\u4EA7\u751F\u4EFB\u4F55\u6807\u8BB0\uFF09
       const canHover = round.state === 'asking' && !round.waitStart && !store.settings.posFreeClick;
-      const hit = canHover ? boardHit(cv, ev) : null;
+      const raw = canHover ? boardHit(cv, ev) : null;
+      const hit = (raw && raw.f >= rangeFretMin() && raw.f <= rangeFretMax()) ? raw : null;
       const changed = (!!hit !== !!board.hover) || (hit && board.hover && (hit.s !== board.hover.s || hit.f !== board.hover.f));
       board.hover = hit;
       if (changed) renderFretboard();
@@ -6120,10 +6494,11 @@
     cv.addEventListener('pointerleave', () => { board.hover = null; renderFretboard(); });
     cv.addEventListener('click', (ev) => {
       if (store.settings.mode !== 'pos') return;
-      const cell = boardHit(cv, ev);
+      const free = !!store.settings.posFreeClick;
+      const cell = boardHit(cv, ev, free ? { allowOutOfRange: true } : null);
       if (!cell) return;
       // \u968F\u610F\u70B9\u51FB\uFF08\u8C03\u8BD5\uFF09\uFF1A\u53EA\u53D1\u58F0\uFF0C\u4E0D\u5224\u5206\u3001\u4E0D\u7559\u6807\u8BB0\uFF0C\u4EFB\u4F55\u72B6\u6001\u4E0B\u90FD\u53EF\u70B9
-      if (store.settings.posFreeClick) { freeClickPlay(cell); return; }
+      if (free) { freeClickPlay(cell); return; }
       if (round.state !== 'asking') return;
       if (round.waitStart) { beginQuestion(); return; }   // \u70B9\u6307\u677F\u4E5F\u80FD\u5F00\u59CB\u8BA1\u65F6
       togglePick(cell);
@@ -6163,16 +6538,26 @@
       const cell = boardHit(cv, ev);
       if (!cell) return;
 
-      /* \u5DE6\u952E\u70B9\u5728\u5DF2\u6709\u6A2A\u6309\u4E0A = \u5220\u6389\u6574\u6761\uFF08\u7B56\u5212\u4E66 \u00A74.5\uFF09 */
+      /* \u5DE6\u952E\u70B9\u5728\u5DF2\u6709\u6A2A\u6309\u4E0A = \u5220\u6389\u6574\u6761\u6A2A\u6309\u53CA\u5B83\u538B\u4F4F\u7684\u540C\u54C1\u6309\u5F26\uFF08\u7B56\u5212\u4E66 \u00A74.5\uFF09 */
       if (ev.button === 0) {
         const bi = chordBarreAt(cell);
         if (bi >= 0) {
-          chordRound.barres.splice(bi, 1);
+          const removed = chordRound.barres.splice(bi, 1)[0];
+          if (removed) {
+            const lo = Math.min(removed.s1, removed.s2);
+            const hi = Math.max(removed.s1, removed.s2);
+            for (let s = lo; s <= hi; s += 1) {
+              if (chordIsPinned(s)) continue;
+              if (chordRound.frets[6 - s] === removed.f) chordRound.frets[6 - s] = -1;
+            }
+          }
           syncChordUI();
           renderChordFretboard();
           return;
         }
       }
+
+      if (!chordCellAllowed(cell.s, cell.f)) return;
 
       const wantBarre = ev.button === 2 || !!chordRound.barreMode;
       chordDrag = {
@@ -6200,18 +6585,18 @@
         chordDrag.last = cell;
         if (chordDrag.barre) {
           const f = chordDrag.start.f;
-          if (f > 0) {
+          if (f > 0 && chordFretAllowed(f)) {
             const s1 = Math.min(chordDrag.start.s, cell.s);
             const s2 = Math.max(chordDrag.start.s, cell.s);
             chordRound.previewBarre = { s1: s1, s2: s2, f: f };
             /* \u6A2A\u6309\u9884\u89C8\u65F6\u4E0D\u8981\u5355\u70B9\u9884\u89C8\uFF0C\u4E24\u4E2A\u4E00\u8D77\u753B\u4F1A\u82B1 */
             chordRound.preview = null;
           } else {
-            chordRound.preview = cell;
+            chordRound.preview = chordCellAllowed(cell.s, cell.f) ? cell : null;
           }
         } else {
-          /* \u5355\u70B9\u62D6\u52A8\uFF1A\u53EA\u5438\u9644\u5230\u8BB8\u53EF\u5F26\u4E0E\u54C1\u683C\u5E26\u4E2D\u7EBF */
-          chordRound.preview = { s: cell.s, f: cell.f };
+          /* \u5355\u70B9\u62D6\u52A8\uFF1A\u53EA\u5438\u9644\u5230\u8BB8\u53EF\u5F26\u4E0E\u8BB8\u53EF\u54C1\u683C */
+          chordRound.preview = chordCellAllowed(cell.s, cell.f) ? { s: cell.s, f: cell.f } : null;
           chordRound.previewBarre = null;
         }
         renderChordFretboard();
@@ -6219,12 +6604,11 @@
       }
 
       /* \u672A\u6309\u4E0B\uFF1A\u5F31\u63D0\u793A\uFF08\u672C\u6765\u5C31\u6709\u7684 hover\uFF09\u3002
-         \u88AB\u5DF2\u6709\u6A2A\u6309\u76D6\u4F4F\u7684\u683C\u5B50\u4E0D\u7ED9\u9884\u89C8\u6846 \u2014\u2014 \u90A3\u91CC\u5DF2\u7ECF\u6709\u6839\u624B\u6307\u4E86\uFF0C
-         \u518D\u98D8\u4E00\u4E2A\u865A\u7EBF\u6846\u4F1A\u50CF\u662F\u300C\u8FD9\u91CC\u8FD8\u80FD\u518D\u70B9\u4E00\u4E0B\u300D\uFF08\u7528\u6237 m05376 \u53CD\u9988\uFF09\u3002 */
+         \u88AB\u5DF2\u6709\u6A2A\u6309\u76D6\u4F4F\u3001\u9759\u97F3\u5F26\u3001\u9489\u5B50\u5F26\u3001\u6216\u84DD\u6846\u5DE6\u4FA7\u6309\u54C1\u533A\u4E0D\u7ED9\u9884\u89C8\u661F\u3002 */
       const canHover = chordRound.state === 'asking' && !chordRound.waitStart
         && (chordRound.play || 'a') === 'a';
       const raw = canHover ? boardHit(cv, ev) : null;
-      const hit = (raw && chordBarreCovers(raw.s, raw.f)) ? null : raw;
+      const hit = (raw && !chordBarreCovers(raw.s, raw.f) && chordCellAllowed(raw.s, raw.f)) ? raw : null;
       const changed = (!!hit !== !!board.hover)
         || (hit && board.hover && (hit.s !== board.hover.s || hit.f !== board.hover.f));
       board.hover = hit;
@@ -6323,17 +6707,23 @@
     if (mode === 'pos') return store.posCards[key] || null;
     return store.cards[key] || null;
   }
-  /** \u638C\u63E1\u7B49\u7EA7 0\u20137 \u2192 \u5FBD\u7AE0\u914D\u8272\uFF1A0 \u7070 / 1\u20132 \u7EA2 / 3\u20134 \u7425\u73C0 / 5\u20137 \u7EFF\uFF08D14\uFF09 */
-  function levelClass(lvl) {
+  /** \u5224\u65AD\u4E00\u5F20\u5361\u7247/\u5355\u5143\u662F\u5426\u5DF2\u7ECF\u7EC3\u4E60\u8FC7\uFF08\u533A\u5206\u300C\u4ECE\u672A\u63A5\u89E6\u300D\u4E0E\u300C\u7B54\u9519\u9000\u56DE 0 \u7EA7\u7684\u91CD\u5B66\u4E2D\u300D\uFF09 */
+  function isCardTouched(card) {
+    if (!card) return false;
+    return ((card.a || 0) + (card.e || 0) + (card.right || 0) + (card.wrong || 0)) > 0;
+  }
+  /** \u638C\u63E1\u7B49\u7EA7 0\u20138 \u2192 \u5FBD\u7AE0\u914D\u8272\uFF1A\u672A\u63A5\u89E6 \u7070 / \u91CD\u5B66\u4E2D\u6216\u521D\u5B66\u2013\u5DE9\u56FA \u7EA2 / \u719F\u6089\u2013\u826F\u597D \u7425\u73C0 / \u7A33\u56FA\u2013\u5927\u5E08 \u7EFF */
+  function levelClass(lvl, touched) {
     const v = clamp(Math.round(Number(lvl) || 0), 0, SRS_INTERVALS.length);
-    if (v <= 0) return 'neutral';
+    if (v <= 0) return touched ? 'bad' : 'neutral';
     if (v <= 2) return 'bad';
     if (v <= 4) return 'warn';
     return 'ok';
   }
-  function levelBadgeText(lvl) {
-    const v = clamp(Math.round(Number(lvl) || 0), 0, SRS_INTERVALS.length - 1);
-    return v <= 0 ? '\u672A\u63A5\u89E6' : '\u638C\u63E1 \u00B7 ' + LEVEL_LABEL[v];
+  function levelBadgeText(lvl, touched) {
+    const v = clamp(Math.round(Number(lvl) || 0), 0, SRS_INTERVALS.length);
+    if (v <= 0) return touched ? LEVEL_LABEL[0] : '\u672A\u63A5\u89E6';
+    return '\u638C\u63E1 \u00B7 ' + (LEVEL_LABEL[v] || LEVEL_LABEL[LEVEL_LABEL.length - 1]);
   }
   /** \u9519\u8BEF\u7387\u4E09\u6863\uFF1A<10% \u7EFF / 10\u201325% \u7425\u73C0 / >25% \u7EA2\uFF08D27\uFF09 */
   function errClassOf(rate) {
@@ -6500,15 +6890,29 @@
   /* ---- \u6982\u7387\u6C60\uFF1A\u4E0E build*Schedule() \u540C\u6E90\uFF0C\u4F46\u4E0D\u6392\u9664\u300C\u672C\u8F6E\u5DF2\u7528\u300D\uFF08D41\uFF09 ---- */
   function noteProbPool() {
     const cands = buildCandidates();
-    if (store.settings.novelty !== 'familiar') return cands;
-    const fam = cands.filter((c) => store.cards[c.key] && store.cards[c.key].a > 0);
-    return fam.length >= 4 ? fam : cands;
+    const nov = noveltyFor('note');
+    if (nov === 'familiar') {
+      const fam = cands.filter((c) => store.cards[c.key] && store.cards[c.key].a > 0);
+      return fam.length >= 4 ? fam : cands;
+    }
+    if (nov === 'new') {
+      const freshCands = cands.filter((c) => !store.cards[c.key] || !(store.cards[c.key].a > 0));
+      return freshCands.length >= 4 ? freshCands : cands;
+    }
+    return cands;
   }
   function posProbPool() {
     const units = posUnits();
-    if (store.settings.novelty !== 'familiar') return units;
-    const fam = units.filter(posUnitSeen);
-    return fam.length >= 4 ? fam : units;
+    const nov = noveltyFor('pos');
+    if (nov === 'familiar') {
+      const fam = units.filter(posUnitSeen);
+      return fam.length >= 4 ? fam : units;
+    }
+    if (nov === 'new') {
+      const freshUnits = units.filter((u) => !posUnitSeen(u));
+      return freshUnits.length >= 4 ? freshUnits : units;
+    }
+    return units;
   }
 
   function intervalNameOf(id) {
@@ -6565,9 +6969,10 @@
       const target = (round.state === 'answered')
         ? q.s + ' \u5F26 \u00B7 ' + q.f + ' \u54C1 \u00B7 ' + answerName
         : q.s + ' \u5F26 \u00B7 ' + q.f + ' \u54C1 \u00B7 \uFF1F';
+      const touched = (a + e) > 0;
       renderCard(p, {
-        badgeClass: levelClass(card ? card.lvl : 0),
-        badgeText: levelBadgeText(card ? card.lvl : 0),
+        badgeClass: levelClass(card ? card.lvl : 0, touched),
+        badgeText: levelBadgeText(card ? card.lvl : 0, touched),
         target: target,
         errRateText: rate === null ? DASH : Math.round(rate) + '%',
         errClass: errClassOf(rate),
@@ -6699,15 +7104,16 @@
           badges = cells.map((c) => {
             const card = store.posCards[posKey(c.s, c.f)];
             const lvl = card ? (card.lvl || 0) : 0;
-            return '<span class="stat-badge ' + levelClass(lvl) + '">'
-              + c.s + '\u5F26' + c.f + '\u54C1 \u00B7 ' + levelBadgeText(lvl).replace('\u638C\u63E1 \u00B7 ', '') + '</span>';
+            const touched = isCardTouched(card);
+            return '<span class="stat-badge ' + levelClass(lvl, touched) + '">'
+              + c.s + '\u5F26' + c.f + '\u54C1 \u00B7 ' + levelBadgeText(lvl, touched).replace('\u638C\u63E1 \u00B7 ', '') + '</span>';
           }).join('');
         }
       }
       renderCard(p, {
         badges: badges,
-        badgeClass: levelClass(ust ? ust.lvl : 0),
-        badgeText: levelBadgeText(ust ? ust.lvl : 0),
+        badgeClass: levelClass(ust ? ust.lvl : 0, n > 0),
+        badgeText: levelBadgeText(ust ? ust.lvl : 0, n > 0),
         target: target,
         errRateText: rate === null ? DASH : Math.round(rate) + '%',
         errClass: errClassOf(rate),
@@ -6847,8 +7253,10 @@
     /* \u4E8B\u4EF6\u59D4\u6258\uFF1Achip \u662F\u6BCF\u6B21\u91CD\u5EFA\u7684\uFF0C\u4E0D\u80FD\u9010\u4E2A\u7ED1\u3002 */
     const host = $('#scFilter');
     if (!host) return;
+    let scScrollQuietUntil = 0;
     const tipOf = (t) => (t && t.closest ? t.closest('[data-tip]') : null);
     host.addEventListener('pointerover', (ev) => {
+      if (performance.now() < scScrollQuietUntil) return;
       const o = tipOf(ev.target);
       if (o) scTipShow(o);
     });
@@ -6872,6 +7280,15 @@
       if (scTipOwner && !scTipOwner.contains(ev.target)) scTipHide();
     });
     window.addEventListener('scroll', () => scTipHide(), { passive: true });
+    const sb = $('#settingsBody');
+    if (sb) {
+      const hushScTip = () => {
+        scScrollQuietUntil = performance.now() + 180;
+        if (scTipOwner) scTipHide();
+      };
+      sb.addEventListener('wheel', hushScTip, { passive: true, capture: true });
+      sb.addEventListener('scroll', hushScTip, { passive: true });
+    }
     window.addEventListener('resize', () => scTipHide());
   }
 
@@ -6961,9 +7378,10 @@
     /* \u2014\u2014 \u628A\u4F4D\uFF084\uFF0C\u542B\u300C\u5168\u90E8\u300D\uFF09\u2014\u2014 */
     const pbox = $('#scPositionChips');
     pbox.innerHTML = '';
+    const posAll = (cnt.position.low || 0) + (cnt.position.mid || 0) + (cnt.position.high || 0);
     SC_POS_VALUES.forEach((v) => {
       const on = (s.chordPosition || 'all') === v;
-      const n = v === 'all' ? cnt.total : (cnt.position[v] || 0);
+      const n = v === 'all' ? posAll : (cnt.position[v] || 0);
       pbox.appendChild(scChip('position', v, SC_POS_LABEL[v], n, { on, radio: true, keepClickable: v === 'all' }));
     });
 
@@ -7065,8 +7483,8 @@
             : (chordRound.waitStart ? '\u5F00\u59CB\u540E\u663E\u793A\u672C\u9898\u8BB0\u5F55' : '\u7B54\u5B8C\u672C\u9898\u540E\u663E\u793A'),
         }
         : {
-          badgeClass: levelClass(card ? card.lvl : 0),
-          badgeText: levelBadgeText(card ? card.lvl : 0),
+          badgeClass: levelClass(card ? card.lvl : 0, (a + e) > 0),
+          badgeText: levelBadgeText(card ? card.lvl : 0, (a + e) > 0),
           target: target,
           errRateText: rate === null ? DASH : Math.round(rate) + '%',
           errClass: errClassOf(rate),
@@ -7174,9 +7592,10 @@
       } else {
         target = 'A \u2192 B \u00B7 \uFF1F';
       }
+      const touched = (a + e) > 0;
       renderCard(p, {
-        badgeClass: levelClass(card ? card.lvl : 0),
-        badgeText: levelBadgeText(card ? card.lvl : 0),
+        badgeClass: levelClass(card ? card.lvl : 0, touched),
+        badgeText: levelBadgeText(card ? card.lvl : 0, touched),
         target: target,
         errRateText: rate === null ? DASH : Math.round(rate) + '%',
         errClass: errClassOf(rate),
@@ -7339,7 +7758,7 @@
         : answered
           ? '\u7B54\u6848\u5DF2\u63ED\u6653'
           : (item.pins.length ? '\u7070\u8272\u7684\u662F\u9898\u76EE\u5DF2\u7ECF\u9489\u4F4F\u7684\u5F26\uFF0C\u4E0D\u7528\u7BA1\u5B83 \u00B7 ' : '')
-            + posLabel + ' \u00B7 \u8303\u56F4 0\u2013' + snap.maxFret + ' \u54C1';
+            + posLabel + ' \u00B7 \u8303\u56F4 ' + rangeLabel(snap.range || store.settings.chordRange);
     }
     syncChordListenButton();
   }
@@ -7517,11 +7936,12 @@
     }
     const mask = $('#chordStartMask');
     if (mask) mask.hidden = !chordRound.waitStart;
-    /* \u300C\u770B\u7B54\u6848\u300D\u53EA\u5728 A \u73A9\u6CD5\u80FD\u7B54\u7684\u65F6\u5019\u624D\u6709\u610F\u4E49\uFF1A
-       B \u73A9\u6CD5\u6574\u5757\u6307\u677F\u5C31\u662F\u9898\u9762\uFF0C\u672C\u6765\u5C31\u6CA1\u6709\u300C\u7B54\u6848\u300D\u53EF\u770B\uFF0C\u7559\u7740\u662F\u4E00\u9897\u70B9\u4E86\u6CA1\u53CD\u5E94\u7684\u6B7B\u952E\uFF1B
-       \u5DF2\u7ECF\u7B54\u5B8C\uFF08\u6216\u8FD8\u6CA1\u5F00\u59CB\uFF09\u65F6\u540C\u7406\uFF0C\u6309\u4E0B\u53BB\u4E5F\u53EA\u4F1A return false\u3002 */
+    /* \u300C\u770B\u7B54\u6848\u300D\u5728 A \u73A9\u6CD5\u4F5C\u7B54\u4E2D\uFF0C\u6216\u7B54\u9519\u5904\u4E8E\u7B2C\u4E00\u62CD\u8BCA\u65AD\u6001\uFF08\u5C1A\u672A\u590D\u73B0\u7B54\u6848\uFF09\u65F6\u53EF\u89C1\uFF1B
+       B \u73A9\u6CD5\u6574\u5757\u6307\u677F\u5C31\u662F\u9898\u9762\uFF0C\u59CB\u7EC8\u9690\u85CF\u3002 */
     const revealBtn = $('#chordReveal');
-    if (revealBtn) revealBtn.hidden = readOnly || !asking;
+    const canRevealWrong = !readOnly && chordRound.state === 'answered'
+      && chordRound.lastOk === false && !chordRound.revealAnswer;
+    if (revealBtn) revealBtn.hidden = readOnly || (!asking && !canRevealWrong);
     const nextBtn = $('#chordNext');
     /* \u4E0A\u4E00\u9898\u7684\u300C\u4E0B\u4E00\u9898\u300D\u4E0D\u80FD\u8DDF\u5230\u65B0\u9898\u4E0A\uFF1A\u65B0\u9898\u8FD8\u6CA1\u7B54\uFF0C\u6309\u94AE\u53EA\u4F1A\u5728\u70B9\u4E86\u4E4B\u540E\u4EC0\u4E48\u90FD\u4E0D\u505A\u3002 */
     if (nextBtn && chordRound.state === 'asking' && !chordRound.submitted) nextBtn.hidden = true;
@@ -7786,7 +8206,7 @@
     const rows = cards.sort((x, y) => x.due - y.due).map((c) => {
       const over = c.due <= now;
       return '<tr><td>' + c.s + ' \u5F26 ' + c.f + ' \u54C1</td><td>' + noteNameSharp(pcOf(midiOf(c.s, c.f))) +
-        '</td><td><span class="tag ' + tagCls(c.lvl) + '">' + (c.lvl === 0 ? LEVEL_LABEL[1] : LEVEL_LABEL[Math.min(c.lvl, 7)]) +
+        '</td><td><span class="tag ' + tagCls(c.lvl) + '">' + LEVEL_LABEL[clamp(c.lvl || 0, 0, SRS_INTERVALS.length)] +
         '</span></td><td style="color:' + (over ? 'var(--amber-2)' : 'inherit') + '">' +
         (over ? '\u73B0\u5728' : fmtRelative(c.due) + ' \u00B7 ' + fmtClock(c.due)) + '</td><td>' + c.a + ' / ' + c.e + '</td></tr>';
     });
@@ -7871,7 +8291,7 @@
         + '<td>' + dirTxt + '</td>'
         + '<td>' + (o.mode === 'equiv' ? '\u8DE8\u516B\u5EA6' : '\u7CBE\u786E') + '</td>'
         + '<td><span class="tag ' + tagCls(o.lvl) + '">'
-        + (o.lvl === 0 ? LEVEL_LABEL[1] : LEVEL_LABEL[Math.min(o.lvl, 7)]) + '</span></td>'
+        + LEVEL_LABEL[clamp(o.lvl || 0, 0, SRS_INTERVALS.length)] + '</span></td>'
         + '<td style="color:' + (over ? 'var(--amber-2)' : 'inherit') + '">' + when + '</td>'
         + '<td>' + o.a + ' / ' + o.e + '</td>'
         + '<td>' + err + '%</td>'
@@ -7891,47 +8311,51 @@
    * --------------------------------------------------------------- */
   function syncSettingsUI() {
     const s = store.settings;
+    const curMode = s.mode || 'note';
     const setRadio = (name, value) => {
       const el = document.querySelector('input[name="' + name + '"][value="' + value + '"]');
       if (el) el.checked = true;
     };
-    /* \u8303\u56F4\u5355\u9009\u663E\u793A\u7684\u662F\u300C\u5F53\u524D\u6A21\u5F0F\u300D\u81EA\u5DF1\u7684\u503C\uFF0C\u4E0D\u662F\u53E6\u4E00\u4E2A\u6A21\u5F0F\u7684\u3002
-       \u97F3\u7A0B\u6A21\u5F0F\u6709\u81EA\u5DF1\u7684 intervalRange \u63A7\u4EF6\uFF1B\u5B83\u4E0D\u53C2\u4E0E note/pos \u7684\u8FD9\u5957\u5355\u9009\uFF0C
-       \u6240\u4EE5\u843D\u5230\u97F3\u7A0B\u6A21\u5F0F\u65F6\u7528\u517C\u5BB9\u5B57\u6BB5 range \u515C\u5E95\uFF0C\u4FDD\u8BC1\u9762\u677F\u4E0D\u4F1A\u663E\u793A\u6210\u9519\u7684\u3002 */
-    setRadio('range', store.settings.mode === 'interval'
+    /* \u8303\u56F4\u5355\u9009\u663E\u793A\u7684\u662F\u300C\u5F53\u524D\u6A21\u5F0F\u300D\u81EA\u5DF1\u7684\u503C\uFF0C\u4E0D\u662F\u53E6\u4E00\u4E2A\u6A21\u5F0F\u7684\u3002 */
+    setRadio('range', curMode === 'interval'
       ? (String(s.range || '0-12'))
       : currentRange());
-    setRadio('mode', s.mode);
-    setRadio('acc', s.accidental);
-    setRadio('novelty', s.novelty);
-    /* \u300C\u5F00\u59CB\u65B9\u5F0F\u300D\u6309\u6A21\u5F0F\u5404\u4E00\u4EFD\uFF08\u7B2C 7 \u6761\uFF09\uFF1A\u97F3\u540D\u8BFB startMode\u3001\u627E\u4F4D\u7F6E\u8BFB posStartMode\u3001
-       \u548C\u5F26\u8BFB chordStartMode\u3001\u97F3\u7A0B\u8BFB intervalStartMode\uFF08\u97F3\u7A0B\u6709\u81EA\u5DF1\u7684\u4E00\u5957\u63A7\u4EF6\uFF09\u3002 */
-    setRadio('startMode', modeStartMode());
+    setRadio('mode', curMode);
+    setRadio('acc', accidentalPrefFor(curMode));
+    setRadio('novelty', noveltyFor(curMode));
+    /* \u300C\u5F00\u59CB\u65B9\u5F0F\u300D\u6309\u6A21\u5F0F\u5404\u4E00\u4EFD\uFF1A\u97F3\u540D\u8BFB startMode\u3001\u627E\u4F4D\u7F6E\u8BFB posStartMode\uFF08\u548C\u5F26/\u97F3\u7A0B\u5728\u81EA\u5DF1\u4E13\u5C5E\u9875\u91CC\u540C\u6B65\uFF09\u3002 */
+    setRadio('startMode', startModeOf(curMode === 'pos' ? 'pos' : 'note'));
+    const curStrings = stringsFor(curMode);
     document.querySelectorAll('#stringChips input').forEach((inp) => {
-      inp.checked = s.strings.indexOf(Number(inp.dataset.str)) >= 0;
+      inp.checked = curStrings.indexOf(Number(inp.dataset.str)) >= 0;
     });
-    const inf = s.time === 'inf' || s.time === Infinity;
-    if (!inf) $('#timeRange').value = String(s.time);
-    $('#lvTime').textContent = limitLabel(s.time);
+    const curTime = timeFor(curMode);
+    const inf = curTime === 'inf' || curTime === Infinity;
+    if (!inf) $('#timeRange').value = String(curTime);
+    $('#lvTime').textContent = limitLabel(curTime);
     document.querySelectorAll('#timeQuick .btn').forEach((b) => {
       const v = b.dataset.sec;
-      b.classList.toggle('active', inf ? v === 'inf' : Number(v) === Number(s.time));
+      b.classList.toggle('active', inf ? v === 'inf' : Number(v) === Number(curTime));
     });
     $('#timeRange').classList.toggle('off', inf);
     $('#perFretCheck').checked = s.timePerFret === 'fret';
     renderStringTimes();
-    $('#sizeRange').value = String(s.size);
-    $('#lvSize').textContent = s.size + ' \u9898';
-    $('#autoPlay').checked = s.autoPlay;
-    $('#autoPlaySet').checked = s.autoPlay;
+    const curSize = sizeFor(curMode);
+    $('#sizeRange').value = String(curSize);
+    $('#lvSize').textContent = curSize + ' \u9898';
+    document.querySelectorAll('#sizeQuick .btn').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.size) === curSize);
+    });
+    $('#autoPlay').checked = autoPlayFor('note');
+    $('#autoPlaySet').checked = autoPlayFor(curMode);
     /* \u9759\u97F3 / \u97F3\u91CF\uFF1A\u56DB\u4E2A\u6A21\u5F0F\u5404\u5237\u5404\u7684\uFF08#volRange \u4E0E #muteSet \u663E\u793A\u5F53\u524D\u6A21\u5F0F\u7684\u503C\uFF09 */
     syncSoundUI();
-    $('#autoSection').checked = s.autoSection;
+    $('#autoSection').checked = autoSectionFor(curMode);
     // \u9009\u9879\u6570\u91CF
     const ocInf = s.optionCount === 'inf' || s.optionCount === Infinity;
-    const oc = ocInf ? 12 : clamp(Number(s.optionCount) || 7, 2, 12);
+    const oc = ocInf ? allowedPcs().length : clamp(Number(s.optionCount) || 7, 2, 12);
     if (!ocInf) $('#optionRange').value = String(oc);
-    $('#lvOptions').textContent = ocInf ? '\u65E0\u9650\uFF0812 \u4E2A\u5168\u5217\uFF09' : oc + ' \u4E2A';
+    $('#lvOptions').textContent = ocInf ? ('\u5168\u90E8\u5141\u8BB8\u97F3\u7EA7\uFF08' + allowedPcs().length + ' \u4E2A\uFF09') : oc + ' \u4E2A';
     document.querySelectorAll('#optionQuick .btn').forEach((b) => {
       b.classList.toggle('active', ocInf ? b.dataset.n === 'inf' : Number(b.dataset.n) === oc);
     });
@@ -7940,11 +8364,8 @@
     syncAccidentalUI();
     if ($('#debugModeSet')) $('#debugModeSet').checked = !!s.debugMode;
     applyDebugMode();
-    $('#pauseWrong').checked = s.pauseOnWrong !== false;
-    /* \u63A8\u8FDB\u5F00\u5173\u6309\u6A21\u5F0F\u5404\u4E00\u4EFD\uFF08\u7B2C 5 / 7 \u6761\uFF09\uFF1A
-       \u97F3\u540D = autoStartOnNext / autoNextOnCorrect\uFF0C
-       \u627E\u4F4D\u7F6E = posAutoStartOnNext / posAutoNextOnCorrect\uFF08Q44\uFF09\uFF0C
-       \u548C\u5F26 = chordAutoStartOnNext / chordAutoNextOnCorrect\uFF08\u72EC\u7ACB\u7684\u9ED8\u8BA4\u503C\uFF0C\u9ED8\u8BA4\u90FD\u5173\uFF09\u3002 */
+    $('#pauseWrong').checked = pauseOnWrongFor(curMode);
+    /* \u63A8\u8FDB\u5F00\u5173\uFF08\u97F3\u540D\u4E0E\u627E\u4F4D\u7F6E\u5728 #sec-practice \u5404\u81EA\u540C\u6B65\uFF0C\u548C\u5F26\u4E0E\u97F3\u7A0B\u5728\u4E13\u5C5E\u5206\u533A\u540C\u6B65\uFF09 */
     const pushOn = pushSettingsForCurrentMode();
     $('#autoStartNextSet').checked = pushOn.startNext;
     $('#autoNextCorrectSet').checked = pushOn.nextCorrect;
@@ -7953,10 +8374,25 @@
     if ($('#posFreeClickSet')) $('#posFreeClickSet').checked = !!s.posFreeClick;
     if ($('#posShowAllNamesSet')) $('#posShowAllNamesSet').checked = !!s.posShowAllNames;
     syncPosSettingsUI();
-    /* \u548C\u5F26\u6A21\u5F0F\u8BBE\u7F6E\uFF08\u72EC\u7ACB\u5B57\u6BB5\uFF0C\u7EDD\u4E0D\u4E0E\u5355\u97F3\u6A21\u5F0F\u5171\u4EAB\u9664\u58F0\u97F3\u4EE5\u5916\u7684\u9879\uFF09 */
+    /* \u548C\u5F26\u6A21\u5F0F\u8BBE\u7F6E\uFF08\u72EC\u7ACB\u5B57\u6BB5\uFF0C\u542B\u73A9\u6CD5 A/B \u9762\u677F\u4E92\u65A5\u540C\u6B65\uFF09 */
     syncChordSettingsUI();
-    /* \u97F3\u7A0B\u6A21\u5F0F\u8BBE\u7F6E\uFF08\u540C\u4E0A\uFF0C\u5168\u90E8\u72EC\u7ACB\u5B57\u6BB5\uFF09 */
+    /* \u97F3\u7A0B\u6A21\u5F0F\u8BBE\u7F6E\uFF08\u540C\u4E0A\uFF0C\u5168\u90E8\u72EC\u7ACB\u5B57\u6BB5\uFF0C\u542B\u73A9\u6CD5 A/B \u9762\u677F\u4E92\u65A5\u540C\u6B65\uFF09 */
     syncIntervalSettingsUI();
+  }
+
+  /* \u97F3\u7A0B\u8BBE\u7F6E\u9875\u5185\u8054\u62E6\u622A\u63D0\u793A\uFF08\u4E0D\u518D\u8BEF\u5199\u5230\u9690\u85CF\u7684\u300C\u6570\u636E\u4E0E\u91CD\u7F6E\u300DTab\uFF09 */
+  function setIntervalGuardNote(text) {
+    const el = $('#intervalGuardNote');
+    if (!el) return;
+    if (!text) {
+      el.hidden = true;
+      el.textContent = '';
+      el.className = 'field-tip data-note';
+      return;
+    }
+    el.hidden = false;
+    el.textContent = text;
+    el.className = 'field-tip data-note err';
   }
 
   /* ---------------------------------------------------------------
@@ -7975,8 +8411,13 @@
       if (el) el.checked = true;
     };
 
-    /* \u73A9\u6CD5 */
-    setRadio('intervalPlay', s.intervalPlay === 'b' ? 'b' : 'a');
+    /* \u73A9\u6CD5 + A/B \u4E13\u5C5E\u5206\u7EC4\u5BB9\u5668\u4E92\u65A5\u5207\u6362\uFF08\u4E0E\u548C\u5F26\u6A21\u5F0F\u540C\u6784\uFF09 */
+    const ivPlay = s.intervalPlay === 'b' ? 'b' : 'a';
+    setRadio('intervalPlay', ivPlay);
+    const ivABox = $('#intervalASettings');
+    const ivBBox = $('#intervalBSettings');
+    if (ivABox) ivABox.hidden = ivPlay !== 'a';
+    if (ivBBox) ivBBox.hidden = ivPlay !== 'b';
     /* \u8303\u56F4 */
     setRadio('intervalRange', String(s.intervalRange || '0-12'));
     /* \u65B9\u5411 */
@@ -8019,8 +8460,8 @@
 
     /* \u65F6\u95F4 */
     const useA = s.intervalTimeTarget !== 'b';
-    const tA = intervalTimeOf(s.intervalTimeA, 10);
-    const tB = intervalTimeOf(s.intervalTimeB, 15);
+    const tA = intervalTimeOf(s.intervalTimeA, 20);
+    const tB = intervalTimeOf(s.intervalTimeB, 30);
     const lvA = $('#lvIntervalTimeA');
     if (lvA) lvA.textContent = limitLabel(tA);
     const lvB = $('#lvIntervalTimeB');
@@ -8030,7 +8471,7 @@
     const curT = useA ? tA : tB;
     const infNow = curT === 'inf';
     if (tr) {
-      tr.value = String(infNow ? 10 : curT);
+      tr.value = String(infNow ? (useA ? 20 : 30) : curT);
       tr.classList.toggle('off', infNow);
     }
     document.querySelectorAll('#intervalTimeQuick .btn').forEach((b) => {
@@ -8044,6 +8485,9 @@
     if (sr) sr.value = String(size);
     const lvSize = $('#lvIntervalSize');
     if (lvSize) lvSize.textContent = size + ' \u9898';
+    document.querySelectorAll('#intervalSizeQuick .btn').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.isize) === size);
+    });
 
     /* \u5E03\u5C14\u5F00\u5173 */
     const setChk = (sel, val) => { const el = $(sel); if (el) el.checked = !!val; };
@@ -8113,17 +8557,18 @@
     if (isA) {
       const c = T.candidateCount(next);
       if (c < 4) {
-        /* \u963B\u6B62\u53D6\u6D88\uFF0C\u4FDD\u7559\u539F\u52FE\u9009\uFF0C\u5E76\u7ED9\u51FA\u7B80\u77ED\u539F\u56E0\uFF08\u4E0D\u52A0\u786E\u8BA4\u5F39\u7A97\uFF09 */
-        setDataNote('\u73A9\u6CD5 A \u81F3\u5C11\u9700\u8981\u51D1\u51FA 4 \u4E2A\u5019\u9009\u7B54\u6848\uFF0C\u5F53\u524D\u64CD\u4F5C\u4F1A\u8BA9\u5019\u9009\u4E0D\u8DB3\uFF0C\u5DF2\u963B\u6B62\u3002', 'err');
+        /* \u963B\u6B62\u53D6\u6D88\uFF0C\u4FDD\u7559\u539F\u52FE\u9009\uFF0C\u5E76\u5728\u97F3\u7A0B\u8BBE\u7F6E\u9875\u5185\u8054\u7ED9\u51FA\u660E\u786E\u539F\u56E0 */
+        setIntervalGuardNote('\u73A9\u6CD5 A \u81F3\u5C11\u9700\u8981\u51D1\u51FA 4 \u4E2A\u5019\u9009\u7B54\u6848\uFF0C\u5F53\u524D\u64CD\u4F5C\u4F1A\u8BA9\u5019\u9009\u4E0D\u8DB3\uFF0C\u5DF2\u963B\u6B62\u3002');
         renderIntervalSetChips('A');
         return;
       }
     } else if (!next.length) {
-      setDataNote('\u73A9\u6CD5 B \u81F3\u5C11\u8981\u4FDD\u7559\u4E00\u4E2A\u97F3\u7A0B\u3002', 'err');
+      setIntervalGuardNote('\u73A9\u6CD5 B \u81F3\u5C11\u8981\u4FDD\u7559\u4E00\u4E2A\u97F3\u7A0B\u3002');
       renderIntervalSetChips('B');
       return;
     }
 
+    setIntervalGuardNote('');
     store.settings[key] = next;
     save();
     renderIntervalSetChips(isA ? 'A' : 'B');
@@ -8158,23 +8603,27 @@
     applySettingsChange(store.settings.intervalAutoSection !== false);
   }
 
-  /* \u8BBE\u7F6E\u91CC\u201C\u6309\u5F26\u5355\u72EC\u9650\u65F6\u201D\u7684\u8F93\u5165\u6846 */
+  /* \u8BBE\u7F6E\u91CC\u201C\u6309\u5F26\u5355\u72EC\u9650\u65F6\u201D\u7684\u8F93\u5165\u6846\uFF08\u97F3\u540D\u4E0E\u627E\u4F4D\u7F6E\u5404\u81EA\u8BFB\u5199\u81EA\u5DF1\u7684 timePerString / posTimePerString\uFF09 */
   function renderStringTimes() {
     const box = $('#stringTimes');
-    const s = store.settings;
+    const mode = store.settings.mode === 'pos' ? 'pos' : 'note';
+    const curTime = timeFor(mode);
+    const tps = timePerStringFor(mode);
     box.innerHTML = STRINGS.map((st) => {
-      const v = (s.timePerString && s.timePerString[st.n] != null) ? s.timePerString[st.n] : '';
+      const v = (tps && tps[st.n] != null) ? tps[st.n] : '';
       return '<div class="st-row" data-str="' + st.n + '"><b>' + st.n + ' \u5F26</b>' +
-        '<input type="number" min="2" max="60" step="1" placeholder="' + (s.time === 'inf' ? '\u221E' : s.time) + '" value="' + v + '" />\u79D2' +
+        '<input type="number" min="2" max="60" step="1" placeholder="' + (curTime === 'inf' ? '\u221E' : curTime) + '" value="' + v + '" />\u79D2' +
         '<span class="st-eff">' + effectiveTimeHint(st.n) + '</span></div>';
     }).join('');
     box.querySelectorAll('input').forEach((inp) => {
       inp.addEventListener('change', () => {
         const n = Number(inp.parentElement.dataset.str);
         const val = inp.value.trim();
-        store.settings.timePerString = store.settings.timePerString || {};
-        if (val === '') delete store.settings.timePerString[n];
-        else store.settings.timePerString[n] = clamp(Number(val) || s.time, 2, 60);
+        const curMode = store.settings.mode === 'pos' ? 'pos' : 'note';
+        const map = timePerStringFor(curMode);
+        const fallback = timeFor(curMode);
+        if (val === '') delete map[n];
+        else map[n] = clamp(Number(val) || (fallback === 'inf' ? 10 : Number(fallback)), 2, 60);
         save();
         renderStringTimes();
         refreshCurrentLimit();
@@ -8182,11 +8631,14 @@
     });
   }
   function effectiveTimeHint(n) {
-    const lo = timeLimitFor(n, 0);
-    const hi = timeLimitFor(n, 12);
+    const minF = rangeFretMin();
+    const maxF = rangeFretMax();
+    const lo = timeLimitFor(n, minF);
+    const hi = timeLimitFor(n, maxF);
     const lab = (v) => (v === Infinity ? '\u4E0D\u9650\u65F6' : fmtShort(v));
     if (lo === hi) return '\u6BCF\u9898 ' + lab(lo);
-    return '\u5F00\u653E ' + lab(lo) + ' \u00B7 12 \u54C1 ' + lab(hi);
+    const loName = minF === 0 ? '\u5F00\u653E' : (minF + ' \u54C1');
+    return loName + ' ' + lab(lo) + ' \u00B7 ' + maxF + ' \u54C1 ' + lab(hi);
   }
 
   /* \u8BBE\u7F6E\u6539\u4E86\u9650\u65F6\u540E\uFF0C\u82E5\u5F53\u524D\u9898\u8FD8\u6CA1\u5F00\u59CB\uFF08\u6216\u6B63\u5728\u8BA1\u65F6\uFF09\uFF0C\u540C\u6B65\u65B0\u9650\u65F6 */
@@ -8225,8 +8677,8 @@
   function refreshIntervalLimit() {
     const snap = intervalRound.snap;
     if (!snap) return;
-    snap.timeA = intervalTimeOf(store.settings.intervalTimeA, 10);
-    snap.timeB = intervalTimeOf(store.settings.intervalTimeB, 15);
+    snap.timeA = intervalTimeOf(store.settings.intervalTimeA, 20);
+    snap.timeB = intervalTimeOf(store.settings.intervalTimeB, 30);
     intervalRound.limit = intervalLimitFor(intervalRound.cellA || intervalRound.start, intervalRound.cellB);
     intervalRound.infinite = intervalRound.limit === Infinity;
     if (intervalRound.state !== 'asking') return;
@@ -8264,12 +8716,11 @@
         snap.listenDuringAnswer = s.chordListenDuringAnswer !== false;
         snap.flat = chordAccidental() === 'flat';
         snap.soundOn = snap.play === 'b' ? (s.chordBSound !== false) : (s.chordASound !== false);
-        snap.hint = snap.play === 'b' ? (s.chordBHint || 'second') : (s.chordAHint || 'second');
-        snap.revealB = s.chordBReveal || 'wrongOnly';
+        snap.hint = snap.play === 'b' ? (s.chordBHint === 'first' ? 'first' : 'off') : (s.chordAHint || 'second');
+        snap.revealB = s.chordBReveal === 'off' ? 'off' : 'always';
         snap.optionCount = clamp(Number(s.chordBOptionCount) || 4, 3, 6);
         snap.distractor = s.chordBDistractor || 'mixed';
         snap.strict = !!s.chordBStrict;
-        snap.autoBarreHint = s.chordAutoBarreHint !== false;
         snap.timeN2f = chordTimeOf(s, 'n2f');
         snap.timeF2n = chordTimeOf(s, 'f2n');
         chordRound.limit = chordLimitFor();
@@ -8301,8 +8752,8 @@
         snap.listenDuringAnswer = s.intervalListenDuringAnswer !== false;
         snap.perFret = !!s.intervalPerFret;
         snap.autoNextOnCorrect = !!s.intervalAutoNextOnCorrect;
-        snap.timeA = intervalTimeOf(s.intervalTimeA, 10);
-        snap.timeB = intervalTimeOf(s.intervalTimeB, 15);
+        snap.timeA = intervalTimeOf(s.intervalTimeA, 20);
+        snap.timeB = intervalTimeOf(s.intervalTimeB, 30);
         /* \u9009\u9879\u6570\u91CF\u53EA\u5F71\u54CD\u73A9\u6CD5 A \u7684\u5E72\u6270\u9879\u6570\u91CF\uFF1A\u5F53\u573A\u91CD\u5EFA\u9009\u9879\uFF0C\u4E0D\u7528\u7B49\u4E0B\u4E00\u9898 */
         const wantCount = intervalOptionCount();
         if (snap.optionCount !== wantCount && intervalRound.play === 'a' && intervalRound.correct) {
@@ -8430,12 +8881,10 @@
     const noteMeta = $('#homeNoteMeta');
     const posMeta = $('#homePosMeta');
     const chordMeta = $('#homeChordMeta');
-    const mf = rangeFretMax();
-    if (noteMeta) noteMeta.textContent = '\u7EC3\u300C\u4F4D\u7F6E \u2192 \u97F3\u540D\u300D\u00B7 0\u2013' + mf + ' \u54C1 \u00B7 \u4E00\u8F6E ' + store.settings.size + ' \u9898';
-    if (posMeta) posMeta.textContent = '\u7EC3\u300C\u97F3\u540D \u2192 \u4F4D\u7F6E\u300D\u00B7 0\u2013' + mf + ' \u54C1 \u00B7 \u627E\u51FA\u5168\u90E8\u4F4D\u7F6E';
+    if (noteMeta) noteMeta.textContent = '\u7EC3\u300C\u4F4D\u7F6E \u2192 \u97F3\u540D\u300D\u00B7 ' + rangeLabel(store.settings.noteRange) + ' \u00B7 \u4E00\u8F6E ' + sizeFor('note') + ' \u9898';
+    if (posMeta) posMeta.textContent = '\u7EC3\u300C\u97F3\u540D \u2192 \u4F4D\u7F6E\u300D\u00B7 ' + rangeLabel(store.settings.posRange) + ' \u00B7 \u627E\u51FA\u5168\u90E8\u4F4D\u7F6E';
     if (chordMeta) {
-      const cm = chordRangeFretMax();
-      chordMeta.textContent = '\u7EC3\u300C\u548C\u5F26\u540D \u2192 \u6307\u677F\u300D\u00B7 0\u2013' + cm + ' \u54C1 \u00B7 \u4E00\u8F6E ' + store.settings.chordSize + ' \u9898';
+      chordMeta.textContent = '\u7EC3\u300C\u548C\u5F26\u540D \u2192 \u6307\u677F\u300D\u00B7 ' + rangeLabel(store.settings.chordRange) + ' \u00B7 \u4E00\u8F6E ' + store.settings.chordSize + ' \u9898';
     }
   }
 
@@ -8541,6 +8990,7 @@
     }
     syncSoundUI();
     syncPosUI();
+    syncChordPlayUI();
     syncChordUI();
     syncIntervalUI();
     syncPosDebugSeg();
@@ -8603,8 +9053,10 @@
    *  \u548C\u5F26\u8BBE\u7F6E\u9762\u677F\u540C\u6B65
    * --------------------------------------------------------------- */
   function syncChordSettingsUI() {
-    const T = chordTheory();
     const s = store.settings;
+
+    /* \u540C\u6B65 A/B \u73A9\u6CD5\u6309\u94AE\u4E0E #chordASettings / #chordBSettings \u9762\u677F\u4E92\u65A5\u72B6\u6001\uFF08\u4FEE\u590D\u5237\u65B0\u540E\u505C\u5728 B \u73A9\u6CD5\u9519\u663E A \u9762\u677F\uFF09 */
+    syncChordPlayUI();
 
     /* \u8303\u56F4 */
     document.querySelectorAll('input[name="chordRange"]').forEach((inp) => {
@@ -8616,61 +9068,7 @@
       inp.checked = inp.value === chordAccidental();
     });
 
-    /* \u6839\u97F3\u82AF\u7247\uFF1A12 \u4E2A\uFF0C\u6309\u9700\u751F\u6210\u4E00\u6B21 */
-    const rootBox = $('#chordRootChips');
-    if (rootBox && !rootBox.childElementCount && T) {
-      rootBox.innerHTML = '';
-      for (let r = 0; r < 12; r++) {
-        const label = document.createElement('label');
-        label.className = 'chip';
-        const inp = document.createElement('input');
-        inp.type = 'checkbox';
-        inp.dataset.root = String(r);
-        label.appendChild(inp);
-        const txt = document.createElement('span');
-        txt.className = 'chip-txt';
-        txt.textContent = T.pcName(r, chordAccidental() === 'flat');
-        label.appendChild(txt);
-        const n = document.createElement('span');
-        n.className = 'chip-n';
-        n.dataset.count = String(r);
-        label.appendChild(n);
-        rootBox.appendChild(label);
-      }
-      rootBox.addEventListener('change', () => {
-        const chosen = Array.from(rootBox.querySelectorAll('input:checked')).map((i) => Number(i.dataset.root));
-        /* \u5141\u8BB8\u5168\u4E0D\u9009\uFF08\u7EC3\u4E60\u754C\u9762\u4F1A\u663E\u793A\u7A7A\u72B6\u6001\u5E76\u8BF4\u660E\u539F\u56E0\uFF09\uFF0C\u4E0D\u505A\u5F3A\u5236\u56DE\u9000 */
-        store.settings.chordRoots = chosen.sort((a, b) => a - b);
-        save();
-        chordPoolCache = { key: '', list: [] };
-        syncChordSettingsUI();
-        reseedRoundIfFresh('\u548C\u5F26\u6839\u97F3\u9009\u62E9\u7684\u6539\u52A8');
-      });
-    }
-    if (rootBox) {
-      /* \u6839\u97F3\u82AF\u7247\u7684\u6587\u5B57\u8DDF\u7740\u300C\u548C\u5F26\u97F3\u540D\u5199\u6CD5\u300D\u8D70\uFF08\u266F/\u266D\uFF09\uFF0C\u5207\u6362\u5199\u6CD5\u65F6\u8981\u5237\u65B0\u6587\u5B57\uFF1B
-         \u6570\u5B57\u8DDF\u7740\u4E0A\u4E0B\u6587\u8BA1\u6570\u8D70\uFF08\u7B97\u51FA\u6765 0 \u5C31\u7F6E\u7070\uFF0C\u70B9\u4E86\u4F1A\u6389\u8FDB 0 \u9898\u7684\u6B7B\u8DEF\uFF09 */
-      const flat = chordAccidental() === 'flat';
-      const rootCounts = (bankData() && T) ? (chordContextCounts().root || {}) : null;
-      rootBox.querySelectorAll('label').forEach((label) => {
-        const inp = label.querySelector('input');
-        if (!inp || !T) return;
-        const r = Number(inp.dataset.root);
-        const txt = label.querySelector('.chip-txt');
-        if (txt) txt.textContent = T.pcName(r, flat);
-        inp.checked = (s.chordRoots || []).indexOf(r) >= 0;
-        if (rootCounts) {
-          const c = rootCounts[r] || 0;
-          const n = label.querySelector('.chip-n');
-          if (n) n.textContent = String(c);
-          const dead = c === 0 && !inp.checked;
-          label.classList.toggle('off', dead);
-          inp.disabled = dead;
-        }
-      });
-    }
-
-    /* \u98CE\u683C\u82AF\u7247\uFF1A\u516D\u9884\u8BBE\uFF08\u7B56\u5212\u4E66 \u00A73.8\uFF09\uFF0C\u7B2C\u4E00\u6B21\u751F\u6210\uFF0C\u4E4B\u540E\u53EA\u5237\u9009\u4E2D\u6001 */
+    /* \u98CE\u683C\u82AF\u7247\uFF1A\u4E94\u9884\u8BBE\uFF08\u79FB\u9664\u4E86\u4E0E\u300C\u901A\u7528\u300D\u5B8C\u5168\u7B49\u4EF7\u7684\u300C\u5176\u4ED6\u300D\uFF09\uFF0C\u7B2C\u4E00\u6B21\u751F\u6210\uFF0C\u4E4B\u540E\u53EA\u5237\u9009\u4E2D\u6001 */
     const styleBox = $('#chordStyleChips');
     if (styleBox && !styleBox.dataset.ready) {
       styleBox.innerHTML = '';
@@ -8683,8 +9081,6 @@
         inp.value = id;
         if (id === 'general') inp.checked = true;
         label.appendChild(inp);
-        /* \u7528 span.textContent \u800C\u4E0D\u662F createTextNode\uFF1ANode \u6C99\u7BB1\uFF08weight-test\uFF09
-           \u7684 DOM \u6869\u6CA1\u6709 createTextNode\uFF0C\u800C textContent \u4E24\u4E2A\u73AF\u5883\u90FD\u652F\u6301\u3002 */
         const txt = document.createElement('span');
         txt.className = 'chip-txt';
         txt.textContent = CHORD_STYLE_NAME[id];
@@ -8694,73 +9090,10 @@
       styleBox.dataset.ready = '1';
     }
 
-    /* \u8D28\u91CF\u82AF\u7247\uFF1A18 \u79CD\uFF0C\u6765\u81EA\u9898\u5E93\uFF08\u7B56\u5212\u4E66 \u00A73.4\uFF09
-       \u987A\u5E8F\u6309\u300C\u5E38\u7528\u5EA6\u300D\u6392\uFF08\u4E0D\u6309\u9898\u5E93\u4E0B\u6807\uFF09\uFF0C\u7528 Q_ORDER_BANK\u3002
-       \u8BA1\u6570\u7528\u4E0A\u4E0B\u6587\u8BA1\u6570\uFF1A\u5176\u5B83\u8F74\u90FD\u6309\u5F53\u524D\u6761\u4EF6\u3001\u672C\u8F74\u53D6\u8BE5\u503C\u65F6\u8FD8\u5269\u591A\u5C11\u9898\uFF1B
-       \u7B97\u51FA\u6765 0 \u5C31\u7F6E\u7070\u4E0D\u53EF\u70B9 \u2014\u2014 \u5426\u5219\u7528\u6237\u70B9\u4E0B\u53BB\u4F1A\u5F97\u5230\u300C0 \u9898\u300D\u7684\u6B7B\u8DEF\u3002 */
-    const qualBox = $('#chordQualityChips');
-    const bankQ = bankData() ? bankData().Q : null;
-    if (qualBox && bankQ && !qualBox.dataset.ready) {
-      qualBox.innerHTML = '';
-      bankQualityOrder().forEach((qi) => {
-        const q = bankQ[qi];
-        const label = document.createElement('label');
-        label.className = 'chip';
-        const inp = document.createElement('input');
-        inp.type = 'checkbox';
-        inp.dataset.quality = q[0];
-        label.appendChild(inp);
-        const txt = document.createElement('span');
-        txt.className = 'chip-txt';
-        txt.textContent = q[1];
-        label.appendChild(txt);
-        const n = document.createElement('span');
-        n.className = 'chip-n';
-        n.dataset.count = q[0];
-        label.appendChild(n);
-        qualBox.appendChild(label);
-      });
-      qualBox.dataset.ready = '1';
-      qualBox.addEventListener('change', () => {
-        const chosen = Array.from(qualBox.querySelectorAll('input:checked')).map((i) => i.dataset.quality);
-        store.settings.chordQualities = chosen;
-        save();
-        chordPoolCache = { key: '', list: [] };
-        syncChordSettingsUI();
-        reseedRoundIfFresh('\u548C\u5F26\u6027\u8D28\u9009\u62E9\u7684\u6539\u52A8');
-      });
-    }
-    if (qualBox && bankQ) {
-      const counts = chordContextCounts();
-      qualBox.querySelectorAll('label').forEach((label) => {
-        const inp = label.querySelector('input');
-        if (!inp) return;
-        const qid = inp.dataset.quality;
-        inp.checked = (s.chordQualities || []).indexOf(qid) >= 0;
-        const n = label.querySelector('.chip-n');
-        const c = counts.quality && counts.quality[qid] != null ? counts.quality[qid] : 0;
-        if (n) n.textContent = String(c);
-        /* 0 \u2192 \u7F6E\u7070\uFF1B\u4F46\u5DF2\u9009\u4E2D\u7684\u9879\u5373\u4F7F\u7B97\u51FA\u6765\u662F 0 \u4E5F\u4FDD\u6301\u53EF\u70B9\uFF0C\u5426\u5219\u7528\u6237\u6CA1\u6CD5\u53D6\u6D88 */
-        const dead = c === 0 && !inp.checked;
-        label.classList.toggle('off', dead);
-        inp.disabled = dead;
-        /* \u98CE\u683C\u628A\u8FD9\u79CD\u8D28\u91CF\u6574\u4F53\u79FB\u9664\u4E86\uFF08\u6447\u6EDA\u5220\u5C5E\u4E5D\u3001\u7235\u58EB\u5220\u5F3A\u529B\u548C\u5F26\uFF09*/
-        const gone = chordStyleRemoved(qid, s.chordStyle || 'general');
-        label.classList.toggle('gone', gone);
-        label.title = gone ? (CHORD_STYLE_NAME[s.chordStyle] + ' \u9884\u8BBE\u5DF2\u79FB\u9664 ' + qid) : '';
-      });
-    }
-
-    /* \u2014\u2014 \u73A9\u6CD5 A / B \u9762\u677F\u4E92\u65A5\uFF08\u7B56\u5212\u4E66 \u00A74.8.3 \u7B2C 2 \u6761\uFF1A\u6574\u5757 hidden \u5207\u6362\uFF09\u2014\u2014 */
     const playNow = chordPlayMode();
+    const curStyle = CHORD_STYLE_ORDER.indexOf(s.chordStyle) >= 0 ? s.chordStyle : 'general';
     document.querySelectorAll('input[name="chordStyle"]').forEach((inp) => {
-      inp.checked = inp.value === (s.chordStyle || 'general');
-    });
-    document.querySelectorAll('input[name="chordPosition"]').forEach((inp) => {
-      inp.checked = inp.value === (s.chordPosition || 'all');
-    });
-    document.querySelectorAll('input[name="chordTechnique"]').forEach((inp) => {
-      inp.checked = inp.value === (s.chordTechnique || 'all');
+      inp.checked = inp.value === curStyle;
     });
     document.querySelectorAll('input[name="chordNameLang"]').forEach((inp) => {
       inp.checked = inp.value === (s.chordNameLang || 'both');
@@ -8768,9 +9101,18 @@
     document.querySelectorAll('input[name="chordAEffort"]').forEach((inp) => {
       inp.checked = inp.value === (s.chordAEffort || 'common');
     });
+    const curAHint = s.chordAHint || 'second';
     document.querySelectorAll('input[name="chordAHint"]').forEach((inp) => {
-      inp.checked = inp.value === (s.chordAHint || 'second');
+      inp.checked = inp.value === curAHint;
     });
+    /* \u9009\u300C\u53EA\u62A5\u5BF9\u9519\u300D\u65F6\u4E0D\u4F1A\u81EA\u52A8\u590D\u73B0\u7B54\u6848\uFF0C\u540C\u6B65\u7F6E\u7070\u590D\u9009\u6846\u907F\u514D\u8BEF\u89E3 */
+    const autoRevChk = $('#chordAutoRevealAnswer');
+    const autoRevRow = $('#chordAutoRevealRow');
+    if (autoRevChk) {
+      autoRevChk.checked = s.chordAutoRevealAnswer !== false;
+      autoRevChk.disabled = curAHint === 'off';
+    }
+    if (autoRevRow) autoRevRow.classList.toggle('is-disabled', curAHint === 'off');
     document.querySelectorAll('input[name="chordAPreview"]').forEach((inp) => {
       inp.checked = inp.value === (s.chordAPreview || 'off');
     });
@@ -8780,34 +9122,41 @@
     document.querySelectorAll('input[name="chordBDistractor"]').forEach((inp) => {
       inp.checked = inp.value === (s.chordBDistractor || 'mixed');
     });
+    const curBReveal = s.chordBReveal === 'off' ? 'off' : 'always';
     document.querySelectorAll('input[name="chordBReveal"]').forEach((inp) => {
-      inp.checked = inp.value === (s.chordBReveal || 'wrongOnly');
+      inp.checked = inp.value === curBReveal;
     });
+    const curBHint = s.chordBHint === 'first' ? 'first' : 'off';
     document.querySelectorAll('input[name="chordBHint"]').forEach((inp) => {
-      inp.checked = inp.value === (s.chordBHint || 'second');
+      inp.checked = inp.value === curBHint;
     });
     if ($('#chordASound')) $('#chordASound').checked = s.chordASound !== false;
     if ($('#chordAListen')) $('#chordAListen').checked = s.chordAListen !== false;
     if ($('#chordAListenAnswer')) $('#chordAListenAnswer').checked = s.chordAListenAnswer !== false;
     if ($('#chordBSound')) $('#chordBSound').checked = s.chordBSound !== false;
     if ($('#chordBStrict')) $('#chordBStrict').checked = !!s.chordBStrict;
-    if ($('#chordAutoBarreHint')) $('#chordAutoBarreHint').checked = s.chordAutoBarreHint !== false;
+
+    /* \u5F00\u59CB\u65B9\u5F0F\u4E0E\u63A8\u8FDB\u5F00\u5173\uFF08\u73B0\u5DF2\u5F52\u5165 #sec-chord\uFF09 */
+    document.querySelectorAll('input[name="chordStartMode"]').forEach((inp) => {
+      inp.checked = inp.value === startModeOf('chord');
+    });
+    if ($('#chordAutoStartNextSet')) $('#chordAutoStartNextSet').checked = s.chordAutoStartOnNext !== false;
+    if ($('#chordAutoNextSet')) $('#chordAutoNextSet').checked = s.chordAutoNextOnCorrect === true;
 
     /* \u98CE\u683C\u8BF4\u660E\uFF1A\u6309\u5B9E\u9645\u9898\u91CF\u7B97\uFF0C\u4E0D\u5199\u6B7B\u6570\u5B57\uFF08\u7B56\u5212\u4E66 \u00A73.8.0\uFF09 */
     const styleNote = $('#chordStyleNote');
     if (styleNote) {
-      const st = s.chordStyle || 'general';
-      const gone = CHORD_STYLE_REMOVE[st] || [];
+      const gone = CHORD_STYLE_REMOVE[curStyle] || [];
       if (!gone.length) {
         styleNote.className = 'field-tip';
-        styleNote.textContent = CHORD_STYLE_NAME[st] + ' \u9884\u8BBE\u4E0D\u5220\u4EFB\u4F55\u8D28\u91CF\uFF0C\u53EA\u7528\u6743\u91CD\u5F71\u54CD\u51FA\u9898\u987A\u5E8F\u3002';
+        styleNote.textContent = CHORD_STYLE_NAME[curStyle] + ' \u9884\u8BBE\u4E0D\u5220\u4EFB\u4F55\u8D28\u91CF\uFF0C\u6309\u98CE\u683C\u6743\u91CD\u5F71\u54CD\u51FA\u9898\u503E\u5411\u3002';
       } else {
         const names = gone.map((id) => {
           const qi = bankQualityIndex(id);
           return qi >= 0 && bankData() ? bankData().Q[qi][1] : id;
         });
         styleNote.className = 'field-tip warn';
-        styleNote.textContent = CHORD_STYLE_NAME[st] + ' \u9884\u8BBE\u5DF2\u79FB\u9664 ' + names.join('\u3001') + '\uFF1A\u8FD9\u4E24\u79CD\u8D28\u91CF\u5728\u771F\u5B9E\u66F2\u76EE\u91CC\u57FA\u672C\u4E0D\u51FA\u73B0\u3002';
+        styleNote.textContent = CHORD_STYLE_NAME[curStyle] + ' \u9884\u8BBE\u5DF2\u79FB\u9664 ' + names.join('\u3001') + '\uFF1A\u8FD9\u7C7B\u8D28\u91CF\u5728\u5BF9\u5E94\u98CE\u683C\u66F2\u76EE\u91CC\u57FA\u672C\u4E0D\u51FA\u73B0\u3002';
       }
     }
 
@@ -8839,38 +9188,50 @@
         + ' \u9053\uFF08\u5C11 ' + (bN - sN) + ' \u9053\uFF0C\u5B83\u4EEC\u6709\u4E24\u4E2A\u540D\u5B57\u90FD\u5BF9\uFF09\u3002';
     }
 
-    /* \u97F3\u540D\u5199\u6CD5 / \u53D1\u58F0\u65B9\u5F0F / \u81EA\u52A8\u64AD\u653E */
+    /* \u53D1\u58F0\u65B9\u5F0F / \u70B9\u9009\u53D1\u58F0 */
     document.querySelectorAll('input[name="chordStrum"]').forEach((inp) => {
       const v = (s.chordStrum === 'block' || s.chordStrum === 'strumUp') ? s.chordStrum : 'strum';
       inp.checked = inp.value === v;
     });
-    document.querySelectorAll('input[name="chordPreview"]').forEach((inp) => {
-      inp.checked = inp.value === (s.chordPreview || 'reference');
-    });
-    document.querySelectorAll('input[name="chordRevealPlay"]').forEach((inp) => {
-      const v = (s.chordRevealPlay === 'always' || s.chordRevealPlay === 'off')
-        ? s.chordRevealPlay : 'wrongOnly';
-      inp.checked = inp.value === v;
-    });
-    if ($('#chordListenDuringAnswerSet')) {
-      $('#chordListenDuringAnswerSet').checked = s.chordListenDuringAnswer !== false;
-    }
     if ($('#chordClickSoundSet')) {
       $('#chordClickSoundSet').checked = s.chordClickSound !== false;
     }
 
-    /* \u9650\u65F6\u5FEB\u6377\u6309\u94AE\uFF1A\u6309\u5F53\u524D\u73A9\u6CD5\u53D6\u9ED8\u8BA4\u503C\uFF08A=20 \u79D2 / B=12 \u79D2\uFF0C\u7B56\u5212\u4E66 \u00A74.8 \u5408\u5E76\u5206\uFF09 */
-    const t = chordTimeOf(s, playNow === 'b' ? 'f2n' : 'n2f');
+    /* \u9650\u65F6\uFF1A\u4E0E\u97F3\u7A0B\u6A21\u5F0F\u540C\u6784\uFF0C\u652F\u6301\u5206\u522B\u7F16\u8F91\u6309\u540D\u6446\u6307 (A) / \u770B\u6307\u8FA8\u540D (B) \u7684\u6ED1\u5757\u4E0E\u5FEB\u6377\u6309\u94AE */
+    const useA = s.chordTimeTarget !== 'b';
+    const tA = chordTimeOf(s, 'n2f');
+    const tB = chordTimeOf(s, 'f2n');
+    const lvA = $('#lvChordTimeA');
+    if (lvA) lvA.textContent = limitLabel(tA);
+    const lvB = $('#lvChordTimeB');
+    if (lvB) lvB.textContent = limitLabel(tB);
+    document.querySelectorAll('input[name="chordTimePreset"]').forEach((inp) => {
+      inp.checked = inp.value === (useA ? 'a' : 'b');
+    });
+    const curT = useA ? tA : tB;
+    const infNow = curT === 'inf';
+    const tr = $('#chordTimeRange');
+    if (tr) {
+      tr.value = String(infNow ? (useA ? 45 : 30) : clamp(Number(curT), 5, 60));
+      tr.classList.toggle('off', infNow);
+    }
     document.querySelectorAll('#chordTimeQuick .btn').forEach((b) => {
       const v = b.dataset.ctime;
-      b.classList.toggle('active', v === 'inf' ? t === 'inf' : (t !== 'inf' && Number(v) === Number(t)));
+      b.classList.toggle('active', v === 'inf' ? infNow : (!infNow && Number(v) === Number(curT)));
     });
 
     /* \u9898\u91CF */
+    const cSize = clamp(Math.round(Number(s.chordSize) || 10), 4, 20);
     const sizeEl = $('#chordSizeRange');
-    if (sizeEl) sizeEl.value = String(s.chordSize || 10);
+    if (sizeEl) sizeEl.value = String(cSize);
     const lv = $('#lvChordSize');
-    if (lv) lv.textContent = (s.chordSize || 10) + ' \u9898';
+    if (lv) lv.textContent = cSize + ' \u9898';
+    document.querySelectorAll('#chordSizeQuick .btn').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.csize) === cSize);
+    });
+
+    /* \u540C\u6B65\u51FA\u9898\u8303\u56F4\u7B5B\u9009\u82AF\u7247\uFF08\u542B\u6839\u97F3 \u266F/\u266D\u3001\u98CE\u683C\u79FB\u9664\u6807\u8BB0\u3001\u4E0A\u4E0B\u6587\u8BA1\u6570\uFF09 */
+    renderChordFilter();
 
     /* \u51FA\u9898\u6C60\u72B6\u6001\uFF1A\u4E3A\u7A7A\u6216\u90E8\u5206\u4E0D\u53EF\u884C\u65F6\u7ED9\u51FA\u5177\u4F53\u539F\u56E0\uFF08\u6587\u6848\u6309\u5B9E\u9645\u4F59\u91CF\u7B97\uFF09 */
     const note = $('#chordPoolNote');
@@ -8887,7 +9248,7 @@
         note.textContent = '\u26A0 \u53EF\u7528 ' + pool.length + ' \u9053\u3002' + extra + diag;
       } else {
         note.className = 'field-tip';
-        note.textContent = '\u5F53\u524D\u53EF\u7528\uFF1A' + pool.length + ' \u9053' + extra + '\uFF080\u2013' + chordRangeFretMax() + ' \u54C1\u5185\uFF09\u3002';
+        note.textContent = '\u5F53\u524D\u53EF\u7528\uFF1A' + pool.length + ' \u9053' + extra + '\uFF08' + rangeLabel(s.chordRange || '0-12') + '\u5185\uFF09\u3002';
       }
     }
   }
@@ -9014,9 +9375,12 @@
     box.innerHTML = '';
 
     const n = intervalRound.options.length;
+    const isWaitMasked = !!intervalRound.waitStart;
     box.style.setProperty('--opt-count', String(n));
     box.className = 'options interval-options '
-      + (n <= 4 ? 'few' : n <= 7 ? 'mid' : n <= 10 ? 'many' : 'max');
+      + (n <= 4 ? 'few' : n <= 7 ? 'mid' : n <= 10 ? 'many' : 'max')
+      + (isWaitMasked ? ' masked' : '');
+    if (head) head.classList.toggle('masked', isWaitMasked);
 
     intervalRound.options.forEach((opt, i) => {
       const b = document.createElement('button');
@@ -9035,7 +9399,7 @@
         else if (isChosen) b.classList.add('wrong');
         else b.classList.add('dim');
         b.disabled = true;
-      } else if (intervalRound.submitted) {
+      } else if (intervalRound.submitted || isWaitMasked) {
         b.disabled = true;
       }
 
@@ -9161,26 +9525,33 @@
       } else {
         if (intervalRound.start) marks.push({ s: intervalRound.start.s, f: intervalRound.start.f, kind: 'iroot', label: 'A' });
         const main = intervalRound.targets.length ? intervalRound.targets[0] : null;
-        /* \u5176\u4ED6\u5408\u6CD5\u76EE\u6807\uFF1A\u5F31\u63D0\u793A\uFF08\u00A74.5\uFF09 */
+        const primary = (intervalRound.lastOk && intervalRound.pick) ? intervalRound.pick : main;
+        /* \u4E3B\u6B63\u89E3\u5148\u5165\u6808\u5E76\u6807\u300C\u6B63\u89E3 / \u6B63\u786E \u2713\u300D\uFF0C\u6B21\u8981\u540C\u97F3\u5408\u6CD5\u4F4D\u7F6E\u6807\u300C\u4EA6\u53EF\u300D\u5F31\u63D0\u793A\uFF0C\u8BED\u4E49\u4E00\u76EE\u4E86\u7136 */
+        if (primary) {
+          marks.push({ s: primary.s, f: primary.f, kind: 'answer', label: intervalRound.lastOk ? '\u6B63\u786E \u2713' : '\u6B63\u89E3' });
+        }
         intervalRound.targets.forEach((t) => {
-          if (main && sameCell(t, main)) return;
-          marks.push({ s: t.s, f: t.f, kind: 'ifaint' });
+          if (primary && sameCell(t, primary)) return;
+          marks.push({ s: t.s, f: t.f, kind: 'ifaint', label: '\u4EA6\u53EF' });
         });
-        if (main) marks.push({ s: main.s, f: main.f, kind: 'answer' });
         /* \u7528\u6237\u9519\u9009 */
         if (intervalRound.pick && !intervalRound.lastOk) {
-          marks.push({ s: intervalRound.pick.s, f: intervalRound.pick.f, kind: 'wrong' });
-        } else if (intervalRound.pick && intervalRound.lastOk) {
-          marks.push({ s: intervalRound.pick.s, f: intervalRound.pick.f, kind: 'answer' });
+          marks.push({ s: intervalRound.pick.s, f: intervalRound.pick.f, kind: 'wrong', label: '\u8BEF\u9009' });
         }
       }
     }
 
-    /* \u7B54\u540E\u8FDE\u7EBF\uFF08E3\uFF09\uFF1AA \u2192 B \u7684\u6DE1\u5F27\u7EBF */
+    /* \u7B54\u540E\u8FDE\u7EBF\uFF1A\u73A9\u6CD5 A \u8FDE A \u2192 B\uFF1B\u73A9\u6CD5 B \u8FDE \u8D77\u70B9 A \u2192 \u4E3B\u6B63\u89E3\uFF08\u7EDD\u4E0D\u8FDE\u5411\u6B21\u8981\u540C\u97F3\u4F4D ifaint\uFF09 */
     const links = [];
-    if (intervalRound.state === 'answered' && intervalRound.play === 'a'
-      && intervalRound.cellA && intervalRound.cellB) {
-      links.push({ a: intervalRound.cellA, b: intervalRound.cellB });
+    if (intervalRound.state === 'answered') {
+      if (intervalRound.play === 'a' && intervalRound.cellA && intervalRound.cellB) {
+        links.push({ a: intervalRound.cellA, b: intervalRound.cellB, kind: 'interval' });
+      } else if (intervalRound.play === 'b' && intervalRound.start) {
+        const primary = (intervalRound.lastOk && intervalRound.pick)
+          ? intervalRound.pick
+          : (intervalRound.targets && intervalRound.targets.length ? intervalRound.targets[0] : null);
+        if (primary) links.push({ a: intervalRound.start, b: primary, kind: 'answer' });
+      }
     }
 
     boardSvg.paint({ marks: marks, hover: hover, picks: picks, links: links }, 'intervalFretboard');
@@ -9211,7 +9582,12 @@
     }
     const listen = $('#intervalListen');
     if (listen) {
-      listen.disabled = intervalRound.waitStart || intervalRound.state === 'idle';
+      const snap = intervalRound.snap || intervalSnapshot();
+      const blockedDuring = asking && !intervalRound.waitStart && !snap.listenDuringAnswer;
+      listen.disabled = intervalRound.waitStart || intervalRound.state === 'idle' || blockedDuring;
+      listen.title = blockedDuring
+        ? '\u8BBE\u7F6E\u91CC\u5173\u6389\u4E86\u300C\u7B54\u9898\u4E2D\u5141\u8BB8\u91CD\u542C\u8D77\u70B9\u97F3\u300D\uFF0C\u63D0\u4EA4\u7B54\u6848\u540E\u53EF\u91CD\u542C'
+        : '\u542C\u8D77\u70B9\u97F3\uFF08\u7A7A\u683C\uFF09';
     }
     const next = $('#intervalNext');
     if (next) {
@@ -9230,7 +9606,7 @@
 
     /* \u6307\u677F\u680F\u6587\u6848 */
     const fbMode = $('#intervalFbMode');
-    if (fbMode) fbMode.textContent = '\u5409\u4ED6\u6307\u677F \u00B7 0\u2013' + intervalFretMax() + ' \u54C1';
+    if (fbMode) fbMode.textContent = '\u5409\u4ED6\u6307\u677F \u00B7 ' + rangeLabel(store.settings.intervalRange);
     const hint = $('#intervalBoardHint');
     if (hint) {
       hint.textContent = play === 'b'
@@ -9254,7 +9630,7 @@
       fb.className = 'feedback interval-feedback bad';
       fb.textContent = '\u5F53\u524D\u8BBE\u7F6E\u4E0B\u6CA1\u6709\u53EF\u7528\u7684\u97F3\u7A0B\u9898\u76EE\u3002\u8BF7\u68C0\u67E5\uFF1A'
         + '\u2460 \u73A9\u6CD5 A \u81F3\u5C11\u52FE\u9009 2 \u6839\u5F26\uFF1B'
-        + '\u2461 \u542F\u7528\u96C6\u5408\u80FD\u5426\u5728\u5F53\u524D\u54C1\u4F4D\u8303\u56F4\u91CC\u51D1\u51FA\u9898\u76EE\uFF1B'
+        + '\u2461 \u542F\u7528\u96C6\u5408\u80FD\u5426\u5728\u5F53\u524D\u54C1\u4F4D\u8303\u56F4\u91CC\u51D1\u51FA\u9898\u76EE\uFF08\u7A84\u533A\u95F4 + \u5355\u5F26\u4E0B\u5927\u8DE8\u5EA6\u97F3\u7A0B\u53EF\u80FD\u65E0\u89E3\uFF09\uFF1B'
         + '\u2462 \u73A9\u6CD5 B \u7684\u8D77\u70B9\u8303\u56F4\u5185\u662F\u5426\u5B58\u5728\u5408\u6CD5\u76EE\u6807\u3002';
     }
     const titleEl = $('#intervalTitle');
@@ -9275,8 +9651,10 @@
     if (!cv) return;
     cv.addEventListener('pointermove', (ev) => {
       if (store.settings.mode !== 'interval') return;
-      const canHover = intervalRound.state === 'asking' && !intervalRound.waitStart;
-      const hit = canHover ? boardHit(cv, ev) : null;
+      const canHover = intervalRound.state === 'asking' && !intervalRound.waitStart && intervalRound.play === 'b';
+      const snap = intervalRound.snap || intervalSnapshot();
+      const raw = canHover ? boardHit(cv, ev) : null;
+      const hit = (raw && raw.f >= (snap.minFret || 0) && raw.f <= snap.maxFret) ? raw : null;
       const changed = (!!hit !== !!board.hover)
         || (hit && board.hover && (hit.s !== board.hover.s || hit.f !== board.hover.f));
       board.hover = hit;
@@ -9311,7 +9689,7 @@
     /* Q40\uFF1A\u627E\u4F4D\u7F6E\u6A21\u5F0F\u4E0D\u5141\u8BB8\u300C\u4E00\u6839\u5F26\u90FD\u4E0D\u9009\u300D\u2014\u2014 \u5019\u9009\u6C60\u4F1A\u53D8\u6210 0\uFF0C\u9898\u76EE\u51FA\u4E0D\u6765\u3001
        \u754C\u9762\u4E00\u7247\u7A7A\u767D\uFF0C\u7528\u6237\u5B8C\u5168\u4E0D\u77E5\u9053\u53D1\u751F\u4E86\u4EC0\u4E48\u3002\u4E07\u4E00\u56E0\u4E3A\u5BFC\u5165\u5907\u4EFD\u7B49\u539F\u56E0\u51FA\u73B0\u4E86
        \u8FD9\u79CD\u72B6\u6001\uFF0C\u5C31\u5728\u9000\u51FA\u8BBE\u7F6E\u65F6\u62E6\u4F4F\uFF0C\u5E76\u7ED9\u51FA\u660E\u786E\u6587\u5B57\u3002 */
-    if (store.settings.mode === 'pos' && !(store.settings.strings || []).length) {
+    if (store.settings.mode === 'pos' && !stringsFor('pos').length) {
       const note = $('#stringGuardNote');
       if (note) {
         note.hidden = false;
@@ -9348,12 +9726,104 @@
   }
 
   function updateViewLabel() {
-    const mf = rangeFretMax();
-    const txt = '\u5409\u4ED6\u6307\u677F \u00B7 0\u2013' + mf + ' \u54C1 \u00B7 \u54C1\u8DDD\u6309\u771F\u5B9E\u6BD4\u4F8B\uFF08\u8D8A\u5F80\u53F3\u8D8A\u7A84\uFF09';
-    ['#fbMode', '#posFbMode'].forEach((s) => { const el = $(s); if (el) el.textContent = txt; });
-    const cm = chordRangeFretMax();
+    const noteEl = $('#fbMode');
+    if (noteEl) noteEl.textContent = '\u5409\u4ED6\u6307\u677F \u00B7 ' + rangeLabel(store.settings.noteRange) + ' \u00B7 \u54C1\u8DDD\u6309\u771F\u5B9E\u6BD4\u4F8B\uFF08\u8D8A\u5F80\u53F3\u8D8A\u7A84\uFF09';
+    const posEl = $('#posFbMode');
+    if (posEl) posEl.textContent = '\u5409\u4ED6\u6307\u677F \u00B7 ' + rangeLabel(store.settings.posRange) + ' \u00B7 \u54C1\u8DDD\u6309\u771F\u5B9E\u6BD4\u4F8B\uFF08\u8D8A\u5F80\u53F3\u8D8A\u7A84\uFF09';
     const chordEl = $('#chordFbMode');
-    if (chordEl) chordEl.textContent = '\u5409\u4ED6\u6307\u677F \u00B7 0\u2013' + cm + ' \u54C1\uFF08\u548C\u5F26\u6A21\u5F0F\uFF09';
+    if (chordEl) chordEl.textContent = '\u5409\u4ED6\u6307\u677F \u00B7 ' + rangeLabel(store.settings.chordRange) + '\uFF08\u548C\u5F26\u6A21\u5F0F\uFF09';
+  }
+
+  /** \u5F53\u524D\u6A21\u5F0F\u662F\u5426\u6B63\u5904\u4E8E\u300C\u5DF2\u5F00\u59CB\u8BA1\u65F6\u3001\u4F5C\u7B54\u5C1A\u672A\u63D0\u4EA4\u300D\u72B6\u6001\uFF1A
+   *  \u4F5C\u7B54\u4E2D\u9501\u5B9A\u6307\u677F\u9876\u90E8\u628A\u4F4D\u5FEB\u6377\u5207\u6362\uFF0C\u9632\u6B62\u627E\u4F4D\u7F6E\u8BEF\u4EE5\u4E3A\u53EA\u586B\u53EF\u89C6\u533A\u6216\u4ED6\u6A21\u5F0F\u4E2D\u9014\u628A\u9898\u5207\u51FA\u89C6\u91CE\u3002 */
+  function isModeAnswering(mode) {
+    const m = mode || store.settings.mode || 'note';
+    if (m === 'chord') return chordRound.state === 'asking' && !chordRound.waitStart;
+    if (m === 'interval') return intervalRound.state === 'asking' && !intervalRound.waitStart;
+    if (m === 'pos' && store.settings.posFreeClick) return false;
+    return round.state === 'asking' && !round.waitStart;
+  }
+
+  /** \u89C4\u8303\u5316\u548C\u5F26 5\u201312 \u8303\u56F4\u4E0E\u4F4E\u628A\u4F4D/\u5F00\u653E\u6280\u5DE7\u7684\u4E92\u65A5\u51B2\u7A81\uFF0C\u907F\u514D\u5207\u8FC7\u53BB\u77AC\u95F4\u53D8\u6210 0 \u9898 */
+  function normalizeChordRangeConflicts(val) {
+    if (val === '5-12') {
+      if (store.settings.chordPosition === 'low') store.settings.chordPosition = 'all';
+      if (store.settings.chordTechnique === 'open') store.settings.chordTechnique = 'all';
+    }
+  }
+
+  /** \u6307\u677F\u9876\u90E8\u628A\u4F4D\u82AF\u7247\u7EDF\u4E00\u5165\u53E3\uFF1A\u771F\u6B63\u5207\u6362\u5F53\u524D\u6A21\u5F0F\u7B54\u9898\u8303\u56F4 + \u5E73\u6ED1\u5207\u955C\u5934 + \u7ACB\u523B\u5237\u65B0\u4E3A\u53EF\u89C6\u8303\u56F4\u5185\u7684\u9898\u76EE */
+  function switchQuickRange(mode, rangeVal, camPreset) {
+    const m = mode || store.settings.mode || 'note';
+    if (isModeAnswering(m)) return false;
+
+    const bidMap = { note: 'fretboard', pos: 'posFretboard', chord: 'chordFretboard', interval: 'intervalFretboard' };
+    const bid = bidMap[m] || 'fretboard';
+    if (window.luthierFx) {
+      if (typeof window.luthierFx.stopVibration === 'function') window.luthierFx.stopVibration(bid);
+      if (typeof window.luthierFx.clearChordStars === 'function') window.luthierFx.clearChordStars(bid);
+    }
+
+    let rangeChanged = false;
+    if (m === 'chord') {
+      const want = String(rangeVal || '0-12');
+      rangeChanged = store.settings.chordRange !== want;
+      store.settings.chordRange = want;
+      normalizeChordRangeConflicts(want);
+      chordPoolCache = { key: '', list: [] };
+      save();
+      syncChordSettingsUI();
+      computeLayout({ targetId: bid, animate: true, camPreset: camPreset || null });
+      fitCanvas();
+      updateViewLabel();
+      if (rangeChanged || chordRound.state === 'idle') {
+        startChordRound();
+      } else {
+        renderChordFretboard();
+        syncChordUI();
+      }
+      refreshHome();
+      return true;
+    }
+
+    if (m === 'interval') {
+      const want = String(rangeVal || '0-12');
+      rangeChanged = store.settings.intervalRange !== want;
+      store.settings.intervalRange = want;
+      intervalAPoolCache = { key: '', list: [] };
+      intervalBPoolCache = { key: '', list: [] };
+      save();
+      syncIntervalSettingsUI();
+      computeLayout({ targetId: bid, animate: true, camPreset: camPreset || null });
+      fitCanvas();
+      updateViewLabel();
+      if (rangeChanged || intervalRound.state === 'idle') {
+        startIntervalRound();
+      } else {
+        renderIntervalFretboard();
+        syncIntervalUI();
+      }
+      refreshHome();
+      return true;
+    }
+
+    const rKey = m === 'pos' ? 'posRange' : 'noteRange';
+    const want = String(rangeVal || '0-12');
+    rangeChanged = store.settings[rKey] !== want;
+    store.settings[rKey] = want;
+    syncLegacyRange();
+    save();
+    syncSettingsUI();
+    computeLayout({ targetId: bid, animate: true, camPreset: camPreset || null });
+    fitCanvas();
+    updateViewLabel();
+    if (rangeChanged || round.state === 'idle') {
+      startRound();
+    } else {
+      renderFretboard();
+    }
+    refreshHome();
+    return true;
   }
 
   /* \u8C03\u8BD5\u680F\u53EA\u5728\u8BBE\u7F6E\u91CC\u5F00\u542F\u201C\u8C03\u8BD5\u6A21\u5F0F\u201D\u540E\u663E\u793A */
@@ -9442,7 +9912,9 @@
     const visible = btns.filter((b) => !b.hidden);
     const preferred = store.settings.mode === 'interval'
       ? visible.find((b) => b.dataset.target === 'sec-interval')
-      : visible[0];
+      : (store.settings.mode === 'chord'
+        ? visible.find((b) => b.dataset.target === 'sec-chord')
+        : visible[0]);
     show((preferred || visible[0] || btns[0]).dataset.target);
   }
 
@@ -9499,7 +9971,8 @@
     if (snd.muted) { updateFeedback('\u5DF2\u9759\u97F3\uFF1A\u70B9\u5E95\u90E8\u300C\u58F0\u97F3\u5DF2\u5173\u300D\u53EF\u6062\u590D\u58F0\u97F3', 'info'); return; }
     ensureAudio().then(() => {
       if (!audio.ready) { updateFeedback('\u58F0\u97F3\u8FD8\u5728\u52A0\u8F7D\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5\u2026', 'info'); return; }
-      audio.play(questionToneMidi(round.current));
+      const skipVis = store.settings.mode === 'pos' && round.state === 'asking';
+      audio.play(questionToneMidi(round.current), undefined, skipVis ? { skipVisual: true } : undefined);
     });
   }
 
@@ -9513,13 +9986,20 @@
     audio.setMuted(!!muted, target);
     syncSoundUI();
     const nowMuted = soundOf(target).muted;
-    /* \u63D0\u793A\u8BED\u53EA\u5728\u300C\u7528\u6237\u6B63\u5728\u770B\u7684\u90A3\u4E2A\u6A21\u5F0F\u300D\u4E0A\u5237\uFF0C\u907F\u514D\u6539\u4E86 A \u6A21\u5F0F\u5374\u5728 B \u6A21\u5F0F\u754C\u9762\u91CC\u5F39\u63D0\u793A */
+    /* \u63D0\u793A\u8BED\u53EA\u5728\u300C\u7528\u6237\u6B63\u5728\u770B\u7684\u90A3\u4E2A\u6A21\u5F0F\u300D\u4E0A\u5237\uFF0C\u907F\u514D\u6539\u4E86 A \u6A21\u5F0F\u5374\u5728 B \u6A21\u5F0F\u754C\u9762\u91CC\u5F39\u63D0\u793A\u3002
+       \u97F3\u540D\u6A21\u5F0F\u5E95\u90E8\u6309\u94AE\u5DF2\u6E05\u6670\u5C55\u793A\u300C\u58F0\u97F3\u5F00 / \u58F0\u97F3\u5DF2\u5173\u300D\uFF0C\u4E0D\u518D\u5411 #feedback \u5199\u5165\u989D\u5916\u6587\u5B57\u884C\uFF0C
+       \u907F\u514D\u6491\u9AD8\u9875\u9762\u51FA\u73B0\u6EDA\u52A8\u6761\uFF1B\u53D6\u6D88\u9759\u97F3\u65F6\u987A\u624B\u6E05\u6389\u53EF\u80FD\u6B8B\u7559\u7684\u9759\u97F3\u63D0\u793A\u3002 */
     if (target === store.settings.mode) {
       if (target === 'pos') {
         const pf = $('#posFeedback');
         if (pf) {
           pf.className = 'feedback pos-feedback info';
           pf.textContent = nowMuted ? '\u5DF2\u9759\u97F3\uFF08\u518D\u6309 M \u6216\u70B9\u6309\u94AE\u6062\u590D\uFF09' : '\u58F0\u97F3\u5DF2\u6062\u590D';
+        }
+      } else if (target === 'note') {
+        const fb = $('#feedback');
+        if (!nowMuted && fb && /^\u5DF2\u9759\u97F3/.test(fb.textContent || '')) {
+          updateFeedback('', '');
         }
       } else {
         updateFeedback(nowMuted ? '\u5DF2\u9759\u97F3\uFF08\u518D\u6309 M \u6216\u70B9\u6309\u94AE\u6062\u590D\uFF09' : '\u58F0\u97F3\u5DF2\u6062\u590D', 'info');
@@ -9541,8 +10021,14 @@
     const cur = soundOf(store.settings.mode);
     const chk = $('#muteSet');
     if (chk) chk.checked = !!cur.muted;
+    const volVal = Number.isFinite(Number(cur.volume)) ? clamp(Math.round(Number(cur.volume)), 0, 100) : 70;
     const vol = $('#volRange');
-    if (vol) vol.value = String(cur.volume);
+    if (vol) vol.value = String(volVal);
+    const lvVol = $('#lvVol');
+    if (lvVol) lvVol.textContent = volVal + '%';
+    document.querySelectorAll('#volQuick .btn').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.vol) === volVal);
+    });
   }
 
   /* \u8BD5\u542C\u67D0\u4E2A\u9009\u9879\u7684\u97F3\u9AD8\uFF08\u4E0D\u5224\u5206\uFF09\uFF1A\u6309\u9009\u9879\u5728\u5F53\u524D\u9898\u76EE\u5F26\u4E0A\u7684\u97F3\u9AD8\u64AD\u653E\uFF0C\u5E76\u9AD8\u4EAE\u8BE5\u9009\u9879 */
@@ -9562,28 +10048,37 @@
     });
   }
 
-  /* \u9898\u76EE\u5347\u964D\u8C03\uFF08\u591A\u9009\uFF09\uFF1A\u81EA\u7136\u97F3 / \u5347\u53F7 / \u964D\u53F7\uFF0C\u81F3\u5C11\u4FDD\u7559\u4E00\u9879\u3002\u4E0D\u5237\u65B0\u9898\u76EE\uFF0C\u53EA\u91CD\u6392\u5F53\u524D\u9898\u7684\u9009\u9879 */
+  /* \u9898\u76EE\u5347\u964D\u8C03\uFF08\u591A\u9009\uFF09\uFF1A\u81EA\u7136\u97F3 / \u5347\u53F7 / \u964D\u53F7\uFF0C\u6309\u97F3\u540D/\u627E\u4F4D\u7F6E\u72EC\u7ACB\u4FDD\u5B58\uFF0C\u81F3\u5C11\u4FDD\u7559\u4E00\u9879\u3002 */
   function setAccSel(next) {
     const sel = { nat: !!next.nat, sharp: !!next.sharp, flat: !!next.flat };
     if (!sel.nat && !sel.sharp && !sel.flat) sel.nat = true;
-    store.settings.accSel = sel;
-    // \u517C\u5BB9\u65E7\u5B57\u6BB5\uFF1A\u5355\u4E00\u6A21\u5F0F\u5927\u81F4\u80FD\u8868\u8FBE\u591A\u9009\u65F6\u540C\u6B65\uFF0C\u65B9\u4FBF\u5176\u4ED6\u903B\u8F91\u8BFB\u53D6
-    store.settings.accidentalMode = sel.nat && sel.sharp && sel.flat ? 'both'
-      : sel.nat && !sel.sharp && !sel.flat ? 'natural'
-        : !sel.sharp && sel.flat ? 'flat' : 'sharp';
+    const isPos = store.settings.mode === 'pos';
+    store.settings[isPos ? 'posAccSel' : 'accSel'] = sel;
+    if (!isPos) {
+      // \u517C\u5BB9\u65E7\u5B57\u6BB5
+      store.settings.accidentalMode = sel.nat && sel.sharp && sel.flat ? 'both'
+        : sel.nat && !sel.sharp && !sel.flat ? 'natural'
+          : !sel.sharp && sel.flat ? 'flat' : 'sharp';
+    }
     save();
     if (round.current && round.state === 'asking') {
-      const pc = pcOf(midiOf(round.current.s, round.current.f));
+      const pc = isPos ? round.current.pc : pcOf(midiOf(round.current.s, round.current.f));
       if (allowedPcs().indexOf(pc) < 0) {
         // \u5F53\u524D\u9898\u5DF2\u7ECF\u4E0D\u5728\u65B0\u8303\u56F4\u5185\uFF1A\u6362\u4E00\u9053\u7B26\u5408\u6761\u4EF6\u7684\u65B0\u9898
         refreshQuestion(false);
       } else {
         round.current.spelling = questionSpelling(pc);
-        buildOptions(round.current);
+        if (isPos) syncPosUI();
+        else buildOptions(round.current);
         renderFretboard();
       }
     }
     syncAccidentalUI();
+    /* \u82E5\u5904\u4E8E\u300C\u5168\u90E8\u5141\u8BB8\u97F3\u7EA7\u300D\u6A21\u5F0F\uFF0C\u540C\u6B65\u5237\u65B0\u8BBE\u7F6E\u91CC\u7684\u6570\u91CF\u5C55\u793A */
+    if (!isPos && (store.settings.optionCount === 'inf' || store.settings.optionCount === Infinity)) {
+      const lvOpt = $('#lvOptions');
+      if (lvOpt) lvOpt.textContent = '\u5168\u90E8\u5141\u8BB8\u97F3\u7EA7\uFF08' + allowedPcs().length + ' \u4E2A\uFF09';
+    }
     updateOptionHint(document.querySelectorAll('#options .opt').length || store.settings.optionCount);
   }
   // \u517C\u5BB9\u5DE5\u5177\u6761\u65E7\u8C03\u7528\uFF1A\u6309\u65E7\u6A21\u5F0F\u5207\u6362
@@ -9628,9 +10123,14 @@
 
   function syncAccidentalUI() {
     const sel = accSel();
-    // \u201C\u5347\u53F7/\u964D\u53F7\u201D\u4E24\u4E2A\u5F00\u5173\uFF1B\u201C\u4EC5\u81EA\u7136\u97F3\u201D\u5C31\u662F\u628A\u4E24\u8005\u90FD\u5173\u6389
+    const swNat = $('#swNat');
     const swSharp = $('#swSharp');
     const swFlat = $('#swFlat');
+    if (swNat) {
+      swNat.checked = !!sel.nat;
+      swNat.parentElement.classList.toggle('active', !!sel.nat);
+      swNat.parentElement.classList.toggle('on', !!sel.nat);
+    }
     if (swSharp) {
       swSharp.checked = !!sel.sharp;
       swSharp.parentElement.classList.toggle('active', !!sel.sharp);
@@ -9639,12 +10139,24 @@
       swFlat.checked = !!sel.flat;
       swFlat.parentElement.classList.toggle('active', !!sel.flat);
     }
-    const naturalOnly = $('#natOnlyBtn');
-    if (naturalOnly) naturalOnly.classList.toggle('active', !sel.sharp && !sel.flat);
-    const anyAcc = $('#anyAccBtn');
-    if (anyAcc) anyAcc.classList.toggle('active', !!(sel.sharp && sel.flat));
+    const toggleActive = (id, on) => { const el = $(id); if (el) el.classList.toggle('active', !!on); };
+    toggleActive('#natOnlyBtn', sel.nat && !sel.sharp && !sel.flat);
+    toggleActive('#sharpOnlyPreset', sel.nat && sel.sharp && !sel.flat);
+    toggleActive('#flatOnlyPreset', sel.nat && !sel.sharp && sel.flat);
+    toggleActive('#sharpFlatPreset', !sel.nat && sel.sharp && sel.flat);
+    toggleActive('#anyAccBtn', sel.nat && sel.sharp && sel.flat);
+    document.querySelectorAll('#accModeQuick .seg-btn').forEach((b) => {
+      const m = b.dataset.mode;
+      const on = m === 'natural' ? (sel.nat && !sel.sharp && !sel.flat)
+        : m === 'sharp' ? (!sel.nat && sel.sharp && !sel.flat)
+          : m === 'flat' ? (!sel.nat && !sel.sharp && sel.flat)
+            : m === 'sharpflat' ? (!sel.nat && sel.sharp && sel.flat)
+              : (sel.nat && sel.sharp && sel.flat);
+      b.classList.toggle('active', on);
+    });
+    const pref = accidentalPrefFor(store.settings.mode);
     document.querySelectorAll('input[name="acc"]').forEach((inp) => {
-      inp.checked = inp.value === store.settings.accidental;
+      inp.checked = inp.value === pref;
     });
     const badge = $('#accBadge');
     if (badge) badge.textContent = accModeName();
@@ -9691,7 +10203,7 @@
     }
     /* \u91CD\u65B0\u62BD\u4E00\u8F6E\uFF1A\u5148\u628A\u521A\u7B54\u8FC7\u7684\u90A3\u9053\u4ECE\u5019\u9009\u6C60\u91CC\u5254\u9664\uFF0C\u518D\u62BD\u6EE1\u3002
        \u4EE5\u524D\u662F\u300C\u62BD\u6EE1\u518D filter\u300D\uFF0C\u4E00\u65E6\u4E0A\u4E00\u9898\u843D\u5728\u7B2C 2..n \u4F4D\uFF0C\u961F\u5217\u5C31\u4F1A\u5C11\u4E00\u9053\u3002 */
-    const limit = store.settings.size;
+    const limit = sizeFor('note');
     let mix = buildSchedule(limit, null, [q.key]);
     /* \u6781\u7AEF\u515C\u5E95\uFF1A\u8303\u56F4\u5185\u53EA\u6709\u8FD9\u4E00\u4E2A\u683C\u5B50\uFF08\u6392\u9664\u540E\u4E3A\u7A7A\uFF09\uFF0C\u6B64\u65F6\u53EA\u80FD\u628A\u5B83\u653E\u56DE\u53BB */
     if (!mix.length) mix = buildSchedule(limit, null);
@@ -9715,7 +10227,7 @@
     if (round.timer) { clearInterval(round.timer); round.timer = null; }
     if (round.pendingNext) { clearTimeout(round.pendingNext); round.pendingNext = null; }
     const skip = round.current && round.current.key ? [round.current.key] : null;
-    const n = posPlayA() ? Math.max(1, Number(store.settings.size) || 10) : 1;
+    const n = posPlayA() ? Math.max(1, sizeFor('pos')) : 1;
     let queue = buildPosSchedule(n, null, skip);
     /* \u6781\u7AEF\u515C\u5E95\uFF1A\u8303\u56F4\u5185\u53EA\u6709\u8FD9\u4E00\u4E2A\u5355\u4F4D\uFF0C\u6392\u9664\u540E\u4E3A\u7A7A \u2192 \u653E\u56DE\u53BB\uFF0C\u5426\u5219\u6574\u4E2A\u961F\u5217\u7A7A\u6389 */
     if (!queue.length) queue = buildPosSchedule(n, null);
@@ -9737,7 +10249,11 @@
   function refreshChordQuestion() {
     if (chordRound.timer) { clearInterval(chordRound.timer); chordRound.timer = null; }
     if (chordRound.pendingNext) { clearTimeout(chordRound.pendingNext); chordRound.pendingNext = null; }
+    if (chordRound.pendingReveal) { clearTimeout(chordRound.pendingReveal); chordRound.pendingReveal = null; }
     audio.stopChord();
+    if (window.luthierFx && typeof window.luthierFx.clearChordStars === 'function') {
+      window.luthierFx.clearChordStars('chordFretboard');
+    }
     const skip = chordRound.current && chordRound.current.key ? chordRound.current.key : null;
     let queue = buildChordSchedule(store.settings.chordSize, null);
     /* buildChordSchedule \u6CA1\u6709 excludeKeys \u53C2\u6570\uFF1A\u62BD\u5B8C\u518D\u628A\u5F53\u524D\u9898\u5254\u6389\uFF0C
@@ -10311,6 +10827,33 @@
         }
       }
       if (!nextSettings.accSel) nextSettings.accSel = accSelFromMode(nextSettings.accidentalMode || 'both');
+      nextSettings.accSel = normalizeAccSel(nextSettings.accSel);
+      /* \u8FC1\u79FB\uFF1A\u627E\u4F4D\u7F6E\u72EC\u7ACB\u5B57\u6BB5\uFF08\u65E7\u5907\u4EFD\u6CA1\u6709\u8FD9\u4E9B\u952E\u65F6\u7EE7\u627F\u5171\u4EAB\u503C\uFF09 */
+      const impSet = data.settings || {};
+      const hasImp = (k) => Object.prototype.hasOwnProperty.call(impSet, k);
+      if (!hasImp('posStrings')) nextSettings.posStrings = (Array.isArray(impSet.strings) && impSet.strings.length) ? impSet.strings.slice() : DEFAULT_SETTINGS.posStrings.slice();
+      if (!Array.isArray(nextSettings.posStrings) || !nextSettings.posStrings.length) {
+        nextSettings.posStrings = DEFAULT_SETTINGS.posStrings.slice();
+      }
+      if (!hasImp('posTime') && hasImp('time')) nextSettings.posTime = impSet.time;
+      if (!hasImp('posTimePerString') && impSet.timePerString && typeof impSet.timePerString === 'object') {
+        nextSettings.posTimePerString = Object.assign({}, impSet.timePerString);
+      }
+      if (!nextSettings.posTimePerString || typeof nextSettings.posTimePerString !== 'object') {
+        nextSettings.posTimePerString = {};
+      }
+      if (!hasImp('posSize') && hasImp('size')) nextSettings.posSize = impSet.size;
+      if (!hasImp('posNovelty') && hasImp('novelty')) nextSettings.posNovelty = impSet.novelty;
+      if (!hasImp('posAutoSection') && hasImp('autoSection')) nextSettings.posAutoSection = impSet.autoSection !== false;
+      if (!hasImp('posAutoPlay') && hasImp('autoPlay')) nextSettings.posAutoPlay = impSet.autoPlay !== false;
+      if (!hasImp('posPauseOnWrong') && hasImp('pauseOnWrong')) nextSettings.posPauseOnWrong = impSet.pauseOnWrong !== false;
+      if (!hasImp('posAccidental') && hasImp('accidental')) nextSettings.posAccidental = impSet.accidental === 'flat' ? 'flat' : 'sharp';
+      if (!hasImp('posAccSel')) nextSettings.posAccSel = normalizeAccSel(nextSettings.accSel);
+      else nextSettings.posAccSel = normalizeAccSel(nextSettings.posAccSel);
+      if (nextSettings.chordBReveal === 'wrongOnly' || nextSettings.chordBReveal !== 'off') nextSettings.chordBReveal = 'always';
+      if (nextSettings.chordBHint === 'second' || nextSettings.chordBHint !== 'first') nextSettings.chordBHint = 'off';
+      if (nextSettings.chordStyle === 'other') nextSettings.chordStyle = 'general';
+      if (nextSettings.chordTimeTarget !== 'b') nextSettings.chordTimeTarget = 'a';
       /* \u97F3\u7A0B\u81EA\u5DF1\u7684\u5347\u964D\u8C03\u5F00\u5173\uFF1A\u65E7\u5907\u4EFD\u6CA1\u6709\u8FD9\u4E2A\u5B57\u6BB5 \u2192 \u9ED8\u8BA4\u4E09\u9879\u5168\u5F00\uFF08\u4E0E\u5347\u7EA7\u524D\u884C\u4E3A\u4E00\u81F4\uFF09 */
       nextSettings.intervalAccSel = normalizeAccSel(nextSettings.intervalAccSel);
       if (!Array.isArray(nextSettings.strings) || !nextSettings.strings.length) {
@@ -10335,7 +10878,7 @@
           f2n: chordTimeOf(nextSettings, 'f2n'),
         };
       } else {
-        nextSettings.chordTime = { n2f: 20, f2n: 12 };
+        nextSettings.chordTime = { n2f: 45, f2n: 30 };
       }
       if (!Array.isArray(nextSettings.chordRoots)) nextSettings.chordRoots = DEFAULT_SETTINGS.chordRoots.slice();
       if (!Array.isArray(nextSettings.chordQualities)) nextSettings.chordQualities = DEFAULT_SETTINGS.chordQualities.slice();
@@ -10359,8 +10902,8 @@
       /* \u5206\u6A21\u5F0F\u5B57\u6BB5\u7684\u6E05\u6D17\uFF08Q4\uFF09\uFF1A\u65E9\u671F\u7248\u672C\u6CA1\u6709\u8FD9\u4E9B\u952E\uFF0CObject.assign \u5DF2\u8865\u9ED8\u8BA4\u503C\uFF0C
          \u4F46\u5907\u4EFD\u91CC\u53EF\u80FD\u5E26\u7740\u810F\u503C\uFF0C\u8FDB\u64AD\u653E/\u51FA\u9898\u94FE\u8DEF\u524D\u5FC5\u987B\u5148\u5F52\u4E00\u3002 */
       if (['a', 'b'].indexOf(nextSettings.intervalTimeTarget) < 0) nextSettings.intervalTimeTarget = 'a';
-      nextSettings.intervalTimeA = intervalTimeOf(nextSettings.intervalTimeA, 10);
-      nextSettings.intervalTimeB = intervalTimeOf(nextSettings.intervalTimeB, 15);
+      nextSettings.intervalTimeA = intervalTimeOf(nextSettings.intervalTimeA, 20);
+      nextSettings.intervalTimeB = intervalTimeOf(nextSettings.intervalTimeB, 30);
       nextSettings.intervalTimeTarget = nextSettings.intervalTimeTarget === 'b' ? 'b' : 'a';
       nextSettings.chordAccidental = nextSettings.chordAccidental === 'flat' ? 'flat' : 'sharp';
       nextSettings.intervalAccidental = nextSettings.intervalAccidental === 'flat' ? 'flat' : 'sharp';
@@ -10460,22 +11003,27 @@
 
     $('#autoPlay').addEventListener('change', (e) => {
       store.settings.autoPlay = e.target.checked;
-      $('#autoPlaySet').checked = e.target.checked;
+      if (store.settings.mode === 'note') $('#autoPlaySet').checked = e.target.checked;
       save();
     });
     $('#autoPlaySet').addEventListener('change', (e) => {
-      store.settings.autoPlay = e.target.checked;
-      $('#autoPlay').checked = e.target.checked;
+      const isPos = store.settings.mode === 'pos';
+      store.settings[isPos ? 'posAutoPlay' : 'autoPlay'] = e.target.checked;
+      if (!isPos) $('#autoPlay').checked = e.target.checked;
       save();
     });
 
     function setTime(sec) {
       const inf = sec === 'inf' || sec === Infinity;
-      store.settings.time = inf ? 'inf' : clamp(Number(sec) || 10, 3, 60);
-      $('#lvTime').textContent = limitLabel(store.settings.time);
+      const isPos = store.settings.mode === 'pos';
+      const val = inf ? 'inf' : clamp(Number(sec) || (isPos ? 30 : 15), 3, 60);
+      store.settings[isPos ? 'posTime' : 'time'] = val;
+      if (!inf) $('#timeRange').value = String(val);
+      $('#timeRange').classList.toggle('off', inf);
+      $('#lvTime').textContent = limitLabel(val);
       document.querySelectorAll('#timeQuick .btn').forEach((b) => {
         const v = b.dataset.sec;
-        b.classList.toggle('active', inf ? v === 'inf' : Number(v) === store.settings.time);
+        b.classList.toggle('active', inf ? v === 'inf' : Number(v) === val);
       });
       save();
       renderStringTimes();
@@ -10493,22 +11041,14 @@
     });
     document.querySelectorAll('input[name="startMode"]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        /* \u300C\u5F00\u59CB\u65B9\u5F0F\u300D\u6309\u6A21\u5F0F\u5404\u5B58\u4E00\u4EFD\uFF08\u7B2C 7 \u6761\uFF09\uFF1A\u53EA\u6539\u5F53\u524D\u6A21\u5F0F\u81EA\u5DF1\u7684\u5B57\u6BB5 */
+        /* \u4EC5\u5904\u7406\u97F3\u540D / \u627E\u4F4D\u7F6E\uFF08\u548C\u5F26\u4E0E\u97F3\u7A0B\u5728\u5404\u81EA\u4E13\u5C5E\u5206\u533A\u72EC\u7ACB\u7ED1\u5B9A\uFF0C\u907F\u514D\u8DE8\u6A21\u5F0F\u4E32\u6270\uFF09 */
         const mode = store.settings.mode;
+        if (mode !== 'note' && mode !== 'pos') return;
         store.settings[startModeKeyFor(mode)] = inp.value === 'auto' ? 'auto' : 'manual';
         save();
-        // \u5F53\u524D\u9898\u8FD8\u6CA1\u5F00\u59CB\u8BA1\u65F6\uFF1A\u7ACB\u5373\u6309\u65B0\u6A21\u5F0F\u5207\u6362
         if (round.current && round.state === 'asking') {
-          if (modeStartMode() === 'manual') { round.waitStart = true; showWaitToStart(); }
+          if (startModeOf(mode) === 'manual') { round.waitStart = true; showWaitToStart(); }
           else if (round.waitStart) beginQuestion();
-        }
-        if (mode === 'chord' && chordRound.current) {
-          if (startModeOf('chord') === 'manual') {
-            chordRound.waitStart = true;
-            showChordWaitToStart();
-          } else if (chordRound.waitStart) {
-            beginChordQuestion();
-          }
         }
       });
     });
@@ -10547,12 +11087,24 @@
     $('#intervalNext').addEventListener('click', intervalAdvanceNow);
     $('#intervalMute').addEventListener('click', () => setMuted(!soundOf('interval').muted, 'interval'));
 
+    /* \u5207\u56DE\u97F3\u7A0B\u73A9\u6CD5 A \u65F6\u6821\u9A8C\u5F26\u6570\uFF08\u73A9\u6CD5 B \u5141\u8BB8 1 \u6839\u5F26\uFF0C\u5207\u56DE A \u65F6\u81F3\u5C11\u8865\u8DB3 2 \u6839\uFF09 */
+    const ensureIntervalPlayAStrings = () => {
+      const cur = intervalStrings();
+      if (cur.length >= 2) return;
+      const only = cur[0] || 6;
+      const peer = only > 1 ? only - 1 : 2;
+      store.settings.intervalStrings = [only, peer].sort((a, b) => b - a);
+      setIntervalGuardNote('\u73A9\u6CD5 A \u81F3\u5C11\u9700\u8981 2 \u6839\u5F26\uFF0C\u5DF2\u81EA\u52A8\u8865\u9009 ' + peer + ' \u5F26\u3002');
+    };
+
     /* A / B \u5206\u6BB5\u6309\u94AE\uFF1A\u5207\u6362\u73A9\u6CD5\u5E76\u7ACB\u523B\u91CD\u5F00\u4E00\u8F6E\uFF08\u89C4\u683C D6\uFF1A\u4E24\u79CD\u73A9\u6CD5\u662F\u540C\u4E00\u6A21\u5F0F\u7684\u4E24\u4E2A\u65B9\u5411\uFF09 */
     document.querySelectorAll('#intervalPlaySeg .seg-btn').forEach((b) => {
       b.addEventListener('click', () => {
         const want = b.dataset.play === 'b' ? 'b' : 'a';
         if (store.settings.intervalPlay === want) return;
         store.settings.intervalPlay = want;
+        if (want === 'a') ensureIntervalPlayAStrings();
+        else setIntervalGuardNote('');
         save();
         syncIntervalSettingsUI();
         startIntervalRound();
@@ -10563,44 +11115,6 @@
     document.querySelectorAll('#posPlaySeg .seg-btn').forEach((b) => {
       b.addEventListener('click', () => setPosPlay(b.dataset.play));
     });
-
-    /* \u4FA7\u680F\u300C\u6E05\u7A7A\u672C\u8F6E\u8BB0\u5F55\u300D\u6309\u94AE\u5DF2\u968F\u65E7\u9762\u677F\u4E00\u8D77\u5220\u9664\uFF0C\u8FD9\u91CC\u4E0D\u518D\u6709\u76D1\u542C\u5668 */
-
-    /* \u8BBE\u7F6E\u91CC\u7684\u97F3\u7A0B\u6A21\u5F0F\u91CD\u7F6E\uFF08\u53EA\u52A8\u97F3\u7A0B\u81EA\u5DF1\u7684\u6570\u636E\uFF0C\u4E0D\u78B0\u5176\u5B83\u4E09\u4E2A\u6A21\u5F0F\uFF09 */
-    const resetIvRound = $('#btnResetIntervalRound');
-    if (resetIvRound) {
-      resetIvRound.addEventListener('click', () => {
-        intervalRound.results = [];
-        intervalRound.bestStreak = 0;
-        intervalRound.streak = 0;
-        modeStatOf('interval').streak = 0;
-        /* \u672C\u8F6E\u8FD8\u5728\uFF1A\u56FE3 \u7684\u300C\u5DF2\u7B54 / \u603B\u9898\u300D\u6302\u5728\u5FEB\u7167\u7684 done \u4E0A\u3002
-           \u8FD9\u91CC\u53EA\u6E05 done\uFF0C\u4E0D\u91CD\u5EFA\u5FEB\u7167 \u2014\u2014 \u91CD\u5EFA\u4F1A\u6309\u6E05\u7A7A\u540E\u7684\u5361\u7247\u91CD\u7B97\u65B0\u9898/\u590D\u4E60\u9898\uFF0C
-           \u628A\u8FD9\u4E00\u8F6E\u672C\u6765\u7684\u5206\u5E03\u53E3\u5F84\u4E5F\u4E00\u8D77\u6539\u6389\u3002 */
-        if (intervalRound.snapshot) intervalRound.snapshot.done.clear();
-        flushSave();
-        renderSidebar();
-        setDataNote('\u5DF2\u6E05\u7A7A\u97F3\u7A0B\u6A21\u5F0F\u672C\u8F6E\u8BB0\u5F55\uFF08\u5386\u53F2\u4E0E\u5361\u7247\u4E0D\u53D7\u5F71\u54CD\uFF09\u3002', 'ok');
-      });
-    }
-    const resetIvData = $('#btnResetIntervalData');
-    if (resetIvData) {
-      resetIvData.addEventListener('click', () => {
-        if (!confirm('\u786E\u5B9A\u6E05\u7A7A\u5168\u90E8\u97F3\u7A0B\u5B66\u4E60\u6570\u636E\uFF08\u97F3\u7A0B\u5361\u7247\u3001\u5386\u53F2\u4E0E\u51FA\u9898\u6743\u91CD\uFF09\u5417\uFF1F\u4E0D\u5F71\u54CD\u97F3\u540D / \u627E\u4F4D\u7F6E / \u548C\u5F26\u6A21\u5F0F\u3002')) return;
-        store.intervalCards = {};
-        store.intervalHistory = [];
-        intervalRound.results = [];
-        intervalRound.bestStreak = 0;
-        intervalRound.streak = 0;
-        intervalRound.snapshot = null;
-        store.modeStats.interval = blankModeStat();
-        intervalAPoolCache = { key: '', list: [] };
-        intervalBPoolCache = { key: '', list: [] };
-        flushSave();
-        renderSidebar();
-        setDataNote('\u5DF2\u6E05\u7A7A\u97F3\u7A0B\u5B66\u4E60\u6570\u636E\u3002\u5176\u5B83\u4E09\u4E2A\u6A21\u5F0F\u7684\u8BB0\u5F55\u4FDD\u6301\u4E0D\u53D8\u3002', 'ok');
-      });
-    }
     $('#chordMute').addEventListener('click', () => setMuted(!soundOf('chord').muted, 'chord'));
     /* \u6A2A\u6309\u6A21\u5F0F\u5F00\u5173\uFF08\u89E6\u5C4F\u6CA1\u6709\u53F3\u952E\uFF0C\u9760\u5B83\u5207\u5230\u300C\u62D6\u52A8=\u753B\u6A2A\u6309\u300D\uFF09 */
     const barreBtn = $('#chordBarre');
@@ -10615,16 +11129,6 @@
     }
     const revealBtn = $('#chordReveal');
     if (revealBtn) revealBtn.addEventListener('click', () => chordRevealAnswer());
-    const tipsBox = $('#chordTips');
-    if (tipsBox) {
-      /* \u624B\u98CE\u7434\u53EA\u7559\u4E00\u4E2A\u5C55\u5F00\uFF1A\u5207\u6362\u65F6\u628A\u5176\u5B83 details \u6536\u8D77\u6765\uFF0C\u907F\u514D\u6574\u5757\u4FA7\u680F\u88AB\u9876\u4E0B\u53BB */
-      tipsBox.querySelectorAll('details').forEach((d) => {
-        d.addEventListener('toggle', () => {
-          if (!d.open) return;
-          tipsBox.querySelectorAll('details').forEach((o) => { if (o !== d) o.open = false; });
-        });
-      });
-    }
     $('#chordNext').addEventListener('click', () => {
       if (chordRound.state === 'idle') { startChordRound(); return; }
       if (chordRound.state === 'answered') chordAdvanceNow();
@@ -10639,10 +11143,12 @@
     document.querySelectorAll('input[name="chordRange"]').forEach((inp) => {
       inp.addEventListener('change', () => {
         store.settings.chordRange = inp.value;
+        normalizeChordRangeConflicts(inp.value);
         save();
         /* \u8303\u56F4\u53D8\u4E86 \u2192 \u51FA\u9898\u6C60\u91CD\u7B97\uFF08\u6C60\u662F\u7F13\u5B58\u7684\uFF0C\u8FD9\u91CC\u6E05\u6389\u7F13\u5B58\uFF09 */
         chordPoolCache = { key: '', list: [] };
         computeLayout();
+        updateViewLabel();
         syncChordSettingsUI();
         /* \u672C\u8F6E\u8FD8\u6CA1\u7B54\u8FC7\u9898\u5C31\u7ACB\u523B\u91CD\u6392\uFF1B\u7B54\u8FC7\u5C31\u7B49\u4E0B\u4E00\u8F6E\uFF0C\u4E0D\u6253\u65AD */
         reseedRoundIfFresh('\u548C\u5F26\u51FA\u9898\u8303\u56F4\u7684\u6539\u52A8');
@@ -10708,9 +11214,14 @@
           s2.chordPosition = 'all';
           s2.chordTechnique = 'all';
           s2.chordWrongOnly = false;
+          /* \u540C\u6B65\u590D\u539F\u5F71\u54CD\u9898\u6C60\u7684\u5176\u4F59\u8FC7\u6EE4\u9879\uFF0C\u907F\u514D\u70B9\u5B8C\u300C\u56DE\u5230\u5168\u90E8\u300D\u9898\u6C60\u4ECD\u88AB\u6536\u7A84 */
+          s2.chordRange = '0-12';
+          s2.chordStyle = 'general';
+          s2.chordAEffort = 'common';
+          s2.chordBStrict = false;
           save();
           chordPoolCache = { key: '', list: [] };
-          renderChordFilter();
+          computeLayout();
           syncChordSettingsUI();
           reseedRoundIfFresh('\u56DE\u5230\u5168\u90E8');
         });
@@ -10735,39 +11246,6 @@
         reseedRoundIfFresh('\u7701\u529B\u4F18\u5148\u7684\u6539\u52A8');
       });
     });
-    document.querySelectorAll('input[name="chordTechnique"]').forEach((inp) => {
-      inp.addEventListener('change', () => {
-        store.settings.chordTechnique = inp.value;
-        save();
-        chordPoolCache = { key: '', list: [] };
-        syncChordSettingsUI();
-        reseedRoundIfFresh('\u6280\u5DE7\u7B5B\u9009\u7684\u6539\u52A8');
-      });
-    });
-    document.querySelectorAll('input[name="chordPosition"]').forEach((inp) => {
-      inp.addEventListener('change', () => {
-        store.settings.chordPosition = inp.value;
-        save();
-        chordPoolCache = { key: '', list: [] };
-        syncChordSettingsUI();
-        reseedRoundIfFresh('\u628A\u4F4D\u7B5B\u9009\u7684\u6539\u52A8');
-      });
-    });
-    /* \u5341\u516B\u79CD\u8D28\u91CF\uFF1A\u6574\u5757 chip \u7EC4\u6309\u5F53\u524D\u52FE\u9009\u5199\u56DE\u6570\u7EC4 */
-    const qBox = $('#chordQualityChips');
-    if (qBox) {
-      qBox.addEventListener('change', () => {
-        const picked = [];
-        qBox.querySelectorAll('input[type="checkbox"]').forEach((inp) => {
-          if (inp.checked) picked.push(inp.value);
-        });
-        store.settings.chordQualities = picked;
-        save();
-        chordPoolCache = { key: '', list: [] };
-        syncChordSettingsUI();
-        reseedRoundIfFresh('\u548C\u5F26\u6027\u8D28\u9009\u62E9\u7684\u6539\u52A8');
-      });
-    }
     /* A / B \u5404\u81EA\u7684\u504F\u597D\uFF08\u524D\u7F00\u9694\u79BB\uFF0C\u4E92\u4E0D\u8986\u76D6\uFF09 */
     const boolBind = (id, key, conv) => {
       const el = $(id);
@@ -10784,19 +11262,20 @@
         applyLiveSettings();
         renderChordPrompt();
         renderChordOptions();
-        if (key === 'chordAutoBarreHint') return;
         renderChordFretboard();
       });
     };
     boolBind('#chordASound', 'chordASound');
+    boolBind('#chordAutoRevealAnswer', 'chordAutoRevealAnswer');
     boolBind('#chordAListen', 'chordAListen');
     boolBind('#chordAListenAnswer', 'chordAListenAnswer');
     boolBind('#chordBSound', 'chordBSound');
-    boolBind('#chordAutoBarreHint', 'chordAutoBarreHint');
+    boolBind('#chordBStrict', 'chordBStrict');
     document.querySelectorAll('input[name="chordAHint"]').forEach((inp) => {
       inp.addEventListener('change', () => {
         store.settings.chordAHint = inp.value;
         save();
+        syncChordSettingsUI();
         /* \u63D0\u793A\u5206\u7EA7\u662F\u300C\u5F53\u573A\u751F\u6548\u300D\u7684\u8BBE\u7F6E\uFF1AapplyLiveSettings \u4F1A\u628A snap.hint \u91CD\u7B97\u5E76\u91CD\u753B\u9009\u9879/\u4FA7\u680F */
         applyLiveSettings();
       });
@@ -10806,7 +11285,7 @@
     });
     document.querySelectorAll('input[name="chordBReveal"]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        store.settings.chordBReveal = inp.value;
+        store.settings.chordBReveal = inp.value === 'off' ? 'off' : 'always';
         save();
         /* \u63ED\u6653\u65B9\u5F0F\u5F53\u573A\u751F\u6548\uFF1AapplyLiveSettings \u4F1A\u91CD\u7B97 snap.revealB \u5E76\u91CD\u753B\u9898\u5361/\u9009\u9879/\u4FA7\u680F */
         applyLiveSettings();
@@ -10814,7 +11293,7 @@
     });
     document.querySelectorAll('input[name="chordBHint"]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        store.settings.chordBHint = inp.value;
+        store.settings.chordBHint = inp.value === 'first' ? 'first' : 'off';
         save();
         applyLiveSettings();
       });
@@ -10834,15 +11313,33 @@
         resetChordChoices();
       });
     });
-    document.querySelectorAll('input[name="chordBStrict"]').forEach((inp) => {
+    /* \u548C\u5F26\u4E13\u5C5E\u5F00\u59CB\u65B9\u5F0F\u4E0E\u63A8\u8FDB\u5F00\u5173\uFF08\u4F4D\u4E8E #sec-chord\uFF09 */
+    document.querySelectorAll('input[name="chordStartMode"]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        store.settings.chordBStrict = !!inp.checked;
+        store.settings.chordStartMode = inp.value === 'auto' ? 'auto' : 'manual';
         save();
-        chordPoolCache = { key: '', list: [] };
-        syncChordSettingsUI();
-        reseedRoundIfFresh('\u4E25\u683C\u9898\u6C60\u7684\u6539\u52A8');
+        if (store.settings.mode === 'chord' && chordRound.current && chordRound.state === 'asking') {
+          if (startModeOf('chord') === 'manual') {
+            chordRound.waitStart = true;
+            showChordWaitToStart();
+          } else if (chordRound.waitStart) {
+            beginChordQuestion();
+          }
+        }
       });
     });
+    if ($('#chordAutoStartNextSet')) {
+      $('#chordAutoStartNextSet').addEventListener('change', (e) => {
+        store.settings.chordAutoStartOnNext = e.target.checked;
+        save();
+      });
+    }
+    if ($('#chordAutoNextSet')) {
+      $('#chordAutoNextSet').addEventListener('change', (e) => {
+        store.settings.chordAutoNextOnCorrect = e.target.checked;
+        save();
+      });
+    }
     /* \u548C\u5F26\u540D\u8BED\u8A00\uFF1A\u53EA\u5F71\u54CD\u663E\u793A\uFF0C\u4E0D\u6539\u5224\u5206\uFF08\u7B56\u5212\u4E66 \u00A74.9\uFF09 */
     document.querySelectorAll('input[name="chordNameLang"]').forEach((inp) => {
       inp.addEventListener('change', () => {
@@ -10860,28 +11357,6 @@
         applyLiveSettings();
       });
     });
-    document.querySelectorAll('input[name="chordPreview"]').forEach((inp) => {
-      inp.addEventListener('change', () => {
-        store.settings.chordPreview = inp.value;
-        save();
-        applyLiveSettings();
-      });
-    });
-    document.querySelectorAll('input[name="chordRevealPlay"]').forEach((inp) => {
-      inp.addEventListener('change', () => {
-        store.settings.chordRevealPlay = inp.value;
-        save();
-        applyLiveSettings();
-      });
-    });
-    if ($('#chordListenDuringAnswerSet')) {
-      $('#chordListenDuringAnswerSet').addEventListener('change', (e) => {
-        store.settings.chordListenDuringAnswer = !!e.target.checked;
-        save();
-        /* \u53EA\u5F71\u54CD\u624B\u52A8\u8BD5\u542C\u6309\u94AE\u7684\u53EF\u7528\u6027\uFF0C\u4E0D\u78B0\u8BA1\u65F6 / \u5224\u5B9A / \u5386\u53F2 */
-        applyLiveSettings();
-      });
-    }
     if ($('#chordClickSoundSet')) {
       $('#chordClickSoundSet').addEventListener('change', (e) => {
         /* \u53EA\u5F71\u54CD\u7B54\u9898\u4E2D\u70B9\u683C\u5B50\u7684\u90A3\u4E00\u523B\uFF0C\u4E0D\u78B0\u51FA\u9898/\u63ED\u6653/\u624B\u52A8\u8BD5\u542C\u4E09\u6761\u64AD\u653E\u901A\u8DEF */
@@ -10889,34 +11364,62 @@
         save();
       });
     }
+    /* \u548C\u5F26\u9650\u65F6\uFF1A\u652F\u6301\u5207\u6362\u7F16\u8F91 A (\u6309\u540D\u6446\u6307) / B (\u770B\u6307\u8FA8\u540D) + \u6ED1\u5757 + \u5FEB\u6377\u6309\u94AE */
+    document.querySelectorAll('input[name="chordTimePreset"]').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        store.settings.chordTimeTarget = inp.value === 'b' ? 'b' : 'a';
+        save();
+        syncChordSettingsUI();
+      });
+    });
+    const setChordTimeTargetValue = (sec) => {
+      const dir = store.settings.chordTimeTarget === 'b' ? 'f2n' : 'n2f';
+      const val = sec === 'inf' ? 'inf' : clamp(Number(sec) || (dir === 'f2n' ? 30 : 45), 5, 60);
+      store.settings.chordTime = Object.assign({}, store.settings.chordTime, dir === 'f2n' ? { f2n: val } : { n2f: val });
+      save();
+      syncChordSettingsUI();
+      refreshChordLimit();
+    };
+    if ($('#chordTimeRange')) {
+      $('#chordTimeRange').addEventListener('input', (e) => setChordTimeTargetValue(e.target.value));
+    }
     document.querySelectorAll('#chordTimeQuick .btn').forEach((b) => {
       b.addEventListener('click', () => {
         const raw = b.dataset.ctime;
-        const sec = raw === 'inf' ? 'inf' : Number(raw);
-        if (sec !== 'inf' && !isFinite(sec)) return;
-        /* \u65B9\u5411\u5FC5\u987B\u4ECE\u300C\u5F53\u524D\u73A9\u6CD5\u300D\u6D3E\u751F\uFF1AchordDir \u662F\u65E7\u5B57\u6BB5\uFF0C\u73A9\u6CD5\u6539\u6210 A/B \u4E4B\u540E
-           \u5DF2\u7ECF\u6CA1\u4EBA\u540C\u6B65\u5B83\uFF0C\u8BFB\u5B83\u4F1A\u628A B \u73A9\u6CD5\u7684\u9650\u65F6\u5199\u8FDB A \u7684\u5B57\u6BB5\uFF08\u53CD\u8FC7\u6765\u4E5F\u662F\uFF09\u3002 */
-        const dir = chordPlayMode() === 'b' ? 'f2n' : 'n2f';
-        /* \u4E24\u4E2A\u65B9\u5411\u7684\u9650\u65F6\u4E92\u76F8\u72EC\u7ACB\uFF1A\u6309\u5F53\u524D\u65B9\u5411\u5199\u5BF9\u5E94\u5B57\u6BB5 */
-        store.settings.chordTime = Object.assign({}, store.settings.chordTime, dir === 'f2n' ? { f2n: sec } : { n2f: sec });
-        save();
-        syncChordSettingsUI();
-        /* \u6539\u5B8C\u7ACB\u523B\u751F\u6548\uFF1A\u5F53\u524D\u8FD9\u4E00\u9898\u6309\u65B0\u9650\u65F6\u91CD\u7B97\uFF08\u4E0D\u518D\u7B49\u56DE\u4E3B\u9875\u91CD\u8FDB\uFF09 */
-        refreshChordLimit();
+        setChordTimeTargetValue(raw === 'inf' ? 'inf' : Number(raw));
       });
     });
-    $('#chordSizeRange').addEventListener('input', (e) => {
-      store.settings.chordSize = clamp(Number(e.target.value) || 10, 4, 20);
-      $('#lvChordSize').textContent = store.settings.chordSize + ' \u9898';
+    const setChordSize = (raw) => {
+      const val = clamp(Math.round(Number(raw) || 10), 4, 20);
+      store.settings.chordSize = val;
+      if ($('#chordSizeRange')) $('#chordSizeRange').value = String(val);
+      if ($('#lvChordSize')) $('#lvChordSize').textContent = val + ' \u9898';
+      document.querySelectorAll('#chordSizeQuick .btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.csize) === val);
+      });
       save();
       /* \u9898\u91CF\u53EA\u51B3\u5B9A\u6392\u591A\u5C11\u9898\uFF1A\u672C\u8F6E\u6CA1\u7B54\u8FC7\u9898\u5C31\u7ACB\u523B\u91CD\u6392\uFF0C\u5426\u5219\u7B49\u4E0B\u4E00\u8F6E */
       reseedRoundIfFresh('\u548C\u5F26\u4E00\u8F6E\u9898\u91CF\u7684\u6539\u52A8');
+    };
+    $('#chordSizeRange').addEventListener('input', (e) => setChordSize(e.target.value));
+    document.querySelectorAll('#chordSizeQuick .btn').forEach((b) => {
+      b.addEventListener('click', () => setChordSize(b.dataset.csize));
     });
-    $('#sizeRange').addEventListener('input', (e) => {
-      store.settings.size = Number(e.target.value);
-      $('#lvSize').textContent = store.settings.size + ' \u9898';
+    const setRoundSize = (raw) => {
+      const isPos = store.settings.mode === 'pos';
+      const val = clamp(Math.round(Number(raw) || 10), 5, 30);
+      store.settings[isPos ? 'posSize' : 'size'] = val;
+      if ($('#sizeRange')) $('#sizeRange').value = String(val);
+      if ($('#lvSize')) $('#lvSize').textContent = val + ' \u9898';
+      document.querySelectorAll('#sizeQuick .btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.size) === val);
+      });
       save();
       reseedRoundIfFresh('\u4E00\u8F6E\u9898\u91CF\u7684\u6539\u52A8');
+    };
+    $('#sizeRange').addEventListener('input', (e) => setRoundSize(e.target.value));
+    document.querySelectorAll('#sizeQuick .btn').forEach((b) => {
+      b.addEventListener('click', () => setRoundSize(b.dataset.size));
     });
 
     /* ============================================================
@@ -10924,10 +11427,27 @@
      * ============================================================ */
     document.querySelectorAll('input[name="intervalPlay"]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        store.settings.intervalPlay = inp.value === 'b' ? 'b' : 'a';
+        const want = inp.value === 'b' ? 'b' : 'a';
+        store.settings.intervalPlay = want;
+        if (want === 'a') ensureIntervalPlayAStrings();
+        else setIntervalGuardNote('');
         save();
+        syncIntervalSettingsUI();
         /* \u6362\u73A9\u6CD5\u7B49\u4E8E\u6362\u9898\u578B\uFF0C\u76F4\u63A5\u91CD\u5F00\u4E00\u8F6E */
         if (store.settings.mode === 'interval') startIntervalRound();
+      });
+    });
+    /* \u8865\u9F50\u7F3A\u5931\u7684\u97F3\u7A0B\u300C\u97F3\u540D\u663E\u793A\u5199\u6CD5\uFF08\u266F / \u266D\uFF09\u300D\u76D1\u542C */
+    document.querySelectorAll('input[name="intervalAcc"]').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        store.settings.intervalAccidental = inp.value === 'flat' ? 'flat' : 'sharp';
+        save();
+        syncIntervalSettingsUI();
+        if (store.settings.mode === 'interval') {
+          renderIntervalPrompt();
+          renderIntervalFeedback();
+          renderSidebar();
+        }
       });
     });
     document.querySelectorAll('input[name="intervalRange"]').forEach((inp) => {
@@ -10986,13 +11506,16 @@
            \u8FD9\u91CC\u76F4\u63A5\u4FDD\u7559\u81EA\u7136\u97F3\u5E76\u7ED9\u51FA\u63D0\u793A\uFF0C\u907F\u514D\u51FA\u73B0\u300C\u65E0\u9898\u53EF\u51FA\u300D\u7684\u7A7A\u8F6E\u3002 */
         if (!next.nat && !next.sharp && !next.flat) {
           next.nat = true;
-          setDataNote('\u81F3\u5C11\u8981\u4FDD\u7559\u4E00\u9879\uFF1A\u5DF2\u81EA\u52A8\u4FDD\u7559\u300C\u81EA\u7136\u97F3\u300D\u3002', 'err');
+          setIntervalGuardNote('\u81F3\u5C11\u8981\u4FDD\u7559\u4E00\u9879\uFF1A\u5DF2\u81EA\u52A8\u4FDD\u7559\u300C\u81EA\u7136\u97F3\u300D\u3002');
+        } else {
+          setIntervalGuardNote('');
         }
         setIntervalAccSel(next);
       });
     });
     document.querySelectorAll('#intervalAccPresets .btn').forEach((b) => {
       b.addEventListener('click', () => {
+        setIntervalGuardNote('');
         const p = b.dataset.preset;
         if (p === 'natural') setIntervalAccSel({ nat: true, sharp: false, flat: false });
         else if (p === 'sharp') setIntervalAccSel({ nat: true, sharp: true, flat: false });
@@ -11010,15 +11533,16 @@
         next.sort((a, b) => b - a);
         /* \u73A9\u6CD5 A \u81F3\u5C11 2 \u6839\u5F26\uFF08D44\uFF09\uFF1B\u73A9\u6CD5 B \u5141\u8BB8 1 \u6839 */
         if (store.settings.intervalPlay !== 'b' && next.length < 2) {
-          setDataNote('\u73A9\u6CD5 A \u81F3\u5C11\u9700\u8981 2 \u6839\u5F26\uFF08\u540C\u5F26\u3001\u8DE8\u5F26\u3001\u540C\u97F3\u5F02\u4F4D\u4E09\u7C7B\u9898\u90FD\u9700\u8981\uFF09\uFF0C\u5DF2\u963B\u6B62\u53D6\u6D88\u3002', 'err');
+          setIntervalGuardNote('\u73A9\u6CD5 A \u81F3\u5C11\u9700\u8981 2 \u6839\u5F26\uFF08\u540C\u5F26\u3001\u8DE8\u5F26\u3001\u540C\u97F3\u5F02\u4F4D\u4E09\u7C7B\u9898\u90FD\u9700\u8981\uFF09\uFF0C\u5DF2\u963B\u6B62\u53D6\u6D88\u3002');
           syncIntervalSettingsUI();
           return;
         }
         if (!next.length) {
-          setDataNote('\u81F3\u5C11\u8981\u4FDD\u7559 1 \u6839\u5F26\u3002', 'err');
+          setIntervalGuardNote('\u81F3\u5C11\u8981\u4FDD\u7559 1 \u6839\u5F26\u3002');
           syncIntervalSettingsUI();
           return;
         }
+        setIntervalGuardNote('');
         store.settings.intervalStrings = next;
         save();
         applySettingsChange(store.settings.intervalAutoSection !== false);
@@ -11049,7 +11573,8 @@
       });
     });
     $('#intervalTimeRange').addEventListener('input', (e) => {
-      const v = clamp(Number(e.target.value) || 10, 3, 60);
+      const defT = store.settings.intervalTimeTarget === 'b' ? 30 : 20;
+      const v = clamp(Number(e.target.value) || defT, 3, 60);
       if (store.settings.intervalTimeTarget === 'b') store.settings.intervalTimeB = v;
       else store.settings.intervalTimeA = v;
       save();
@@ -11059,7 +11584,8 @@
     document.querySelectorAll('#intervalTimeQuick .btn').forEach((b) => {
       b.addEventListener('click', () => {
         const raw = b.dataset.sec;
-        const v = raw === 'inf' ? 'inf' : clamp(Number(raw) || 10, 3, 60);
+        const defT = store.settings.intervalTimeTarget === 'b' ? 30 : 20;
+        const v = raw === 'inf' ? 'inf' : clamp(Number(raw) || defT, 3, 60);
         if (store.settings.intervalTimeTarget === 'b') store.settings.intervalTimeB = v;
         else store.settings.intervalTimeA = v;
         save();
@@ -11067,12 +11593,21 @@
         refreshIntervalLimit();
       });
     });
-    $('#intervalSizeRange').addEventListener('input', (e) => {
-      store.settings.intervalSize = clamp(Number(e.target.value) || 10, 5, 50);
-      $('#lvIntervalSize').textContent = store.settings.intervalSize + ' \u9898';
+    const setIntervalSize = (raw) => {
+      const val = clamp(Math.round(Number(raw) || 10), 5, 50);
+      store.settings.intervalSize = val;
+      if ($('#intervalSizeRange')) $('#intervalSizeRange').value = String(val);
+      if ($('#lvIntervalSize')) $('#lvIntervalSize').textContent = val + ' \u9898';
+      document.querySelectorAll('#intervalSizeQuick .btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.isize) === val);
+      });
       save();
       /* \u9898\u91CF\u8981\u91CD\u6392\u9898\u6C60\uFF0C\u672C\u8F6E\u6CA1\u7B54\u8FC7\u9898\u5C31\u7ACB\u523B\u91CD\u6392\uFF0C\u5426\u5219\u7B49\u4E0B\u4E00\u8F6E */
       reseedRoundIfFresh('\u97F3\u7A0B\u4E00\u8F6E\u9898\u91CF\u7684\u6539\u52A8');
+    };
+    $('#intervalSizeRange').addEventListener('input', (e) => setIntervalSize(e.target.value));
+    document.querySelectorAll('#intervalSizeQuick .btn').forEach((b) => {
+      b.addEventListener('click', () => setIntervalSize(b.dataset.isize));
     });
     $('#intervalEquivSet').addEventListener('change', (e) => {
       store.settings.intervalEquiv = e.target.checked;
@@ -11136,12 +11671,22 @@
           note.textContent = '\u5DF2\u6062\u590D\u5F53\u524D\u6A21\u5F0F\uFF08' + target + '\uFF09\u7684\u9ED8\u8BA4\u58F0\u97F3\uFF1A\u4E0D\u9759\u97F3\u3001\u97F3\u91CF 70\u3002';
         }
       });
-    }    $('#volRange').addEventListener('input', (e) => {
+    }    const setModeVolume = (raw) => {
       /* \u53EA\u5199\u300C\u5F53\u524D\u6A21\u5F0F\u300D\u81EA\u5DF1\u7684\u97F3\u91CF\uFF08\u9694\u79BB\u7EA2\u7EBF\uFF1A\u4E0D\u8FDE\u5E26\u5176\u5B83\u4E09\u4E2A\u6A21\u5F0F\uFF09 */
       const mode = store.settings.mode;
-      setSoundOf(mode, { volume: Number(e.target.value) });
-      audio.setVolume(Number(e.target.value), mode);
+      const val = Number.isFinite(Number(raw)) ? clamp(Math.round(Number(raw)), 0, 100) : 70;
+      setSoundOf(mode, { volume: val });
+      audio.setVolume(val, mode);
+      if ($('#volRange')) $('#volRange').value = String(val);
+      if ($('#lvVol')) $('#lvVol').textContent = val + '%';
+      document.querySelectorAll('#volQuick .btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.vol) === val);
+      });
       save();
+    };
+    $('#volRange').addEventListener('input', (e) => setModeVolume(e.target.value));
+    document.querySelectorAll('#volQuick .btn').forEach((b) => {
+      b.addEventListener('click', () => setModeVolume(b.dataset.vol));
     });
 
     document.querySelectorAll('input[name="range"]').forEach((inp) => {
@@ -11150,11 +11695,9 @@
         store.settings[rangeKeyFor(store.settings.mode)] = inp.value;
         syncLegacyRange();
         save();
-        if (store.settings.autoSection) {
-          /* \u300C\u6539\u8303\u56F4\u540E\u7ACB\u5373\u5F00\u65B0\u4E00\u8F6E\u300D\u5F00\u7740\uFF1A\u76F4\u63A5\u91CD\u5F00 */
+        if (autoSectionFor(store.settings.mode)) {
           applySettingsChange(true);
         } else {
-          /* \u5173\u7740\uFF1A\u4E0D\u6253\u65AD\u5DF2\u7B54\u7684\u9898\uFF0C\u4F46\u672C\u8F6E\u8FD8\u6CA1\u7B54\u8FC7\u5C31\u7ACB\u523B\u6309\u65B0\u8303\u56F4\u91CD\u6392 */
           reseedRoundIfFresh('\u7B54\u9898\u8303\u56F4\u7684\u6539\u52A8');
         }
       });
@@ -11164,9 +11707,10 @@
       inp.addEventListener('change', () => {
         const chosen = Array.from(document.querySelectorAll('#stringChips input:checked')).map((i) => Number(i.dataset.str));
         if (!chosen.length) { inp.checked = true; return; }
-        store.settings.strings = chosen.sort((a, b) => b - a);
+        const isPos = store.settings.mode === 'pos';
+        store.settings[isPos ? 'posStrings' : 'strings'] = chosen.sort((a, b) => b - a);
         save();
-        if (store.settings.autoSection) {
+        if (autoSectionFor(store.settings.mode)) {
           applySettingsChange(true);
         } else {
           reseedRoundIfFresh('\u5F26\u9009\u62E9\u7684\u6539\u52A8');
@@ -11178,15 +11722,23 @@
 
     document.querySelectorAll('input[name="acc"]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        store.settings.accidental = inp.value;
+        const isPos = store.settings.mode === 'pos';
+        store.settings[isPos ? 'posAccidental' : 'accidental'] = inp.value === 'flat' ? 'flat' : 'sharp';
         save();
-        if (round.current) buildOptions(round.current);
+        if (round.current) {
+          const pc = isPos ? round.current.pc : pcOf(midiOf(round.current.s, round.current.f));
+          round.current.spelling = questionSpelling(pc);
+          if (isPos) syncPosUI();
+          else buildOptions(round.current);
+          renderSidebar();
+        }
       });
     });
 
     document.querySelectorAll('input[name="novelty"]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        store.settings.novelty = inp.value;
+        const isPos = store.settings.mode === 'pos';
+        store.settings[isPos ? 'posNovelty' : 'novelty'] = inp.value;
         save();
         /* \u51FA\u9898\u503E\u5411\u6539\u7684\u662F\u62BD\u9898\u6765\u6E90\uFF1A\u672C\u8F6E\u6CA1\u7B54\u8FC7\u9898\u5C31\u7ACB\u523B\u91CD\u6392\uFF0C\u5426\u5219\u7B49\u4E0B\u4E00\u8F6E */
         reseedRoundIfFresh('\u51FA\u9898\u503E\u5411\u7684\u6539\u52A8');
@@ -11201,15 +11753,21 @@
         syncChordSettingsUI();
         if (store.settings.mode === 'chord') {
           renderChordPrompt();
+          renderChordOptions();
           renderChordFeedback();
           renderChordFretboard();
+          renderSidebar();
         }
       });
     });
 
     // \u65E7\u7248\u201C\u7F29\u5C0F / \u653E\u5927\u201D\u89C6\u56FE\u5DF2\u79FB\u9664\uFF1A\u73B0\u5728\u53EA\u6709\u4E00\u79CD\u6309\u771F\u5B9E\u6BD4\u4F8B\u7ED8\u5236\u7684\u6307\u677F
 
-    $('#autoSection').addEventListener('change', (e) => { store.settings.autoSection = e.target.checked; save(); });
+    $('#autoSection').addEventListener('change', (e) => {
+      const isPos = store.settings.mode === 'pos';
+      store.settings[isPos ? 'posAutoSection' : 'autoSection'] = e.target.checked;
+      save();
+    });
 
     $('#btnSettings').addEventListener('click', () => {
       syncSettingsUI();
@@ -11333,18 +11891,25 @@
         renderFretboard();
       });
     });
-    /* \u2014\u2014 \u8BBE\u7F6E\uFF1A\u5347\u964D\u8C03\u591A\u9009 \u2014\u2014 */    $('#swSharp').addEventListener('change', () => {
+    /* \u2014\u2014 \u8BBE\u7F6E\uFF1A\u5347\u964D\u8C03\u591A\u9009\uFF08\u4E09\u9879\u5747\u53EF\u5207\u6362\uFF0C\u81F3\u5C11\u4FDD\u7559\u4E00\u9879\uFF09 \u2014\u2014 */
+    if ($('#swNat')) {
+      $('#swNat').addEventListener('change', () => {
+        const sel = accSel();
+        setAccSel({ nat: $('#swNat').checked, sharp: sel.sharp, flat: sel.flat });
+      });
+    }
+    $('#swSharp').addEventListener('change', () => {
       const sel = accSel();
-      setAccSel({ nat: true, sharp: $('#swSharp').checked, flat: sel.flat });
+      setAccSel({ nat: sel.nat, sharp: $('#swSharp').checked, flat: sel.flat });
     });
     $('#swFlat').addEventListener('change', () => {
       const sel = accSel();
-      setAccSel({ nat: true, sharp: sel.sharp, flat: $('#swFlat').checked });
+      setAccSel({ nat: sel.nat, sharp: sel.sharp, flat: $('#swFlat').checked });
     });
     $('#natOnlyBtn').addEventListener('click', () => setAccSel({ nat: true, sharp: false, flat: false }));
     $('#sharpOnlyPreset').addEventListener('click', () => setAccSel({ nat: true, sharp: true, flat: false }));
     $('#flatOnlyPreset').addEventListener('click', () => setAccSel({ nat: true, sharp: false, flat: true }));
-    $('#sharpFlatPreset').addEventListener('click', () => setAccSel(accSelFromMode('sharpflat')));
+    $('#sharpFlatPreset').addEventListener('click', () => setAccSel({ nat: false, sharp: true, flat: true }));
     $('#anyAccBtn').addEventListener('click', () => setAccSel({ nat: true, sharp: true, flat: true }));
 
     /* \u2014\u2014 \u8BBE\u7F6E\uFF1A\u8C03\u8BD5\u6A21\u5F0F\uFF08\u51B3\u5B9A\u9876\u90E8\u8C03\u8BD5\u680F\u662F\u5426\u51FA\u73B0\uFF09 \u2014\u2014 */
@@ -11376,28 +11941,35 @@
       renderFretboard();
     });
 
-    /* \u2014\u2014 \u8BBE\u7F6E\uFF1A\u91CD\u7F6E \u2014\u2014 */
-    $('#btnResetProgress').addEventListener('click', () => {
-      const mode = store.settings.mode;
-      if (!confirm('\u786E\u5B9A\u6E05\u7A7A\u300C' + modeLabel(mode) + '\u300D\u7684\u5B66\u4E60\u6570\u636E\uFF08\u8BB0\u5F55\u3001\u7EDF\u8BA1\u3001\u6700\u9700\u8981\u7EC3\uFF09\u5417\uFF1F\n\u5176\u5B83\u6A21\u5F0F\u4E0D\u53D7\u5F71\u54CD\u3002\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002')) return;
-      resetModeData(mode);
-      closeModals();
-      /* \u91CD\u5F00\u300C\u672C\u6A21\u5F0F\u300D\u81EA\u5DF1\u7684\u4E00\u8F6E\uFF1A\u4EE5\u524D\u8FD9\u91CC\u4E00\u5F8B\u8C03 startRound()\uFF0C
-         \u800C startRound \u91CC\u6709 modeStatOf(mode==='pos'?'pos':'note').streak = 0\uFF0C
-         \u4E8E\u662F\u5728\u548C\u5F26 / \u97F3\u7A0B\u6A21\u5F0F\u4E0B\u6E05\u6570\u636E\u4F1A\u628A\u97F3\u540D\u6216\u627E\u4F4D\u7F6E\u7684\u8FDE\u5BF9\u4E00\u8D77\u6E05\u6389\u3002 */
-      if (mode === 'chord') startChordRound();
-      else if (mode === 'interval') startIntervalRound();
-      else startRound();
-    });
-    $('#btnResetDataHere').addEventListener('click', () => {
-      const mode = store.settings.mode;
-      if (!confirm('\u786E\u5B9A\u6E05\u7A7A\u300C' + modeLabel(mode) + '\u300D\u7684\u5B66\u4E60\u6570\u636E\uFF08\u8BB0\u5F55\u3001\u7EDF\u8BA1\u3001\u6700\u9700\u8981\u7EC3\uFF09\u5417\uFF1F\n\u5176\u5B83\u6A21\u5F0F\u4E0D\u53D7\u5F71\u54CD\u3002\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002')) return;
-      resetModeData(mode);
-      /* \u8BBE\u7F6E\u5F39\u7A97\u76D6\u7740\u7EC3\u4E60\u89C6\u56FE\uFF1A\u53EA\u5199 .feedback \u7528\u6237\u770B\u4E0D\u89C1\uFF0C\u8FD9\u91CC\u5199\u6570\u636E\u533A\u90A3\u884C\u5E76\u5237\u65B0\u4FA7\u680F */
-      renderSidebar();
-      setDataNote('\u5DF2\u91CD\u7F6E\u300C' + modeLabel(mode) + '\u300D\u7684\u8BB0\u5F55\u4E0E\u5F85\u7EC3\u3002', 'ok');
-      updateModeFeedback('\u5DF2\u91CD\u7F6E\u300C' + modeLabel(mode) + '\u300D\u7684\u8BB0\u5F55\u4E0E\u5F85\u7EC3', 'info');
-    });
+    /* \u2014\u2014 \u8BBE\u7F6E\uFF1A\u7EDF\u4E00\u56DB\u6A21\u5F0F\u91CD\u7F6E\uFF08\u5747\u4F4D\u4E8E\u300C\u6570\u636E\u4E0E\u91CD\u7F6E\u300D\u9875\uFF0C\u6E05\u5B66\u4E60\u6570\u636E\u5FC5\u5E26\u4E8C\u6B21\u786E\u8BA4\uFF09 \u2014\u2014 */
+    if ($('#btnResetRoundHere')) {
+      $('#btnResetRoundHere').addEventListener('click', () => {
+        const mode = store.settings.mode;
+        resetModeRound(mode);
+        renderSidebar();
+        setDataNote('\u5DF2\u6E05\u7A7A\u300C' + modeLabel(mode) + '\u300D\u672C\u8F6E\u8BB0\u5F55\uFF08\u5386\u53F2\u4E0E\u638C\u63E1\u5EA6\u4E0D\u53D7\u5F71\u54CD\uFF09\u3002', 'ok');
+        updateModeFeedback('\u5DF2\u6E05\u7A7A\u672C\u8F6E\u8BB0\u5F55', 'info');
+      });
+    }
+    if ($('#btnResetSettingsHere')) {
+      $('#btnResetSettingsHere').addEventListener('click', () => {
+        const mode = store.settings.mode;
+        if (!confirm('\u786E\u5B9A\u5C06\u300C' + modeLabel(mode) + '\u300D\u7684\u6240\u6709\u8BBE\u7F6E\u6062\u590D\u4E3A\u9ED8\u8BA4\u503C\u5417\uFF1F\n\u4E0D\u4F1A\u6E05\u7A7A\u5B66\u4E60\u8BB0\u5F55\u4E0E\u638C\u63E1\u5EA6\uFF0C\u5176\u5B83\u4E09\u4E2A\u6A21\u5F0F\u7684\u8BBE\u7F6E\u4FDD\u6301\u4E0D\u53D8\u3002')) return;
+        resetModeSettings(mode);
+        setDataNote('\u5DF2\u5C06\u300C' + modeLabel(mode) + '\u300D\u7684\u8BBE\u7F6E\u6062\u590D\u4E3A\u9ED8\u8BA4\uFF0C\u5B66\u4E60\u8BB0\u5F55\u4FDD\u6301\u4E0D\u53D8\u3002', 'ok');
+        updateModeFeedback('\u5DF2\u6062\u590D\u300C' + modeLabel(mode) + '\u300D\u9ED8\u8BA4\u8BBE\u7F6E', 'info');
+      });
+    }
+    if ($('#btnResetDataHere')) {
+      $('#btnResetDataHere').addEventListener('click', () => {
+        const mode = store.settings.mode;
+        if (!confirm('\u786E\u5B9A\u6E05\u7A7A\u300C' + modeLabel(mode) + '\u300D\u7684\u5B66\u4E60\u6570\u636E\uFF08\u8BB0\u5F55\u3001\u7EDF\u8BA1\u3001\u6700\u9700\u8981\u7EC3\uFF09\u5417\uFF1F\n\u5176\u5B83\u6A21\u5F0F\u4E0D\u53D7\u5F71\u54CD\u3002\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002')) return;
+        resetModeData(mode);
+        renderSidebar();
+        setDataNote('\u5DF2\u6E05\u7A7A\u300C' + modeLabel(mode) + '\u300D\u7684\u5B66\u4E60\u6570\u636E\uFF0C\u5176\u5B83\u4E09\u4E2A\u6A21\u5F0F\u4FDD\u6301\u4E0D\u53D8\u3002', 'ok');
+        updateModeFeedback('\u5DF2\u91CD\u7F6E\u300C' + modeLabel(mode) + '\u300D\u7684\u8BB0\u5F55\u4E0E\u5F85\u7EC3', 'info');
+      });
+    }
 
     /* \u2014\u2014 \u6570\u636E\u4E0E\u91CD\u7F6E\uFF1A\u5BFC\u51FA / \u5BFC\u5165 \u2014\u2014 */
     function importMode() {
@@ -11428,11 +12000,12 @@
       });
     }
 
-    // \u8BBE\u7F6E\uFF1A\u9009\u9879\u6570\u91CF\uFF08'inf' = \u65E0\u9650\u9009\u9879\uFF1A12 \u4E2A\u97F3\u5168\u90E8\u5217\u51FA\uFF09
+    // \u8BBE\u7F6E\uFF1A\u9009\u9879\u6570\u91CF\uFF08'inf' = \u5168\u90E8\u5141\u8BB8\u97F3\u7EA7\uFF0C\u968F\u5347\u964D\u8C03\u52A8\u6001 5\u201312 \u4E2A\uFF09
     function setOptionCount(n) {
       const inf = n === 'inf' || n === Infinity;
       store.settings.optionCount = inf ? 'inf' : clamp(Number(n) || 7, 2, 12);
-      $('#lvOptions').textContent = inf ? '\u65E0\u9650\uFF0812 \u4E2A\u5168\u5217\uFF09' : store.settings.optionCount + ' \u4E2A';
+      if (!inf && $('#optionRange')) $('#optionRange').value = String(store.settings.optionCount);
+      $('#lvOptions').textContent = inf ? ('\u5168\u90E8\u5141\u8BB8\u97F3\u7EA7\uFF08' + allowedPcs().length + ' \u4E2A\uFF09') : store.settings.optionCount + ' \u4E2A';
       document.querySelectorAll('#optionQuick .btn').forEach((b) => {
         b.classList.toggle('active', inf ? b.dataset.n === 'inf' : Number(b.dataset.n) === store.settings.optionCount);
       });
@@ -11447,13 +12020,13 @@
     document.querySelectorAll('#optionQuick .btn').forEach((b) => {
       b.addEventListener('click', () => setOptionCount(b.dataset.n));
     });
-    // \u8BBE\u7F6E\uFF1A\u7B54\u9519\u540E\u5148\u505C\u4F4F
+    // \u8BBE\u7F6E\uFF1A\u7B54\u9519\u540E\u5148\u505C\u4F4F\uFF08\u97F3\u540D\u4E0E\u627E\u4F4D\u7F6E\u72EC\u7ACB\u4FDD\u5B58\uFF09
     $('#pauseWrong').addEventListener('change', (e) => {
-      store.settings.pauseOnWrong = e.target.checked;
+      const isPos = store.settings.mode === 'pos';
+      store.settings[isPos ? 'posPauseOnWrong' : 'pauseOnWrong'] = e.target.checked;
       save();
     });
     $('#autoStartNextSet').addEventListener('change', (e) => {
-      /* \u6309\u6A21\u5F0F\u5404\u5B58\u4E00\u4EFD\uFF08\u7B2C 5 / 7 \u6761\uFF09\uFF1A\u97F3\u540D / \u627E\u4F4D\u7F6E / \u548C\u5F26\u4E92\u4E0D\u5F71\u54CD */
       const mode = store.settings.mode;
       const v = e.target.checked;
       if (mode === 'pos') store.settings.posAutoStartOnNext = v;
@@ -11477,49 +12050,6 @@
         setPosPlay(inp.value === 'a' ? 'a' : 'b');
       });
     });
-
-    /* \u2014\u2014 \u8BBE\u7F6E\uFF1A\u627E\u4F4D\u7F6E\u6A21\u5F0F\u7684\u91CD\u7F6E\uFF08\u53EA\u52A8\u627E\u4F4D\u7F6E\u81EA\u5DF1\u7684\u7EDF\u8BA1\uFF09 \u2014\u2014 */
-    const resetPosRound = $('#btnResetPosRound');
-    if (resetPosRound) {
-      resetPosRound.addEventListener('click', () => {
-        round.results = [];
-        store.posBStats.done = 0;
-        store.posBStats.full = 0;
-        store.posBStats.streak = 0;
-        store.posBStats.bestCombo = 0;
-        store.posBStats.last = null;
-        /* \u56FE3 \u7684\u300C\u5DF2\u7B54 / \u603B\u9898\u300D\u5B58\u5728\u5FEB\u7167\u7684 done \u91CC\uFF0C\u4E0D\u6E05\u5B83\u4F1A\u7EE7\u7EED\u663E\u793A\u65E7\u8FDB\u5EA6\u3002 */
-        if (round.snapshot) round.snapshot.done.clear();
-        flushSave();
-        renderSidebar();
-        setDataNote('\u5DF2\u6E05\u7A7A\u627E\u4F4D\u7F6E\u6A21\u5F0F\u672C\u8F6E\u7EDF\u8BA1\u3002', 'ok');
-      });
-    }
-    const resetPosData = $('#btnResetPosData');
-    if (resetPosData) {
-      resetPosData.addEventListener('click', () => {
-        store.posRecent = [];
-        store.posUnitStats = {};
-        store.posBStats = { done: 0, full: 0, streak: 0, bestCombo: 0, last: null };
-        store.modeStats.pos = blankModeStat();
-        round.snapshot = null;
-        round.results = [];
-        round.streak = 0;
-        round.bestStreak = 0;
-        round.lastKey = null;
-        /* \u5386\u53F2\u91CC\u5E26 m \u5F52\u5C5E\uFF0C\u5220\u6389\u627E\u4F4D\u7F6E\u90A3\u51E0\u6761\u4E0D\u4F1A\u78B0\u5230\u97F3\u540D / \u548C\u5F26 / \u97F3\u7A0B\uFF1B
-           \u4E0D\u5220\u7684\u8BDD\u7EDF\u8BA1\u5F39\u7A97\u300C\u6700\u6613\u9519\u7684\u533A\u57DF\u300D\u4ECD\u4F1A\u628A\u627E\u4F4D\u7F6E\u7684\u7B54\u9519\u8BB0\u5F55\u5217\u51FA\u6765\uFF0C
-           \u770B\u8D77\u6765\u50CF\u662F\u6CA1\u6E05\u5E72\u51C0\u3002 */
-        store.history = store.history.filter((h) => (h.m || 'note') !== 'pos');
-        /* \u5B66\u4E60\u5361\u7247\uFF1A\u627E\u4F4D\u7F6E\u73B0\u5728\u6709\u81EA\u5DF1\u7684 store.posCards\uFF08\u952E\u5F62\u72B6\u548C\u97F3\u540D\u4E00\u6837\uFF0C\u4F46\u5B58\u5728
-           \u53E6\u4E00\u4E2A map \u91CC\uFF09\uFF0C\u6240\u4EE5\u8FD9\u91CC\u53EF\u4EE5\u6574\u4EFD\u6E05\u6389 \u2014\u2014 \u97F3\u540D\u7684 store.cards \u4E00\u683C\u4E0D\u52A8\u3002
-           \u4EE5\u524D\u4E24\u6A21\u5F0F\u5171\u7528\u4E00\u4E2A map\uFF0C\u6E05\u8FD9\u4E2A\u6309\u94AE\u8981\u4E48\u6E05\u4E0D\u5E72\u51C0\u3001\u8981\u4E48\u8BEF\u4F24\u97F3\u540D\u3002 */
-        store.posCards = {};
-        flushSave();
-        renderSidebar();
-        setDataNote('\u5DF2\u6E05\u7A7A\u627E\u4F4D\u7F6E\u5B66\u4E60\u6570\u636E\u3002\u5176\u5B83\u4E09\u4E2A\u6A21\u5F0F\u7684\u8BB0\u5F55\u4FDD\u6301\u4E0D\u53D8\u3002', 'ok');
-      });
-    }
 
     // \u5FEB\u6377\u952E
     document.addEventListener('keydown', (e) => {
@@ -11706,10 +12236,13 @@
             /* \u5C31\u4F4D\u540E\u7ACB\u523B\u5957\u7528\u5404\u81EA\u7684\u300C\u8303\u56F4\u300D\u8BBE\u7F6E\u3002
                \u4E09\u5757\u6307\u677F\u4E92\u4E0D\u76F8\u540C\uFF1A\u97F3\u540D / \u627E\u4F4D\u7F6E / \u548C\u5F26\u5404\u53D6\u81EA\u5DF1\u7684\u5B57\u6BB5\u3002 */
             if (typeof boardSvg.setRange === 'function') {
-              boardSvg.setRange(Number(store.settings.noteRange.split('-')[1]) || 12, ['fretboard']);
-              boardSvg.setRange(Number(store.settings.posRange.split('-')[1]) || 12, ['posFretboard']);
-              boardSvg.setRange(chordRangeFretMax(), ['chordFretboard']);
-              boardSvg.setRange(intervalFretMax(), ['intervalFretboard']);
+              const nr = parseRange(store.settings.noteRange);
+              const pr = parseRange(store.settings.posRange);
+              const ir = parseRange(store.settings.intervalRange);
+              boardSvg.setRange(nr.min, nr.max, ['fretboard']);
+              boardSvg.setRange(pr.min, pr.max, ['posFretboard']);
+              boardSvg.setRange(chordRangeFretMin(), chordRangeFretMax(), ['chordFretboard']);
+              boardSvg.setRange(ir.min, ir.max, ['intervalFretboard']);
             }
             boardSvg.resize();
           }
@@ -11789,7 +12322,7 @@
       get screen() { return ui.screen; },
       showHome: showHome,
       enterMode: enterMode,
-      schedule: (n) => buildSchedule(n || store.settings.size, null).map((x) => Object.assign({ card: store.cards[x.key] }, x)),
+      schedule: (n) => buildSchedule(n || sizeFor('note'), null).map((x) => Object.assign({ card: store.cards[x.key] }, x)),
       refresh: (m) => refreshQuestion(m),
       beginQuestion: beginQuestion,
       advanceNow: advanceNow,
@@ -11805,7 +12338,7 @@
       setPosPlay: (p) => setPosPlay(p),
       posUnits: () => posUnits().map((u) => Object.assign({}, u)),
       posCellsFor: (s, pc) => posCellsFor(s, pc).map((c) => ({ s: c.s, f: c.f })),
-      posSchedule: (n) => buildPosSchedule(n || (posPlayA() ? store.settings.size : 1), null),
+      posSchedule: (n) => buildPosSchedule(n || (posPlayA() ? sizeFor('pos') : 1), null),
       questionToneMidi: () => questionToneMidi(round.current),
       posRecent: () => store.posRecent.slice(),
       posUnitStats: () => JSON.parse(JSON.stringify(store.posUnitStats)),
@@ -11868,12 +12401,16 @@
       buildBackup: () => buildBackup(),
       parseBackup: (text) => parseBackup(text),
       importDataText: (text, opts) => importDataText(text, opts),
+      resetModeSettings: (m) => resetModeSettings(m),
 
       /* \u2014\u2014 \u548C\u5F26\u6A21\u5F0F\u6D4B\u8BD5\u94A9\u5B50 \u2014\u2014 */
       chord: chordRound,
       chordPool: () => chordPool(),
       chordPoolDiagnosis: () => chordPoolDiagnosis(),
+      chordRangeFretMin: () => chordRangeFretMin(),
       chordRangeFretMax: () => chordRangeFretMax(),
+      isModeAnswering: (m) => isModeAnswering(m),
+      switchQuickRange: (m, r, c) => switchQuickRange(m, r, c),
       chordKey: chordKey,
       getChordCard: getChordCard,
       startChordRound: startChordRound,
@@ -11913,7 +12450,10 @@
       intervalSnapshot: () => intervalSnapshot(),
       intervalSetA: () => intervalSetA(),
       intervalSetB: () => intervalSetB(),
+      intervalFretMin: () => intervalFretMin(),
       intervalFretMax: () => intervalFretMax(),
+      rangeFretMin: () => rangeFretMin(),
+      rangeFretMax: () => rangeFretMax(),
       intervalStrings: () => intervalStrings(),
       intervalAccSel: () => intervalAccSel(),
       intervalAllowedPcs: () => intervalAllowedPcs(),

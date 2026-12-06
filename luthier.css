@@ -1,0 +1,2456 @@
+/* ============================================================================
+ *  Acoustic Fretboard Studio · Luthier Edition UI 样式层
+ *  加载于 style.css 之后，把主页、练琴桌台、暗夜录音棚与 X-Ray 透视统一为
+ *  手工制琴工坊美学，同时完整保留原有全部功能节点与交互逻辑。
+ * ========================================================================== */
+
+:root {
+  --lu-serif: 'Noto Serif SC', 'Source Han Serif SC', 'STZhongsong', 'Songti SC', Georgia, serif;
+  --lu-sans: 'Noto Sans SC', 'Microsoft YaHei UI', 'PingFang SC', system-ui, -apple-system, sans-serif;
+  --lu-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+
+  --lu-bg: #EFE6D5;
+  --lu-surface: #FCF9F2;
+  --lu-stage: #F4ECDD;
+  --lu-border: #DFD2BC;
+  --lu-ink: #231911;
+  --lu-muted: #7C6C5A;
+  --lu-accent: #C55E22;
+  --lu-accent-deep: #A94B16;
+  --lu-emerald: #218C63;
+  --lu-coral: #DC4B48;
+}
+
+html {
+  background: transparent !important;
+  height: 100%;
+  overflow-x: clip !important;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: clip !important;
+  font-family: var(--lu-sans);
+  color: var(--lu-ink);
+  background: radial-gradient(ellipse 78% 74% at 50% 42%, #F6EFE2 0%, #EFE5D3 58%, #E5D6BD 100%) fixed !important;
+  transition: background-color 0.35s ease, color 0.3s ease;
+}
+
+.brand-copy::before { display: none !important; }
+
+.app {
+  max-width: min(96vw, 1520px) !important;
+  margin: 0 auto !important;
+  padding: 12px 18px 24px !important;
+  overflow: visible !important;
+}
+
+/* ============================================================================
+ *  暗夜录音棚 / X-Ray 透视 全局主题覆盖
+ * ========================================================================== */
+body.theme-night {
+  color: #F5ECE0 !important;
+  background: radial-gradient(ellipse 76% 74% at 54% 46%, #1D1712 0%, #14100C 60%, #0D0A08 100%) fixed !important;
+}
+
+/* ============================================================================
+ *  极简顶栏（声孔标 + 居中四模式导航 + 倒放收镜回主页 / 暗夜 / 数据抽屉）
+ * ========================================================================== */
+.topbar {
+  position: relative;
+  z-index: 25;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px;
+  padding: 6px 0 14px !important;
+  margin: 0 0 8px !important;
+  border-bottom: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand .logo {
+  width: auto !important;
+  height: 38px !important;
+  border-radius: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #8C5A30 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 2px !important;
+  flex-shrink: 0;
+}
+.brand .logo .logo-mark {
+  display: block !important;
+  height: 36px !important;
+  width: auto !important;
+  overflow: visible;
+}
+.brand .logo::after { display: none !important; }
+body.theme-night .brand .logo {
+  color: #DDA567 !important;
+}
+
+.brand-eyebrow {
+  display: block;
+  font-family: var(--lu-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  color: #B45B26;
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+.brand-copy h1 {
+  margin: 0 !important;
+  font-family: var(--lu-serif) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #241A12 !important;
+  letter-spacing: 0.3px;
+}
+.brand-copy .sub { display: none !important; }
+
+.luthier-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+body.on-home .luthier-nav { display: none !important; }
+
+.lnav-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 7px 2px;
+  font-family: var(--lu-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #847462;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+.lnav-tab:hover { color: #241A12; }
+.lnav-tab.active {
+  color: #211810;
+  font-weight: 700;
+}
+.lnav-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: -2px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #C55E22;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px !important;
+  padding: 4px 8px !important;
+  border-radius: 999px !important;
+  background: rgba(252, 248, 240, 0.72) !important;
+  border: 1px solid rgba(223, 210, 188, 0.72) !important;
+  box-shadow: 0 4px 16px rgba(56, 36, 16, 0.06) !important;
+}
+body.theme-night .top-actions {
+  background: rgba(26, 20, 15, 0.76) !important;
+  border-color: rgba(74, 59, 45, 0.75) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36) !important;
+}
+.top-actions .btn.ghost {
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #776755 !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  padding: 6px 11px !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+.top-actions .btn.ghost:hover {
+  color: #231911 !important;
+  background: rgba(197, 94, 34, 0.08) !important;
+}
+.top-actions .luthier-home-btn {
+  border: 1px solid #D9CBB2 !important;
+  background: rgba(252, 248, 240, 0.92) !important;
+  color: #36281C !important;
+  padding: 6px 14px !important;
+  font-weight: 600 !important;
+}
+.top-actions .luthier-home-btn:hover {
+  border-color: #C55E22 !important;
+  color: #B45218 !important;
+  background: #FFFDF9 !important;
+}
+.top-actions .luthier-drawer-btn.active {
+  background: rgba(197, 94, 34, 0.14) !important;
+  border-color: rgba(197, 94, 34, 0.42) !important;
+  color: #B45218 !important;
+}
+
+/* 暗夜顶栏 */
+body.theme-night .brand-copy h1 { color: #F5ECE0 !important; }
+body.theme-night .lnav-tab { color: #8B7D6D; }
+body.theme-night .lnav-tab:hover,
+body.theme-night .lnav-tab.active { color: #FFF8EC; }
+body.theme-night .top-actions .btn.ghost { color: #A69887 !important; }
+body.theme-night .top-actions .btn.ghost:hover { color: #FFF8EC !important; background: rgba(255,255,255,0.07) !important; }
+body.theme-night .top-actions .luthier-home-btn {
+  background: rgba(38, 30, 23, 0.92) !important;
+  border-color: #413529 !important;
+  color: #EAE0D2 !important;
+}
+
+/* ============================================================================
+ *  主页：可拨弦实体木吉他舞台（对齐 real-01-home.png）
+ * ========================================================================== */
+body.on-home {
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: radial-gradient(ellipse 76% 76% at 50% 48%, #F6EFE2 0%, #EFE5D3 58%, #E5D6BD 100%) !important;
+}
+body.on-home.theme-night {
+  background: radial-gradient(ellipse 76% 76% at 50% 48%, #1E1813 0%, #14100C 60%, #0D0A08 100%) !important;
+}
+.home::before { display: none !important; }
+
+.luthier-home-rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #B8864D;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.25s ease;
+}
+body.intro-running .luthier-home-rings,
+body.intro-running .home-top-pills { opacity: 0 !important; pointer-events: none !important; }
+
+.home-hero {
+  left: clamp(28px, 4.4vw, 64px) !important;
+  top: clamp(24px, 4.4vh, 46px) !important;
+  z-index: 6 !important;
+}
+.home-eyebrow {
+  font-family: var(--lu-mono) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 2.2px !important;
+  color: #B45B26 !important;
+  margin-bottom: 10px !important;
+}
+.home-hero h2 {
+  font-family: var(--lu-serif) !important;
+  font-size: clamp(28px, 2.7vw, 39px) !important;
+  font-weight: 700 !important;
+  color: #211810 !important;
+  letter-spacing: 0.5px !important;
+  line-height: 1.2 !important;
+}
+.home-lead {
+  margin-top: 10px !important;
+  font-size: 13.5px !important;
+  color: #7D6D5B !important;
+  letter-spacing: 0.2px !important;
+}
+body.on-home.theme-night .home-hero h2 { color: #F7EFE3 !important; }
+body.on-home.theme-night .home-lead { color: #A69684 !important; }
+
+.home-top-pills {
+  position: absolute;
+  right: clamp(28px, 4.4vw, 64px);
+  top: clamp(28px, 4.8vh, 52px);
+  display: flex;
+  gap: 10px;
+  z-index: 8;
+  transition: opacity 0.2s ease;
+}
+.l-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(252, 248, 240, 0.88);
+  border: 1px solid #DFD2BC;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #4A3B2D;
+  font-family: var(--lu-sans);
+}
+.l-pill-btn { cursor: pointer; transition: all 0.2s ease; }
+.l-pill-btn:hover { border-color: #C55E22; background: #FFFDF9; color: #241A12; }
+.l-dot-green {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #21966A;
+  box-shadow: 0 0 0 3px rgba(33, 150, 106, 0.18);
+}
+body.on-home.theme-night .l-pill {
+  background: rgba(34, 27, 21, 0.88);
+  border-color: #3E3227;
+  color: #DDD0BF;
+}
+
+/* 左侧 / 右侧 制琴铭牌卡片（彻底压过 style.css 3420 行处的 grid + margin-left 定位） */
+.opt-wrap,
+.opt-wrap.left,
+.opt-wrap.right {
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-48%) !important;
+  width: min(29vw, 336px) !important;
+  gap: 24px !important;
+  padding: 0 !important;
+  z-index: 6 !important;
+}
+.opt-wrap.left {
+  left: clamp(28px, 9.2vw, 136px) !important;
+  right: auto !important;
+  align-items: flex-start !important;
+}
+.opt-wrap.right {
+  right: clamp(28px, 9.2vw, 136px) !important;
+  left: auto !important;
+  align-items: flex-end !important;
+}
+
+.opt-wrap .home-opt,
+.opt-wrap .home-opt-note,
+.opt-wrap .home-opt-interval {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 336px !important;
+  height: auto !important;
+  min-height: 120px !important;
+  padding: 18px 20px 16px 24px !important;
+  border-radius: 16px !important;
+  background: rgba(253, 249, 242, 0.90) !important;
+  border: 1px solid #E3D6C1 !important;
+  box-shadow: 0 10px 28px rgba(68, 44, 18, 0.06) !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  gap: 4px !important;
+  opacity: 1 !important;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease !important;
+}
+.home-opt::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 20px;
+  bottom: 20px;
+  width: 2.5px;
+  border-radius: 3px;
+  background: #C55E22;
+}
+.home-opt::after { display: none !important; }
+.home-opt:hover,
+.home-opt:focus-visible {
+  transform: translateY(-4px) !important;
+  border-color: #C55E22 !important;
+  background: #FFFDF9 !important;
+  box-shadow: 0 16px 36px rgba(138, 72, 24, 0.14) !important;
+}
+.opt-head-line {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3px;
+}
+.home-opt .kick {
+  font-family: var(--lu-mono) !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  color: #B45B26 !important;
+}
+.opt-cam {
+  font-size: 11px;
+  color: #9C8A76;
+}
+.home-opt .opt-title {
+  font-family: var(--lu-serif) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #241A12 !important;
+}
+.home-opt .opt-sub {
+  font-size: 12.5px !important;
+  color: #7C6C5A !important;
+  padding-right: 38px;
+  line-height: 1.4;
+}
+.home-opt .opt-meta {
+  display: none !important;
+}
+.opt-badge-ico {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #F6EBDC;
+  border: 1px solid #E5D4BA;
+  display: grid;
+  place-items: center;
+  color: #B45B26;
+  font-size: 14px;
+}
+body.on-home.theme-night .home-opt {
+  background: rgba(31, 24, 18, 0.88) !important;
+  border-color: #3D3125 !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42) !important;
+}
+body.on-home.theme-night .home-opt:hover {
+  border-color: #E0893D !important;
+  background: rgba(42, 33, 24, 0.96) !important;
+}
+body.on-home.theme-night .home-opt .opt-title { color: #FAF2E6 !important; }
+body.on-home.theme-night .home-opt .opt-sub { color: #A69684 !important; }
+body.on-home.theme-night .opt-badge-ico {
+  background: rgba(240, 154, 62, 0.14);
+  border-color: rgba(240, 154, 62, 0.34);
+  color: #F0A347;
+}
+
+/* 主页页脚掌握度条 */
+.home-foot {
+  bottom: 24px !important;
+  padding: 0 clamp(24px, 4.4vw, 64px) !important;
+  font-size: 12.5px !important;
+  color: #82725F !important;
+}
+.home-mastery-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #2B2016;
+  font-weight: 600;
+}
+body.on-home.theme-night .home-mastery-box { color: #EFE4D4; }
+.hm-track {
+  display: inline-block;
+  width: 96px;
+  height: 5px;
+  border-radius: 99px;
+  background: #D9CBB2;
+  overflow: hidden;
+}
+body.on-home.theme-night .hm-track { background: #33281E; }
+.hm-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: #229267;
+  transition: width 0.5s ease;
+}
+.home-foot .btn {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding: 6px 10px !important;
+  font-size: 12.5px !important;
+}
+.home-foot .btn:hover {
+  background: rgba(197, 94, 34, 0.08) !important;
+}
+.home-stats-link {
+  color: #B45B26 !important;
+  font-weight: 600 !important;
+}
+
+/* ============================================================================
+ *  全宽沉浸式练琴桌台布局（右侧旧 4 卡片侧栏转为按需滑出抽屉）
+ * ========================================================================== */
+.layout:not([hidden]),
+.mode-pos .layout:not([hidden]),
+.mode-chord .layout:not([hidden]),
+.mode-interval .layout:not([hidden]) {
+  display: block !important;
+  grid-template-columns: 1fr !important;
+  gap: 0 !important;
+  overflow: visible !important;
+}
+
+.board-panel {
+  position: relative;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+/* 旧侧栏变为按需滑出的右侧精致数据抽屉（自带顶部收起条） */
+.layout > aside.side {
+  position: fixed !important;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(400px, 92vw) !important;
+  max-height: 100vh !important;
+  overflow-y: auto;
+  padding: 0 20px 32px;
+  background: #FAF5EB;
+  border-left: 1px solid #DFD2BC;
+  box-shadow: -20px 0 60px rgba(34, 22, 10, 0.24);
+  z-index: 950;
+  transform: translateX(104%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.28s;
+}
+body.side-drawer-open .layout > aside.side {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+}
+body.theme-night .layout > aside.side {
+  background: #1A1511;
+  border-left-color: #352A20;
+  color: #EFE5D8;
+}
+body.theme-night .layout > aside.side .panel {
+  background: #221C16 !important;
+  border-color: #362C22 !important;
+  color: #EFE5D8 !important;
+}
+body.theme-night .layout > aside.side .num,
+body.theme-night .layout > aside.side .stat-hero,
+body.theme-night .layout > aside.side .stat-title {
+  color: #FAF2E6 !important;
+}
+
+.luthier-drawer-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0 14px;
+  margin-bottom: 12px;
+  background: inherit;
+  border-bottom: 1px solid rgba(180, 152, 118, 0.28);
+}
+.luthier-drawer-head strong {
+  font-family: var(--lu-serif);
+  font-size: 16px;
+  color: inherit;
+}
+.luthier-drawer-close {
+  border: 1px solid rgba(180, 152, 118, 0.45);
+  background: rgba(197, 94, 34, 0.08);
+  color: #B45218;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.luthier-drawer-close:hover {
+  background: #C55E22;
+  color: #FFFDF8;
+  border-color: #C55E22;
+}
+body.theme-night .luthier-drawer-close {
+  color: #F5B461;
+  border-color: rgba(240, 160, 72, 0.42);
+  background: rgba(240, 160, 72, 0.12);
+}
+
+.side-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 16, 10, 0.36);
+  z-index: 940;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+body.side-drawer-open .side-drawer-backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ============================================================================
+ *  题头区：极简宋体大标题 + 掌握徽章 + 行内遥测指标（隐藏重复旧圆环，计时直入音孔）
+ * ========================================================================== */
+.prompt-card,
+.pos-head,
+.chord-head,
+.interval-head {
+  position: relative;
+  z-index: 14;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px 0 12px !important;
+  margin-bottom: 4px !important;
+  min-height: 78px !important;
+}
+
+/* 开始前状态：#startBox 原地左对齐紧凑横条，绝不压住右上遥测或吉他 */
+.prompt-card.masked::after { display: none !important; }
+.prompt-card.pre-start .prompt-text,
+.prompt-card.pre-start .prompt-label { display: none !important; }
+.prompt-card.pre-start .prompt-side { visibility: visible !important; }
+
+.luthier-telemetry,
+.pos-head-side,
+.chord-head-side,
+.interval-head-side {
+  position: relative;
+  z-index: 15;
+  padding: 10px 16px;
+  border-radius: 15px;
+  background: rgba(252, 248, 240, 0.80);
+  border: 1px solid rgba(223, 210, 188, 0.82);
+  box-shadow: 0 8px 24px rgba(56, 36, 16, 0.08);
+}
+body.theme-night .luthier-telemetry,
+body.theme-night .pos-head-side,
+body.theme-night .chord-head-side,
+body.theme-night .interval-head-side {
+  background: rgba(26, 20, 15, 0.82);
+  border-color: rgba(74, 59, 45, 0.78);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.40);
+}
+
+/* 0-5 特写模式下（音孔滑出屏幕右侧）自动浮现的迷你倒计时徽章 */
+.luthier-mini-timer {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(197, 94, 34, 0.14);
+  border: 1px solid rgba(197, 94, 34, 0.42);
+  font-family: var(--lu-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: #B45218;
+}
+.luthier-mini-timer.visible { display: inline-flex; }
+body.theme-night .luthier-mini-timer {
+  color: #F5B461;
+  background: rgba(240, 154, 62, 0.16);
+  border-color: rgba(240, 154, 62, 0.45);
+}
+
+.prompt-card {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+}
+
+.prompt-label,
+.pos-label,
+.chord-label,
+.interval-label {
+  font-size: 12.5px !important;
+  color: #7C6C5A !important;
+  letter-spacing: 0.4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prompt-text,
+.pos-note,
+.chord-name,
+.interval-title {
+  font-family: var(--lu-serif) !important;
+  font-size: clamp(28px, 2.7vw, 38px) !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  color: #211810 !important;
+  line-height: 1.18 !important;
+  margin-top: 4px !important;
+}
+body.theme-night .prompt-text,
+body.theme-night .pos-note,
+body.theme-night .chord-name,
+body.theme-night .interval-title {
+  color: #FAF2E6 !important;
+}
+body.theme-night .prompt-label,
+body.theme-night .pos-label,
+body.theme-night .chord-label,
+body.theme-night .interval-label,
+body.theme-night .pos-sub,
+body.theme-night .chord-sub,
+body.theme-night .interval-sub {
+  color: #9E8F7D !important;
+}
+
+/* 四个模式统一隐藏传统小圆环，由指板下包边「延音流光槽」担任视觉主角，题头仅保留极简等宽数字读数 */
+.prompt-card .timer-wrap,
+.pos-head .timer-wrap,
+.chord-head .timer-wrap,
+.interval-head .timer-wrap {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.luthier-mini-timer.is-warn {
+  color: #D97706 !important;
+  border-color: rgba(245, 158, 11, 0.52) !important;
+  background: rgba(245, 158, 11, 0.14) !important;
+}
+.luthier-mini-timer.is-danger {
+  color: #FF6B5E !important;
+  border-color: rgba(255, 84, 68, 0.68) !important;
+  background: rgba(255, 76, 60, 0.18) !important;
+}
+body:not(.theme-night) .luthier-mini-timer.is-danger {
+  color: #C8281E !important;
+  background: rgba(235, 68, 54, 0.12) !important;
+}
+
+/* 音名模式内嵌行内遥测（连对 / 本轮 / 正确率 / 下次复习 + 10 格进度条） */
+.luthier-level-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: rgba(34, 146, 103, 0.12);
+  border: 1px solid rgba(34, 146, 103, 0.28);
+  color: #1D7A56;
+}
+.luthier-level-pill.warn {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.34);
+  color: #B4630C;
+}
+.luthier-level-pill.danger {
+  background: rgba(220, 75, 72, 0.12);
+  border-color: rgba(220, 75, 72, 0.32);
+  color: #C03936;
+}
+.luthier-level-pill.neutral {
+  background: rgba(124, 108, 90, 0.11);
+  border-color: rgba(124, 108, 90, 0.24);
+  color: #7C6C5A;
+}
+
+.luthier-telemetry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+}
+.lt-metrics {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+.lt-item {
+  font-size: 12px;
+  color: #847462;
+}
+.lt-item b {
+  font-family: var(--lu-mono);
+  font-size: 18px;
+  font-weight: 600;
+  color: #241A12;
+  margin-right: 4px;
+}
+.lt-item.amber b { color: #C55E22; }
+.lt-item.green b { color: #1E8A60; }
+body.theme-night .lt-item b { color: #F5ECE0; }
+body.theme-night .lt-item.amber b { color: #F0A347; }
+body.theme-night .lt-item.green b { color: #34D399; }
+
+.lt-dots {
+  display: flex;
+  gap: 5px;
+}
+.lt-seg {
+  width: 22px;
+  height: 4px;
+  border-radius: 99px;
+  background: #DFD2BC;
+  transition: background 0.25s ease;
+}
+.lt-seg.ok { background: #229267; }
+.lt-seg.bad { background: #D94854; }
+.lt-seg.cur { background: #E38638; }
+body.theme-night .lt-seg { background: #342A20; }
+body.theme-night .lt-seg.bad { background: #F45B69; }
+
+/* 隐藏音名模式原有的独立 #combo 徽章（已并入 .luthier-telemetry） */
+#noteView .prompt-side > #combo { display: none !important; }
+
+/* 准备开始卡片：原地紧凑流式横条（彻底解决压住右上遥测的问题） */
+.start-box {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  padding: 10px 18px !important;
+  border-radius: 15px !important;
+  background: rgba(252, 248, 240, 0.90) !important;
+  border: 1px solid #DECDB4 !important;
+  box-shadow: 0 8px 24px rgba(74, 48, 20, 0.08) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  flex-wrap: wrap;
+}
+.start-box[hidden] { display: none !important; }
+.start-box .start-title { font-family: var(--lu-serif); font-size: 17px !important; font-weight: 700; margin: 0 !important; }
+.start-box .start-sub { font-size: 12px !important; margin: 0 !important; color: #7C6C5A; }
+.start-box .start-kbd { font-size: 11.5px !important; margin: 0 !important; color: #8D7D6B; }
+.start-btn,
+.pos-start-btn {
+  background: linear-gradient(180deg, #CF6929 0%, #B45218 100%) !important;
+  color: #FFFDF8 !important;
+  border: none !important;
+  border-radius: 11px !important;
+  padding: 9px 18px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 18px rgba(180, 82, 24, 0.28) !important;
+}
+body.theme-night .start-box {
+  background: rgba(34, 27, 21, 0.90) !important;
+  border-color: #46382B !important;
+  color: #F5ECE0 !important;
+}
+body.theme-night .start-box .start-sub,
+body.theme-night .start-box .start-kbd { color: #A69684 !important; }
+
+/* 和弦六弦状态条悬浮于无框琴颈之上，加磨砂托底防撞色 */
+.chord-strings {
+  position: relative;
+  z-index: 14;
+  background: rgba(252, 248, 240, 0.80) !important;
+  border: 1px solid rgba(223, 210, 188, 0.85) !important;
+  box-shadow: 0 8px 24px rgba(56, 36, 16, 0.08) !important;
+}
+body.theme-night .chord-strings {
+  background: rgba(26, 20, 15, 0.82) !important;
+  border-color: rgba(74, 59, 45, 0.78) !important;
+}
+
+/* ============================================================================
+ *  核心舞台：无框全屏延展真实木吉他（彻底去掉外框，让整琴自由延伸成为活背景！）
+ * ========================================================================== */
+.fretboard-wrap {
+  position: relative;
+  z-index: 2;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  margin-bottom: 16px !important;
+}
+
+body.theme-night .fretboard-wrap {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 真实木吉他本体（取消内层 SVG opacity 过渡，避免推镜时 CPU 逐帧重绘整把吉他） */
+
+/* 顶左悬浮镜头推轨条（磨砂小胶囊，浮在琴颈左上方空白区） */
+.fretboard-wrap > .fb-bar {
+  position: absolute !important;
+  left: 56px !important;
+  top: 10px !important;
+  right: auto !important;
+  max-width: 72% !important;
+  z-index: 15 !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px 10px !important;
+  padding: 4px 12px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(252, 248, 240, 0.78) !important;
+  border: 1px solid rgba(223, 210, 188, 0.72) !important;
+  transition: opacity 0.2s ease;
+}
+body.theme-night .fretboard-wrap > .fb-bar {
+  background: rgba(26, 20, 15, 0.78) !important;
+  border-color: rgba(74, 59, 45, 0.72) !important;
+}
+body.xray-active .fretboard-wrap > .fb-bar {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.fb-bar .fb-mode {
+  font-family: var(--lu-mono) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #8A7A68 !important;
+  letter-spacing: 0.2px;
+}
+.fb-bar .pos-hint,
+.fb-bar .chord-band-note {
+  font-size: 11px !important;
+  color: #8F7E6C !important;
+}
+.luthier-cam-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  order: -1;
+  margin-right: 4px;
+}
+.lcam-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: var(--lu-mono);
+  font-size: 11px;
+  color: #8A7A68;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.lcam-chip:hover { color: #241A12; background: rgba(197, 94, 34, 0.08); }
+.lcam-chip.active {
+  background: rgba(197, 94, 34, 0.12);
+  border-color: rgba(197, 94, 34, 0.45);
+  color: #B45218;
+  font-weight: 600;
+}
+body.theme-night .lcam-chip { color: #9C8D7C; }
+body.theme-night .lcam-chip.active {
+  background: rgba(240, 154, 62, 0.16);
+  border-color: rgba(240, 154, 62, 0.48);
+  color: #F5B461;
+}
+
+.fretboard-scroll {
+  position: relative !important;
+  display: flex !important;
+  align-items: stretch !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+
+/* 左侧 e B G D A E 弦标尺（收窄为 38px，把更多屏幕宽度直接还给大指板） */
+.luthier-string-gutter {
+  position: relative;
+  flex: 0 0 38px;
+  width: 38px;
+  z-index: 8;
+  pointer-events: none;
+}
+.luthier-string-gutter .str-lbl {
+  position: absolute;
+  left: 19px;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 18px;
+  line-height: 18px;
+  text-align: center;
+  border-radius: 5px;
+  background: rgba(252, 248, 240, 0.92);
+  border: 1px solid rgba(197, 94, 34, 0.24);
+  box-shadow: 0 2px 6px rgba(24, 16, 10, 0.22);
+  font-family: var(--lu-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #36271C;
+}
+body.theme-night .luthier-string-gutter .str-lbl {
+  background: rgba(26, 20, 15, 0.92);
+  border-color: rgba(240, 160, 72, 0.36);
+  color: #F2DFC6;
+}
+
+.fretboard-svg {
+  flex: 1 1 auto !important;
+  width: calc(100% - 38px) !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  clip-path: none !important;
+}
+.fretboard-svg .board-svg {
+  overflow: visible !important;
+  clip-path: none !important;
+  transform: translateZ(0);
+}
+
+/* 舞台底部轻物理提示文字（在 0-5 特写模式下自动隐藏，绝不压住放大的品号） */
+.luthier-stage-caption {
+  position: absolute;
+  left: 58px;
+  bottom: 4px;
+  font-size: 11.5px;
+  color: #7D6D5B;
+  z-index: 8;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+body.theme-night .luthier-stage-caption { color: #9C8D7B; }
+body.xray-active .luthier-stage-caption,
+.fretboard-wrap.cam-open .luthier-stage-caption { opacity: 0; }
+
+/* ============================================================================
+ *  SVG 内部样式：音孔共振 HUD / 品号 / 题目脉动 / X-Ray 光谱
+ * ========================================================================== */
+.board-fret-nums .bf-num {
+  font-family: var(--lu-mono);
+  font-size: 31px;
+  font-weight: 500;
+  fill: #8A7B6A;
+  transition: fill 0.2s ease, opacity 0.2s ease;
+}
+.board-fret-nums .bf-num.bf-num-hi {
+  font-size: 26px;
+  font-weight: 600;
+  fill: #F5E8D0;
+  paint-order: stroke;
+  stroke: rgba(14, 9, 5, 0.90);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+}
+.board-fret-nums .bf-num.is-out {
+  opacity: 0.34;
+}
+body.theme-night .board-fret-nums .bf-num { fill: #7E7266; }
+body.theme-night .board-fret-nums .bf-num.bf-num-hi { fill: #F5E8D0; }
+.board-fret-nums .bf-num.is-active {
+  fill: #F08A3C;
+  font-weight: 700;
+  opacity: 1;
+}
+body.xray-active .board-fret-nums .bf-num.is-out {
+  opacity: 1;
+}
+body.xray-active .board-fret-nums .bf-num.is-weak {
+  fill: #F87171;
+  font-weight: 700;
+}
+
+/* 答题区间外边距压暗蒙层 + 边界虚线标尺（仅盖指板内缘，X-Ray 下自动隐藏） */
+.board-overlay .board-range-dim {
+  fill: rgba(24, 15, 8, 0.30);
+  pointer-events: none;
+}
+body.theme-night .board-overlay .board-range-dim {
+  fill: rgba(6, 4, 3, 0.48);
+}
+.board-overlay .board-range-edge {
+  stroke: rgba(197, 94, 34, 0.45);
+  stroke-width: 3;
+  stroke-dasharray: 10 8;
+  pointer-events: none;
+}
+body.theme-night .board-overlay .board-range-edge {
+  stroke: rgba(240, 168, 78, 0.44);
+}
+body.xray-active .board-overlay .board-range-dim,
+body.xray-active .board-overlay .board-range-edge {
+  opacity: 0;
+}
+
+/* 音孔 HUD：由 board-svg.js 按音孔内环实际屏幕可见性平滑控制显隐 */
+.board-soundhole-hud {
+  transition: opacity 0.22s ease;
+}
+.board-soundhole-hud .sh-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.11);
+  stroke-width: 15;
+}
+.board-soundhole-hud .sh-arc {
+  fill: none;
+  stroke: #F09A3E;
+  stroke-width: 16;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.12s linear, stroke 0.25s ease;
+}
+.board-soundhole-hud.tone-warn .sh-arc { stroke: #F59E0B; }
+.board-soundhole-hud.tone-danger .sh-arc { stroke: #F87171; }
+.board-soundhole-hud.tone-xray .sh-arc { stroke: #34D399; }
+.board-soundhole-hud.tone-idle .sh-arc { stroke: rgba(240, 154, 62, 0.45); }
+
+.board-soundhole-hud .sh-num {
+  font-family: var(--lu-mono);
+  font-size: 132px;
+  font-weight: 600;
+  fill: #FFF8EC;
+  pointer-events: none;
+}
+.board-soundhole-hud.tone-xray .sh-num {
+  font-size: 112px;
+  fill: #6EE7B7;
+}
+.board-soundhole-hud .sh-sub {
+  font-family: var(--lu-sans);
+  font-size: 31px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  fill: #CBB8A0;
+  pointer-events: none;
+}
+.board-soundhole-hud.tone-xray .sh-sub { fill: #9CB5A8; }
+.board-soundhole-hud .sh-hit { cursor: pointer; }
+.board-soundhole-hud .sh-ripple {
+  fill: none;
+  stroke: #F5B461;
+  stroke-width: 6;
+  opacity: 0;
+  pointer-events: none;
+}
+.board-soundhole-hud .sh-ripple.rippling {
+  animation: shPulse 0.72s ease-out forwards;
+}
+@keyframes shPulse {
+  0% { r: 216; opacity: 0.78; stroke-width: 10; }
+  100% { r: 355; opacity: 0; stroke-width: 2; }
+}
+
+/* ============================================================================
+ *  全状态星芒标记体系：彻底隐藏所有 SVG 平面圆圈与矩形横按条（保留语义 DOM 兼容测试）
+ *  全部可见指板标记由 luthier-fx.js 在 2.5D 同坐标 Canvas 上以多态电影星芒绘制
+ * ========================================================================== */
+.board-overlay .bm,
+.board-overlay .bm-label,
+.board-overlay .q-dot,
+.board-overlay .barre,
+.board-overlay .ilink,
+.board-overlay .nm {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 调试开关「显示全部音名」：零圆圈纯浮雕清晰音名 */
+.board-overlay .nm-text {
+  fill: #FAF0DF !important;
+  stroke: rgba(14, 9, 5, 0.90) !important;
+  stroke-width: 5px !important;
+  paint-order: stroke fill !important;
+  font-family: var(--lu-mono) !important;
+  font-weight: 700 !important;
+  font-size: 20px !important;
+  pointer-events: none !important;
+}
+
+/* X-Ray 层显隐（直接切态，杜绝推镜期间内层 SVG 逐帧光栅化） */
+.board-xray-layer {
+  opacity: 0;
+  pointer-events: none;
+}
+body.xray-active .board-xray-layer {
+  opacity: 1;
+}
+body.xray-active .board-overlay {
+  opacity: 0.18;
+}
+
+/* ============================================================================
+ *  象牙骨质感音名选项键（对齐 real-03-desk.png）
+ * ========================================================================== */
+.option-head {
+  display: none !important;
+}
+.options {
+  position: relative;
+  z-index: 14;
+  gap: 12px !important;
+  margin: 12px 0 18px !important;
+}
+.options:not(.masked) .opt:not(.correct):not(.wrong) {
+  position: relative;
+  min-height: 76px !important;
+  border-radius: 14px !important;
+  background: rgba(255, 252, 246, 0.88) !important;
+  border: 1px solid rgba(226, 213, 190, 0.92) !important;
+  box-shadow: 0 4px 0 rgba(215, 199, 173, 0.92), 0 10px 24px rgba(52, 32, 14, 0.12) !important;
+  color: #241A12 !important;
+  font-family: var(--lu-serif) !important;
+  font-size: 25px !important;
+  font-weight: 700 !important;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease !important;
+}
+.options:not(.masked) .opt:not(.correct):not(.wrong):hover:not(:disabled) {
+  border-color: #C55E22 !important;
+  transform: translateY(-2px) !important;
+}
+.options:not(.masked) .opt:not(.correct):not(.wrong):active:not(:disabled) {
+  transform: translateY(2px) !important;
+  box-shadow: 0 2px 0 #DFD1BA !important;
+}
+.options .opt .k,
+.options .opt kbd {
+  position: absolute !important;
+  left: 12px !important;
+  top: 9px !important;
+  font-family: var(--lu-mono) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #A69682 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+/* 暗夜象牙黑檀键 */
+body.theme-night .options:not(.masked) .opt:not(.correct):not(.wrong) {
+  background: linear-gradient(180deg, #272019 0%, #1D1712 100%) !important;
+  border-color: #3D3125 !important;
+  box-shadow: 0 4px 0 #120E0A, 0 8px 20px rgba(0, 0, 0, 0.42) !important;
+  color: #FAF2E6 !important;
+}
+
+/* ============================================================================
+ *  硬件控制托盘条（实心赤陶 CTA + 黄铜拨杆开关 + 可拖旋钮）
+ * ========================================================================== */
+.listen-bar:not([hidden]),
+.pos-actions:not([hidden]),
+.chord-actions:not([hidden]),
+.interval-actions:not([hidden]) {
+  position: relative;
+  z-index: 14;
+  min-height: 70px;
+  padding: 12px 18px !important;
+  border-radius: 16px !important;
+  background: rgba(246, 238, 224, 0.84) !important;
+  border: 1px solid rgba(223, 210, 188, 0.90) !important;
+  box-shadow: 0 10px 28px rgba(52, 32, 14, 0.10) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-wrap: wrap;
+}
+body.theme-night .listen-bar,
+body.theme-night .pos-actions,
+body.theme-night .chord-actions,
+body.theme-night .interval-actions {
+  background: rgba(26, 20, 15, 0.84) !important;
+  border-color: rgba(70, 56, 43, 0.86) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.44) !important;
+}
+
+.listen-bar .btn.listen,
+.pos-actions .btn.pos-listen,
+.chord-actions .btn.chord-listen,
+.interval-actions .btn.interval-listen {
+  height: 44px;
+  padding: 0 22px !important;
+  border-radius: 12px !important;
+  border: none !important;
+  background: linear-gradient(180deg, #CF6929 0%, #B45218 100%) !important;
+  color: #FFFDF8 !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 14px rgba(180, 82, 24, 0.28) !important;
+}
+.listen-bar .btn.listen:hover,
+.pos-actions .btn.pos-listen:hover,
+.chord-actions .btn.chord-listen:hover,
+.interval-actions .btn.interval-listen:hover {
+  filter: brightness(1.06);
+}
+
+/* 硬件黄铜拨杆开关 */
+.listen-bar .toggle {
+  margin-left: 0 !important;
+  height: 42px;
+  padding: 0 14px !important;
+  border-radius: 11px;
+  background: #FAF5EC;
+  border: 1px solid #E1D4BE;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #423325;
+  cursor: pointer;
+}
+.listen-bar .toggle input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  background: #8B7C6C;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  order: 2;
+}
+.listen-bar .toggle input[type="checkbox"]::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F2C478 0%, #B87B32 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease;
+}
+.listen-bar .toggle input[type="checkbox"]:checked {
+  background: #2C2017;
+}
+.listen-bar .toggle input[type="checkbox"]:checked::after {
+  transform: translateX(16px);
+}
+
+.luthier-hw-btn {
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 11px;
+  background: #FAF5EC;
+  border: 1px solid #E1D4BE;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  color: #423325;
+  font-family: var(--lu-sans);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.luthier-hw-btn:hover { border-color: #C55E22; }
+.luthier-hw-btn .hw-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #B9AA98;
+  transition: all 0.2s ease;
+}
+.luthier-hw-btn.on .hw-led {
+  background: #E38A35;
+  box-shadow: 0 0 7px #E38A35;
+}
+.luthier-hw-btn .hw-slot {
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  background: #8B7C6C;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  transition: background 0.2s ease;
+}
+.luthier-hw-btn.on .hw-slot {
+  background: #2C2017;
+  justify-content: flex-end;
+}
+.luthier-hw-btn .hw-brass {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F2C478 0%, #B87B32 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+body.theme-night .listen-bar .toggle,
+body.theme-night .luthier-hw-btn {
+  background: #251E17;
+  border-color: #3E3226;
+  color: #E3D6C4;
+}
+
+.luthier-shortcut-hint {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #93826F;
+}
+body.xray-active .luthier-shortcut-hint { display: none; }
+
+/* ============================================================================
+ *  X-Ray 透视浮层（顶部图例徽标 + 舞台薄弱区气泡 + 底部诊断特训 Dock）
+ * ========================================================================== */
+.xray-banner {
+  position: relative;
+  z-index: 15;
+  display: none;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  animation: xrayFadeIn 0.24s ease;
+}
+body.xray-active .xray-banner { display: flex; }
+body.xray-active .prompt-card,
+body.xray-active .pos-head,
+body.xray-active .chord-head,
+body.xray-active .interval-head,
+body.xray-active .options,
+body.xray-active .listen-bar,
+body.xray-active .pos-actions,
+body.xray-active .chord-actions,
+body.xray-active .interval-actions,
+body.xray-active .chord-strings {
+  display: none !important;
+}
+
+.xray-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(240, 154, 62, 0.14);
+  border: 1px solid rgba(240, 154, 62, 0.38);
+  font-family: var(--lu-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #F5B461;
+  margin-bottom: 8px;
+}
+.xray-banner h2 {
+  margin: 0;
+  font-family: var(--lu-serif);
+  font-size: 34px;
+  font-weight: 700;
+  color: #FAF2E6;
+}
+.xray-legend {
+  display: flex;
+  gap: 18px;
+  font-size: 12px;
+  color: #B4A594;
+  padding-bottom: 6px;
+}
+.xl-item { display: inline-flex; align-items: center; gap: 6px; }
+.xl-dot { width: 10px; height: 6px; border-radius: 3px; display: inline-block; }
+
+.xray-weak-callout {
+  display: none;
+  position: absolute;
+  left: 44%;
+  top: 16px;
+  transform: translateX(-50%);
+  z-index: 8;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(248, 113, 113, 0.15);
+  border: 1px solid rgba(248, 113, 113, 0.50);
+  color: #FCA5A5;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+body.xray-active .xray-weak-callout.visible { display: inline-block; }
+
+.xray-dock {
+  position: relative;
+  z-index: 15;
+  display: none;
+  margin-top: 20px;
+  padding: 20px 26px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, rgba(40, 30, 21, 0.88) 0%, rgba(24, 19, 14, 0.90) 100%);
+  border: 1px solid rgba(240, 160, 72, 0.40);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.46);
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  animation: xrayFadeIn 0.24s ease;
+}
+.feedback,
+.chord-ref,
+.luthier-shortcut-hint {
+  position: relative;
+  z-index: 14;
+}
+body.xray-active .xray-dock { display: flex; }
+.xd-title {
+  font-family: var(--lu-serif);
+  font-size: 18.5px;
+  font-weight: 600;
+  color: #FAF2E6;
+  margin-bottom: 5px;
+}
+.xd-sub { font-size: 12.5px; color: #A69684; }
+.xd-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-amber-solid {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: none;
+  background: #F0A347;
+  color: #1D140C;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-amber-solid:hover { filter: brightness(1.06); }
+.btn-dark-ghost {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid #483B2E;
+  background: rgba(255, 255, 255, 0.04);
+  color: #D7C8B6;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn-dark-ghost:hover { border-color: #F0A347; color: #FFF8EC; }
+
+@keyframes xrayFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================================
+ *  暗夜模式下的次级按钮、分段器、状态条与弹窗适配
+ * ========================================================================== */
+body.theme-night .btn:not(.start-btn):not(.pos-start-btn):not(.listen):not(.pos-listen):not(.chord-listen):not(.interval-listen):not(.primary):not(.danger) {
+  background: #251E17 !important;
+  border-color: #3F3327 !important;
+  color: #E7DAC8 !important;
+}
+body.theme-night .chord-strings .chord-string {
+  background: #221B15 !important;
+  border-color: #3A2E23 !important;
+  color: #E5D7C4 !important;
+}
+body.theme-night .seg,
+body.theme-night .interval-play-seg {
+  background: #1B1510 !important;
+  border-color: #3B2F24 !important;
+}
+body.theme-night .seg .seg-btn,
+body.theme-night .interval-play-seg .seg-btn {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #A89885 !important;
+}
+body.theme-night .seg .seg-btn:hover,
+body.theme-night .interval-play-seg .seg-btn:hover {
+  color: #FAF2E6 !important;
+  background: rgba(240, 160, 72, 0.10) !important;
+}
+body.theme-night .seg .seg-btn.active,
+body.theme-night .interval-play-seg .seg-btn.active {
+  background: linear-gradient(180deg, #E29B47 0%, #C47A2A 100%) !important;
+  color: #1A1109 !important;
+  border-color: rgba(255, 224, 172, 0.45) !important;
+  font-weight: 700 !important;
+}
+body.theme-night .pos-picked {
+  background: #211A14 !important;
+  border-color: #3C3024 !important;
+  color: #E7DAC8 !important;
+}
+body.theme-night .pos-picked-label { color: #B4A38F !important; }
+body.theme-night .pos-picked-label b { color: #F5B461 !important; }
+body.theme-night .pos-picked-empty { color: #7C6E5E !important; }
+body.theme-night .combo,
+body.theme-night .pos-actions .pos-combo,
+body.theme-night .chord-head-side .combo,
+body.theme-night .interval-head-side .combo {
+  background: #241D16 !important;
+  border: 1px solid #3F3327 !important;
+  color: #E9DBC9 !important;
+}
+body.theme-night .modal-card {
+  background: #1C1611 !important;
+  border-color: #3A2E23 !important;
+  color: #F2E8DA !important;
+}
+body.theme-night .modal-head,
+body.theme-night .modal-foot { border-color: #34291F !important; }
+body.theme-night .modal-head h2 { color: #FAF2E6 !important; }
+.modal { z-index: 2000 !important; }
+body.theme-night .feedback { color: #F0E4D4; }
+
+/* ============================================================================
+ *  响应式适配（中屏与手机窄屏）
+ * ========================================================================== */
+@media (max-width: 1120px) {
+  .opt-wrap.left { left: 24px !important; }
+  .opt-wrap.right { right: 24px !important; }
+  .luthier-nav { gap: 16px; }
+}
+
+@media (max-width: 760px) {
+  .app { padding: 12px 12px 32px !important; }
+  .luthier-nav { display: none !important; }
+  .home-top-pills { display: none !important; }
+  .luthier-home-rings { opacity: 0.45; }
+  .opt-wrap { width: 44vw !important; gap: 12px !important; }
+  .opt-wrap.left { left: 10px !important; }
+  .opt-wrap.right { right: 10px !important; }
+  .home-opt { min-height: 92px !important; padding: 12px 12px 12px 16px !important; }
+  .home-opt .opt-title { font-size: 16px !important; }
+  .home-opt .opt-sub, .opt-cam, .opt-badge-ico { display: none !important; }
+  .home-mastery-box { display: none; }
+  .luthier-string-gutter { flex: 0 0 30px; width: 30px; }
+  .luthier-string-gutter .str-lbl { left: 15px; font-size: 11px; }
+  .fretboard-wrap > .fb-bar {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    max-width: 100% !important;
+    margin: 0 0 8px !important;
+    padding: 5px 10px !important;
+    border-radius: 12px !important;
+    justify-content: space-between !important;
+    gap: 4px 8px !important;
+  }
+  .luthier-cam-chips {
+    gap: 6px !important;
+    flex-wrap: nowrap;
+  }
+  .fretboard-scroll {
+    transform: none !important;
+    overflow: visible !important;
+  }
+  .fretboard-svg {
+    width: calc(100% - 30px) !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  .fretboard-svg .board-svg {
+    overflow: visible !important;
+  }
+  .luthier-telemetry { display: none; }
+  .luthier-stage-caption { display: none; }
+  .xray-dock { flex-direction: column; align-items: flex-start; }
+}
+
+/* ============================================================================
+ *  2.5D 舞台深度视觉层（聚光灯 / 胶片颗粒 / 暖背光 / 星芒光扫 / 3D 俯角透视 / 示波器）
+ * ========================================================================== */
+:root {
+  --tilt-rx: 6.5deg;
+  --tilt-ry: 0deg;
+  --spot-alpha: 0.13;
+}
+
+body.theme-night {
+  color-scheme: dark;
+  --text: #F2E7D8;
+  --muted: #A69682;
+  --line: #3A2E23;
+  --panel: #1F1914;
+  --green: #34D399;
+  --red: #F87171;
+  --amber: #F0A347;
+  --amber-2: #F7BC6B;
+  background:
+    radial-gradient(940px 640px at 52% 44%, rgba(242, 169, 75, 0.12), rgba(130, 74, 28, 0.04) 48%, transparent 72%),
+    radial-gradient(1280px 840px at 50% 108%, rgba(110, 68, 30, 0.10), transparent 64%),
+    linear-gradient(180deg, #0D0A08 0%, #090705 100%) fixed !important;
+}
+
+/* 跟随鼠标的 GPU 聚光灯（纯 translate3d，零全屏重绘） */
+.stage-spotlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 720px;
+  height: 540px;
+  margin-left: -360px;
+  margin-top: -270px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(closest-side, rgba(255, 200, 120, var(--spot-alpha, 0.13)), transparent 72%);
+  transform: translate3d(50vw, 45vh, 0);
+  will-change: transform;
+  opacity: 0.35;
+  transition: opacity 0.4s ease;
+}
+body.theme-night .stage-spotlight {
+  opacity: 1;
+}
+body.theme-night.xray-active .stage-spotlight {
+  opacity: 0.35;
+}
+
+/* 最后 3 秒尾段舞台暗角心跳（仅改纯 GPU opacity，中央大指板 100% 保持通透明亮） */
+.stage-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 72% 66% at 50% 50%, transparent 48%, rgba(168, 36, 24, 0.22) 82%, rgba(88, 12, 8, 0.56) 100%);
+  transition: opacity 0.14s linear;
+  will-change: opacity;
+}
+body:not(.theme-night) .stage-vignette {
+  background:
+    radial-gradient(ellipse 74% 68% at 50% 50%, transparent 52%, rgba(196, 56, 36, 0.14) 84%, rgba(140, 28, 18, 0.30) 100%);
+}
+
+/* 禁用全屏透明点阵覆盖层，减少合成层带宽 */
+.stage-grain {
+  display: none !important;
+}
+
+/* 吉他背后的柔和舞台呼吸光晕 */
+.guitar-aura {
+  position: fixed;
+  left: 50%;
+  top: 52%;
+  width: 600px;
+  height: 700px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(closest-side, rgba(255, 250, 238, 0.72), rgba(224, 184, 128, 0.15) 55%, transparent 78%);
+  transition: opacity 0.65s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.theme-night .guitar-aura {
+  background: radial-gradient(closest-side, rgba(242, 169, 75, 0.18), rgba(160, 92, 32, 0.05) 55%, transparent 76%);
+}
+body:not(.on-home) .guitar-aura {
+  opacity: 0.52;
+  transform: translate(-50%, -50%) scale(1.85, 0.72);
+}
+
+/* 转场交接瞬间的水平星芒光扫 */
+.neck-sweep {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 260px;
+  height: 360px;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0;
+  background: radial-gradient(ellipse 35% 50% at 50% 50%, rgba(255, 240, 210, 0.46), rgba(190, 155, 255, 0.22) 45%, transparent 72%);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+/* 让页面各层按全局自然堆叠顺序呈现（不给 .app 建隔离 stacking context） */
+.stage-spotlight,
+.stage-grain,
+.guitar-aura {
+  z-index: 0;
+}
+/* 顶栏高于破框延展的吉他箱体，但 .layout 不建立隔离层叠上下文，确保右侧数据抽屉 (z-index: 950) 完整盖过顶栏 */
+.topbar {
+  position: relative;
+  z-index: 40 !important;
+}
+.layout {
+  position: relative;
+  z-index: auto;
+}
+.layout > .board-panel {
+  position: relative;
+  z-index: 2;
+}
+/* 所有模式未开始答题时统一收起选项占位条，避免出现亮色条纹与多余纵向滚动条 */
+.options.masked,
+.chord-options.masked {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+.options.masked::after,
+.chord-options.masked::after {
+  content: none !important;
+  display: none !important;
+}
+/* 大指板模式下底部提示与品号之间留足呼吸间距 */
+.luthier-stage-caption {
+  left: 42px !important;
+  bottom: -12px !important;
+}
+
+/* 2.5D 俯角透视舞台：由 JS 直接写入合成层 transform，零全页 CSS 变量重算 */
+.fretboard-wrap {
+  perspective: 1450px !important;
+  perspective-origin: 50% 48% !important;
+  margin-bottom: 10px !important;
+}
+.fretboard-scroll {
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  transform: rotateX(6.2deg) rotateY(0deg);
+  transition: transform 0.16s ease-out;
+  will-change: transform;
+}
+body.xray-active .fretboard-scroll,
+body.intro-measuring .fretboard-scroll {
+  transform: rotateX(0deg) rotateY(0deg) !important;
+}
+body.intro-measuring .fretboard-scroll {
+  transition: none !important;
+}
+
+/* 压缩题头与操作栏纵间距，让放大的大指板完整落在一屏内零滚动 */
+.topbar {
+  padding: 2px 0 8px !important;
+  margin: 0 0 4px !important;
+}
+.prompt-card,
+.pos-head,
+.chord-head,
+.interval-head {
+  padding: 2px 0 8px !important;
+  min-height: 64px !important;
+}
+.fretboard-wrap > .fb-bar {
+  left: 42px !important;
+  top: 6px !important;
+}
+.options {
+  gap: 10px !important;
+}
+body.theme-night .top-actions,
+body.theme-night .luthier-telemetry,
+body.theme-night .pos-head-side,
+body.theme-night .chord-head-side,
+body.theme-night .interval-head-side,
+body.theme-night .chord-strings,
+body.theme-night .fretboard-wrap > .fb-bar,
+body.theme-night .listen-bar,
+body.theme-night .pos-actions,
+body.theme-night .chord-actions,
+body.theme-night .interval-actions {
+  background: rgba(24, 19, 14, 0.92) !important;
+}
+body:not(.theme-night) .top-actions,
+body:not(.theme-night) .luthier-telemetry,
+body:not(.theme-night) .pos-head-side,
+body:not(.theme-night) .chord-head-side,
+body:not(.theme-night) .interval-head-side,
+body:not(.theme-night) .chord-strings,
+body:not(.theme-night) .fretboard-wrap > .fb-bar,
+body:not(.theme-night) .listen-bar,
+body:not(.theme-night) .pos-actions,
+body:not(.theme-night) .chord-actions,
+body:not(.theme-night) .interval-actions {
+  background: rgba(252, 248, 240, 0.93) !important;
+}
+body.theme-night.xray-active .board-guitar-root {
+  opacity: 0.74;
+}
+
+/* 同坐标 2.5D Canvas 星阵 & 物理行波特效层（精准叠于 SVG 指板上方） */
+.fretboard-svg {
+  position: relative !important;
+}
+.board-fx-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none !important;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 0.22s ease;
+}
+body.xray-active .board-fx-canvas {
+  opacity: 0;
+}
+
+/* 2.5D 实木侧壁与悬空弦影在不同主题下的细节表现 */
+.board-depth-extrusion,
+.board-neck-bevel {
+  transition: opacity 0.28s ease;
+}
+body.theme-night .board-contact-shadow path {
+  opacity: 0.52;
+}
+body:not(.theme-night) .board-contact-shadow path {
+  fill: #4A2C12;
+  opacity: 0.16;
+}
+
+/* 顶栏宽屏间距优化 */
+.topbar {
+  gap: 12px;
+}
+.luthier-nav {
+  gap: 18px !important;
+}
+.top-actions {
+  gap: 4px !important;
+}
+.top-actions .btn {
+  padding: 5px 10px !important;
+  font-size: 12px !important;
+}
+
+/* 主题胶囊按钮高亮 */
+body.on-home.theme-night .l-pill-btn.active {
+  border-color: rgba(242, 169, 75, 0.62) !important;
+  background: rgba(242, 169, 75, 0.16) !important;
+  color: #FFD28A !important;
+  box-shadow: 0 0 18px rgba(242, 169, 75, 0.18);
+}
+.l-pill-btn.active {
+  border-color: rgba(197, 94, 34, 0.52);
+  background: rgba(197, 94, 34, 0.10);
+  color: #B45218;
+  font-weight: 600;
+}
+
+/* 暗夜主题下主页卡片与按钮增强通透玻璃质感（呼应 demo-25d 暗调黑胶风） */
+body.on-home.theme-night .home-opt {
+  background: linear-gradient(135deg, rgba(36, 28, 21, 0.86), rgba(20, 15, 11, 0.90)) !important;
+  border-color: rgba(255, 224, 180, 0.15) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48) !important;
+}
+body.on-home.theme-night .home-opt:hover {
+  border-color: rgba(242, 169, 75, 0.55) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58), 0 0 30px rgba(242, 169, 75, 0.14) !important;
+}
+
+/* ============================================================================
+ *  和弦模式双主题与排版细节修复
+ *  解决暖纸工坊（浅色模式）下六弦状态条、反馈文字、参考指法、横按激活态与提示框
+ *  沿用深色配色导致对比度过低的问题，同时优化和弦题名字号与高度比例。
+ * ========================================================================== */
+.chord-name {
+  font-size: clamp(26px, 2.4vw, 34px) !important;
+  min-height: 34px !important;
+  margin-top: 0 !important;
+  line-height: 1.08 !important;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.chord-name .zh {
+  display: inline-block;
+  margin-top: 0;
+  font-size: 13px;
+}
+
+/* ============================================================================
+ *  和弦模式一屏无滚轮紧凑排版（覆盖 A / B 双玩法）
+ *  压缩无效留白、单行化六弦状态条与参考对照，同时保持指板原始比例不压扁，
+ *  确保 720p–1080p 桌面端所有元素（含 B 玩法 3–6 个选项与操作栏）完整在一屏内可见。
+ * ========================================================================== */
+body.mode-chord .app {
+  padding: 6px 18px 8px !important;
+}
+body.mode-chord .topbar {
+  padding: 2px 0 6px !important;
+}
+#chordView.chord-view {
+  gap: 6px !important;
+}
+#chordView .chord-head {
+  min-height: 0 !important;
+  padding: 0 0 2px !important;
+  margin-bottom: 0 !important;
+  align-items: center !important;
+}
+#chordView .chord-sub {
+  font-size: 12px;
+  margin-top: 1px;
+}
+#chordView .chord-head-side {
+  padding: 5px 12px !important;
+  gap: 10px !important;
+}
+#chordView .chord-strings {
+  padding: 4px 8px !important;
+  border-radius: 10px;
+  gap: 6px;
+}
+#chordView .chord-string {
+  flex-direction: row;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px;
+  padding: 3px 6px;
+}
+#chordView .chord-string .cs-state {
+  font-size: 16px !important;
+  line-height: 1.1;
+}
+#chordView .fretboard-wrap {
+  margin-bottom: 0 !important;
+}
+#chordView .fretboard-wrap > .fb-bar {
+  top: 4px !important;
+  padding: 3px 10px !important;
+}
+#chordView .luthier-stage-caption {
+  display: none !important;
+}
+#chordView .chord-feedback {
+  min-height: 20px;
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+#chordView .chord-options {
+  margin: 0 !important;
+  gap: 8px !important;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)) !important;
+}
+#chordView .options:not(.masked) .chord-opt:not(.correct):not(.wrong),
+#chordView .chord-opt {
+  min-height: 50px !important;
+  padding: 6px 10px 6px 22px !important;
+  font-size: 17px !important;
+  border-radius: 12px !important;
+}
+#chordView .chord-opt .nm-zh {
+  font-size: 11.5px;
+}
+#chordView .chord-actions:not([hidden]) {
+  min-height: 46px !important;
+  padding: 7px 14px !important;
+  gap: 8px !important;
+  border-radius: 13px !important;
+}
+#chordView .chord-actions .btn,
+#chordView .chord-actions .btn.chord-listen {
+  height: 34px !important;
+  padding: 0 14px !important;
+  font-size: 13px !important;
+  border-radius: 10px !important;
+}
+#chordView .chord-ref {
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#chordView .chord-ref[hidden] {
+  display: none !important;
+}
+#chordView .chord-ref-title {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+#chordView .chord-ref-body {
+  font-size: 13px;
+  line-height: 1.35;
+}
+/* 矮屏（如 768px / 800px 笔记本）按原始纵横比温和收窄指板容器宽度，保证整页零滚轮且指板不变形 */
+@media (max-height: 840px) and (min-width: 761px) {
+  #chordView .fretboard-scroll {
+    max-width: min(100%, max(740px, calc((100vh - 340px) * var(--board-aspect, 3.828))));
+    margin: 0 auto !important;
+  }
+}
+@media (max-width: 720px) {
+  #chordView .chord-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #chordView .chord-string {
+    flex-direction: column;
+    gap: 1px;
+  }
+}
+body:not(.theme-night) .chord-string:hover {
+  background: rgba(197, 94, 34, 0.10);
+}
+body:not(.theme-night) .chord-string .cs-name {
+  color: #7C6C5A;
+}
+body:not(.theme-night) .chord-string .cs-state {
+  color: #2B2016;
+}
+body:not(.theme-night) .chord-string .cs-state.muted {
+  color: #A39586;
+}
+body:not(.theme-night) .chord-string .cs-state.open {
+  color: #C55E22;
+  text-shadow: none;
+}
+body:not(.theme-night) .chord-feedback.ok {
+  color: #1D7A56;
+}
+body:not(.theme-night) .chord-feedback.bad {
+  color: #C03936;
+}
+body:not(.theme-night) .chord-feedback.info {
+  color: #1E64A8;
+}
+body:not(.theme-night) .chord-ref {
+  background: rgba(252, 248, 240, 0.92);
+  border-color: rgba(180, 140, 96, 0.55);
+}
+body:not(.theme-night) .chord-ref-title {
+  color: #7C5C38;
+}
+body:not(.theme-night) .chord-ref-body {
+  color: #2B2016;
+}
+body:not(.theme-night) .chord-barre.on {
+  background: rgba(29, 122, 86, 0.14) !important;
+  border-color: #1D7A56 !important;
+  color: #165E42 !important;
+  box-shadow: inset 0 0 0 1px rgba(29, 122, 86, 0.35);
+}
+body.theme-night .chord-ref {
+  background: rgba(26, 20, 15, 0.88);
+  border-color: rgba(112, 88, 62, 0.72);
+}
+body.theme-night .chord-ref-title {
+  color: #D7B485;
+}
+body.theme-night .chord-ref-body {
+  color: #F2E4D2;
+}
+body.theme-night .pos-start-mask {
+  background: rgba(20, 15, 11, 0.86) !important;
+  border-color: rgba(96, 76, 55, 0.72) !important;
+  box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.48) !important;
+}
+body.theme-night .pos-start-mask .pos-start-title {
+  color: #FAF2E6 !important;
+}
+body.theme-night .pos-start-mask .pos-start-sub {
+  color: #C4B39E !important;
+}
+body.theme-night .pos-start-mask .pos-start-kbd {
+  color: #9B8A76 !important;
+}
+
+/* ============================================================================
+ *  暗夜模式全组件精细配色统一（弹窗 / 表格 / 选项胶囊 / 数据抽屉 / 键帽 / 输入框）
+ * ========================================================================== */
+body.theme-night kbd,
+body.theme-night .start-kbd kbd,
+body.theme-night .pos-start-kbd kbd {
+  background: #2C231B !important;
+  border-color: #4D3D2E !important;
+  color: #EFE2CF !important;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* 数据抽屉内部线条、徽章、进度条暗夜适配 */
+body.theme-night .layout > aside.side .stat-kv,
+body.theme-night .layout > aside.side .stat-divider {
+  border-color: rgba(166, 140, 108, 0.18) !important;
+}
+body.theme-night .layout > aside.side .stat-quad .cell {
+  border-color: rgba(166, 140, 108, 0.16) !important;
+}
+body.theme-night .layout > aside.side .stat-kv b,
+body.theme-night .layout > aside.side .stat-state {
+  color: #F4E9D8 !important;
+}
+body.theme-night .layout > aside.side .stat-sub,
+body.theme-night .layout > aside.side .stat-note,
+body.theme-night .layout > aside.side .stat-ends,
+body.theme-night .layout > aside.side .stat-row .lbl,
+body.theme-night .layout > aside.side .stat-kv,
+body.theme-night .layout > aside.side .lbl {
+  color: #A69580 !important;
+}
+body.theme-night .stat-bar,
+body.theme-night .stat-bar.is-empty {
+  background: #332920 !important;
+}
+body.theme-night .stat-bar .fill.neutral {
+  background: #554536 !important;
+}
+body.theme-night .stat-badge.neutral {
+  background: #2C231B !important;
+  border-color: #46382A !important;
+  color: #D2C2AE !important;
+}
+body.theme-night .stat-badge.ok {
+  background: rgba(52, 211, 153, 0.14) !important;
+  border-color: rgba(52, 211, 153, 0.36) !important;
+  color: #6EE7B7 !important;
+}
+body.theme-night .stat-badge.warn {
+  background: rgba(240, 163, 71, 0.16) !important;
+  border-color: rgba(240, 163, 71, 0.40) !important;
+  color: #F9C679 !important;
+}
+body.theme-night .stat-badge.bad {
+  background: rgba(248, 113, 113, 0.16) !important;
+  border-color: rgba(248, 113, 113, 0.40) !important;
+  color: #FCA5A5 !important;
+}
+
+/* 统计弹窗：总览 KPI 卡 + 数据表格 */
+body.theme-night .sum-card {
+  background: #241D16 !important;
+  border-color: #3C3024 !important;
+}
+body.theme-night .sum-card .num {
+  color: #F5B461 !important;
+}
+body.theme-night .sum-card .lbl {
+  color: #A89782 !important;
+}
+body.theme-night .sub-title {
+  color: #E8D9C5 !important;
+}
+body.theme-night .table-scroll {
+  border-color: #3A2E23 !important;
+  background: #17120E !important;
+}
+body.theme-night table.due-table thead th {
+  background: #282018 !important;
+  color: #D7C6B0 !important;
+  border-color: #3B2F23 !important;
+}
+body.theme-night table.due-table td {
+  border-color: #2B2219 !important;
+  color: #E8DCCB !important;
+}
+body.theme-night table.due-table tbody tr:hover td {
+  background: rgba(242, 169, 75, 0.06) !important;
+}
+
+/* 设置弹窗：顶部导航栏 + 选项胶囊 + 表单控件 + 滑块 */
+body.theme-night .settings-nav {
+  background: #241D16 !important;
+  border-color: #382C21 !important;
+}
+body.theme-night .settings-nav .snav,
+body.theme-night button.snav {
+  color: #B4A38E !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+body.theme-night .settings-nav .snav:hover,
+body.theme-night button.snav:hover {
+  background: rgba(242, 169, 75, 0.10) !important;
+  border-color: rgba(242, 169, 75, 0.25) !important;
+  color: #FAF2E6 !important;
+}
+body.theme-night .settings-nav .snav.active,
+body.theme-night button.snav.active {
+  background: rgba(240, 154, 62, 0.20) !important;
+  border-color: rgba(240, 154, 62, 0.55) !important;
+  color: #FFD699 !important;
+}
+body.theme-night .ssec {
+  border-color: #32271D !important;
+}
+body.theme-night .ssec-title {
+  color: #F0AE5B !important;
+}
+body.theme-night .field > label {
+  color: #E7DAC8 !important;
+}
+body.theme-night .field-tip,
+body.theme-night .ssec-state {
+  color: #9C8B77 !important;
+}
+body.theme-night .chip {
+  background: #261F18 !important;
+  border-color: #3F3327 !important;
+  color: #DFD1BE !important;
+}
+body.theme-night .chip:hover {
+  border-color: #6B553E !important;
+  background: #2E251D !important;
+}
+body.theme-night .chip:has(input:checked),
+body.theme-night .chip.switch.active {
+  background: rgba(240, 154, 62, 0.18) !important;
+  border-color: rgba(240, 154, 62, 0.58) !important;
+  color: #FFE0B0 !important;
+}
+body.theme-night .sf-chip.on {
+  background: rgba(240, 154, 62, 0.22) !important;
+  border-color: rgba(240, 154, 62, 0.62) !important;
+  color: #FFE0B0 !important;
+}
+body.theme-night .sf-chip.off {
+  background: #201A14 !important;
+  border-color: #342A20 !important;
+  color: #7D6E5E !important;
+}
+body.theme-night .time-quick .btn.active {
+  background: rgba(240, 154, 62, 0.22) !important;
+  border-color: rgba(240, 154, 62, 0.60) !important;
+  color: #FFE0B0 !important;
+}
+body.theme-night .string-times .st-row {
+  background: #241D16 !important;
+  border-color: #3A2E23 !important;
+  color: #E7DAC8 !important;
+}
+body.theme-night .string-times input,
+body.theme-night .modal input[type="number"],
+body.theme-night .modal input[type="text"],
+body.theme-night .modal select,
+body.theme-night .chord-input {
+  background: #17120E !important;
+  border-color: #453729 !important;
+  color: #F5ECE0 !important;
+  box-shadow: none !important;
+}
+body.theme-night .modal input[type="range"] {
+  accent-color: #E89643;
+}
+body.theme-night .modal .btn.icon {
+  color: #D7C6B0 !important;
+  border-color: #413428 !important;
+  background: #261E17 !important;
+}
+body.theme-night .modal .btn.icon:hover {
+  color: #FFF8EC !important;
+  border-color: #6B5640 !important;
+  background: #33281E !important;
+}
+
+/* 玩法弹窗：正文与小标题高可读暗夜适配 */
+body.theme-night .help-body p,
+body.theme-night .help-body li {
+  color: #D4C5B2 !important;
+}
+body.theme-night .help-body b,
+body.theme-night .help-body strong,
+body.theme-night .help-body h3 {
+  color: #FAF0E1 !important;
+}
+
+/* 暖纸工坊下音程反馈与和弦输入回显深色高可读适配 */
+body:not(.theme-night) .interval-feedback.good,
+body:not(.theme-night) .chord-input-echo.ok {
+  color: #166B4B;
+}
+body:not(.theme-night) .interval-feedback.bad,
+body:not(.theme-night) .chord-input-echo.bad {
+  color: #B62E2E;
+}
+body:not(.theme-night) .interval-feedback.info,
+body:not(.theme-night) .chord-input-echo.info {
+  color: #1D5FA7;
+}
+body:not(.theme-night) .chord-input-echo.warn {
+  color: #A85B14;
+}
+body:not(.theme-night) .interval-feedback .ifb-right {
+  border-left-color: rgba(120, 92, 62, 0.24);
+}
+
+/* 5–12 / 12–21 聚焦焦段 & 找位置模式：隐藏琴头 e/B/G/D/A/E 音名标尺（防止找位置单弦/全板寻音在琴头透题），指板占满 100% 宽度 */
+.fretboard-wrap.cam-focused .luthier-string-gutter,
+#posView .luthier-string-gutter {
+  display: none !important;
+}
+.fretboard-wrap.cam-focused .fretboard-svg,
+#posView .fretboard-svg {
+  width: 100% !important;
+}
+.fretboard-wrap.cam-focused > .fb-bar,
+#posView .fretboard-wrap > .fb-bar {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  max-width: 100% !important;
+  width: fit-content !important;
+  margin: 0 0 8px 0 !important;
+}
+
+/* 答题进行期把位芯片锁定态 */
+.luthier-cam-chips.is-locked {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.luthier-cam-chips.is-locked .lcam-chip,
+.lcam-chip:disabled {
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+/* ============================================================================
+ *  移动端聚焦指板与工具条兜底（位于文件尾部，避免被中段 .fb-bar 规则反盖）
+ * ========================================================================== */
+@media (max-width: 760px) {
+  .fretboard-wrap > .fb-bar,
+  .fretboard-wrap.cam-focused > .fb-bar,
+  #chordView .fretboard-wrap > .fb-bar {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    max-width: 100% !important;
+    width: auto !important;
+    margin: 0 0 8px !important;
+    padding: 5px 10px !important;
+    border-radius: 12px !important;
+    justify-content: space-between !important;
+    gap: 4px 8px !important;
+  }
+  .fretboard-scroll {
+    transform: none !important;
+    overflow: visible !important;
+  }
+  .fretboard-svg {
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  .fretboard-wrap.cam-focused .fretboard-svg,
+  #posView .fretboard-svg {
+    width: 100% !important;
+  }
+  .fretboard-svg .board-svg {
+    overflow: visible !important;
+  }
+}
+
+/* ============================================================================
+ *  全局显隐铁律（置于文件末尾最高优先级）：
+ *  任何带 hidden 的元素、以及停留在主页时（无论上次存档是哪个模式），
+ *  绝不允许答题页 .layout 或 .topbar 被模式类覆盖规则顶出来。
+ * ========================================================================== */
+[hidden],
+.layout[hidden],
+body.on-home .layout,
+body.on-home .topbar,
+body.mode-pos .layout[hidden],
+body.mode-chord .layout[hidden],
+body.mode-interval .layout[hidden] {
+  display: none !important;
+}

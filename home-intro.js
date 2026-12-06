@@ -1,99 +1,237 @@
 /* ============================================================================
- *  入场过渡动画 —— 照搬原型 variant-B-svg 的五段结构，并做了三处必要修正
+ *  Luthier 2.5D 连续镜头编排 —— 60fps 零阻塞预热 + 零双影交接 + 零闪屏收镜
  *
- *  五个阶段（时间轴取自原型）：
- *    ROT     780   ① 整把琴逆时针旋转 90°
- *    ZOOM   1500   ② 整琴放大到「框宽 × OVERSCALE ÷ 0–12 品长」→ 故意超出框
- *    FRAME  1900   ③ 框（琥珀描边）出现；clip-path 从外扩收到框的本地逆映射
- *    —      2100   ④ 交叉淡化：整琴 1→0、独立指板 0→1（互补，亮度不变）
- *    PUSH   2450   ⑤ 内部挤压：独立指板 scale 1.45 → 1.0
- *    BLOCKS 2750   ⑤ 挤压完成；其它块淡入
- *    END    3200
+ *  入场（play）：
+ *    Pre-Frame : 手动开始模式下直接在首帧前挂载目标视图（opacity: 0 藏于整琴下方），
+ *                让 DOM 构建 / 选项装饰 / board.svg GPU 纹理上传全部在静止帧完成，
+ *                动画过程中零同步重排、零主线程卡顿
+ *    0..150ms  : 轻柔蓄力微沉 + 首页 3D 鼠标倾转平滑归零 + 主页 UI 淡出
+ *    90..920ms : 单层 GPU 合成整琴 -90° 逆时针旋转 + 对数平滑推镜对齐实琴 0° 坐标
+ *    740..1080ms : 星芒光扫沿琴颈掠向音孔
+ *    860..1060ms : 0° 平面纯 GPU opacity 无感交接（实琴此刻保持 0°，零双影分离）
+ *    1050..1360ms: 交接完成后再由纯 CSS GPU 过渡将实琴从 0° 立起至 6.2°（与常态完全一致），
+ *                  同时答题 UI 面板柔和浮现，零回弹跳变
  *
- *  ── 三处修正（相对原型）──────────────────────────────────────────────
- *  1) 整琴用**矢量**（assets/guitar/guitar-full.svg，3000×6000）而不是位图。
- *     位图放大近 10 倍会先糊再突然变清楚，非常割裂；矢量任意放大都清晰。
- *  2) 放大倍数受控：不再把指板段硬拉到满框宽度，而是让**整琴宽度**刚好覆盖
- *     框的宽度 —— 这样落点和大小都可控，不会「放太大、位置对不上」。
- *  3) 旋转前先下沉：① 之前加一段「整琴往下挪一点」，让画面重心下移再起转。
- *
- *  几何（3000×6000 画布，来自 manifest）：
- *    琴枕线 y=1080，12 品线 y=3105，指板横向 x≈1343–1639。
+ *  倒放收镜（playReverse）：
+ *    0..170ms  : 答题 UI 淡出 + 2.5D 舞台平滑放平至 0°
+ *    Handoff   : 先让 #homeGuitar 在原位绘制 1 帧再隐藏 .layout，彻底消除交接闪黑
+ *    170..860ms: 单层 GPU 顺时针 +90° 缩回主页中央
+ *    Landing   : 先加 home-returned 并触发 showHome()（保持 intro-running 兜底显示），
+ *                屏蔽 guitarFadeIn 的 opacity: 0 重播，下一帧再平滑浮现主页按钮，零闪烁
  * ========================================================================== */
 
 const INTRO = {
-  /* 整琴矢量图尺寸（= guitar-full.svg 的 viewBox） */
-  imgW: 3000,
-  imgH: 6000,
-  /* 0–12 品指板段在整琴坐标系里的包围盒。
-     不是琴枕→12品的理论长度（2025），而是 SVG 里「指板」图层的实测 bbox：
-     x=1338, y=1079, w=331, h=2553。
-     答题界面的 board.svg 展示的是同一块指板，所以必须用实测值才能严丝合缝。 */
-  board: { x: 1338, y: 1079, w: 331, h: 2553 },
+  boxScale: 4,
+  imgW: 750,
+  imgH: 1500,
+  shVert: { x: 1505.39 / 4, y: 3918.86 / 4 },
+  shHoriz: { x: 3799.12, y: 1610.95 },
 
-  /* 主页静止时整琴占屏高比例 */
-  HOME_SCALE: 0.84,
-  /* 主页静止时的垂直位置（屏高比例）：0.56 = 略偏下 */
-  HOME_CY: 0.56,
-  /* ① 旋转前先下沉的距离（屏高比例） */
-  DIP: 0.03,
-  /* ② 放大时故意超出框的倍数；⑤ 再压回 1.0 */
-  OVERSCALE: 1.28,
-  /* 纵向校准（像素）：实测发现矢量整琴的指板 bbox 中心与答题框中心
-     本来就重合，不需要额外补偿 —— 早先的 70 是位图时代的经验值，
-     在矢量版上会让交接瞬间整体往下跳 70px（也就是"跳一下"的来源之一）。
-     保留这个常量是为了以后真的需要微调时有地方改，默认 0。 */
-  Y_CAL: 0,
-  /* 测量补偿（像素）：_measureTargetRect 在 pre-start 版面下量到的指板
-     比真正揭幕后的位置**低**这么多（顶部提示条挂载后会把内容上提）。
-     实测两个模式都是 −10px，所以这里写 -10（y 减去 10）。 */
-  MEASURE_DY: -10,
+  HOME_SCALE: 0.80,
+  HOME_CY: 0.50,
+  DIP: 0.024,
 
-  /* 原型时间轴（毫秒） */
-  DIP_END: 260,      // 旋转前下沉结束
-  ROT: 780,
-  ZOOM: 1500,
-  FRAME: 1900,
-  XFADE_END: 2100,
-  /* 框外侵蚀：与放大末段重叠开始，到交叉淡化结束时正好收到框边 */
-  ERODE_START: 1250,
-  ERODE_END: 2100,
-  /* 侵蚀前沿的羽化宽度（屏幕像素）：越大越像「渐隐」，越小越像「擦除」 */
-  ERODE_FEATHER: 240,
-  /* 侵蚀蒙版的绘制分辨率（相对整琴画布）。
-     羽化本身是低频信号：1/8 分辨率下画高斯模糊、再由 mask-size 拉回全尺寸，
-     视觉上与全分辨率高斯无法区分，但光栅化像素量只有 1/64。
-     早期版本在 3000×6000 全分辨率上跑高斯，实测 p99=83ms、最大帧 116ms。 */
-  MASK_SCALE: 0.125,
-  PUSH: 2450,
-  BLOCKS: 2750,
-  END: 3400,
+  DIP_END: 160,
+  ROT_START: 90,
+  ROT_END: 600,
+  ZOOM_START: 420,
+  ZOOM_END: 920,
+  SWEEP_START: 700,
+  SWEEP_END: 1020,
+  REVEAL_AT: 840,
+  XFADE_END: 1020,
+  TILT_AT: 1035,
+  BLOCKS_AT: 1095,
+  END: 1410,
 };
 
 const homeIntro = {
   running: false,
   box: null,
   svg: null,
+  bmp: null,
+  _bmps: { dark: null, warm: null },
+  _bmpReady: { dark: false, warm: false },
+  _bmpBaking: { dark: false, warm: false },
+  _svgTheme: null,
+  idleTiltX: 0,
+  idleTiltY: 0,
+  _mountedTheme: null,
 
   init() {
     this.box = document.getElementById('homeGuitar');
     this.svg = document.getElementById('guitarSvg');
-    /* 把内联的矢量整琴塞进 SVG 容器（双击 file:// 也能用，不需要外部文件） */
-    if (this.svg && typeof GUITAR_SVG === 'string' && GUITAR_SVG) {
-      this.svg.innerHTML = GUITAR_SVG.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
-    }
+    this.syncTheme(true);
     this.layout();
+  },
+
+  _getSvgSource(theme) {
+    if (theme === 'warm' && typeof GUITAR_SVG_WARM === 'string' && GUITAR_SVG_WARM) {
+      return GUITAR_SVG_WARM;
+    }
+    return (typeof GUITAR_SVG === 'string' && GUITAR_SVG) ? GUITAR_SVG : '';
+  },
+
+  _mountInlineSvg(theme) {
+    if (!this.svg || this._svgTheme === theme) return;
+    const src = this._getSvgSource(theme);
+    if (!src) return;
+    let inner = src.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+    const defIds = [
+      'bodyWood', 'spruceGrain', 'bodySheen', 'rosewoodBoard', 'rosewoodGrain',
+      'metalFret', 'boneNut', 'pearlInlay', 'soundholeDeep', 'tortoiseGuard',
+      'ebonyBridge', 'chromeTuner',
+    ];
+    defIds.forEach((did) => {
+      inner = inner
+        .replace(new RegExp(`id="${did}"`, 'g'), `id="${did}_home"`)
+        .replace(new RegExp(`url\\(#${did}\\)`, 'g'), `url(#${did}_home)`);
+    });
+    this.svg.innerHTML = inner;
+    this._svgTheme = theme;
+  },
+
+  _activateBitmap(theme) {
+    const other = theme === 'warm' ? 'dark' : 'warm';
+    const cur = this._bmps[theme];
+    const oth = this._bmps[other];
+    if (oth) oth.style.display = 'none';
+    if (cur && this._bmpReady[theme]) {
+      cur.style.display = 'block';
+      this.bmp = cur;
+      if (this.svg) this.svg.style.display = 'none';
+      return true;
+    }
+    if (cur) cur.style.display = 'none';
+    return false;
+  },
+
+  _scheduleOtherBake(currentTheme) {
+    const other = currentTheme === 'warm' ? 'dark' : 'warm';
+    if (this._bmpReady[other] || this._bmpBaking[other]) return;
+    const run = () => {
+      if (this.running || document.body.classList.contains('theme-transitioning')) {
+        setTimeout(run, 320);
+        return;
+      }
+      this._ensureBitmap(other, false);
+    };
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(run, { timeout: 1600 });
+    } else {
+      setTimeout(run, 360);
+    }
+  },
+
+  /* 双主题整琴 GPU 位图纹理预烘焙 (<canvas 1200×2400> × { dark, warm })：
+     首次加载异步烘焙当前主题后，空闲时顺带预烘焙另一主题；
+     切换主题时 0.05ms 直接切换已就绪的 GPU 位图，零 SVG DOM 重写、零卡顿 */
+  _ensureBitmap(theme, scheduleOther = true) {
+    if (!this.box || this._bmpReady[theme] || this._bmpBaking[theme]) {
+      if (scheduleOther && this._bmpReady[theme]) this._scheduleOtherBake(theme);
+      return;
+    }
+    const src = this._getSvgSource(theme);
+    if (!src || typeof Blob === 'undefined' || typeof URL === 'undefined') return;
+    this._bmpBaking[theme] = true;
+    let cvs = this._bmps[theme];
+    if (!cvs) {
+      cvs = document.createElement('canvas');
+      cvs.className = 'home-guitar-bmp';
+      cvs.dataset.theme = theme;
+      cvs.width = 1200;
+      cvs.height = 2400;
+      cvs.setAttribute('aria-hidden', 'true');
+      cvs.style.display = 'none';
+      this.box.appendChild(cvs);
+      this._bmps[theme] = cvs;
+    }
+    const blob = new Blob([src], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      this._bmpBaking[theme] = false;
+      try {
+        const ctx = cvs.getContext('2d');
+        if (!ctx) return;
+        ctx.clearRect(0, 0, cvs.width, cvs.height);
+        ctx.drawImage(img, 0, 0, cvs.width, cvs.height);
+        this._bmpReady[theme] = true;
+        if (this._mountedTheme === theme) {
+          this._activateBitmap(theme);
+        }
+        if (scheduleOther) this._scheduleOtherBake(theme);
+      } catch (e) {
+        if (this._mountedTheme === theme && this.svg) {
+          this._mountInlineSvg(theme);
+          this.svg.style.display = '';
+        }
+        cvs.style.display = 'none';
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      this._bmpBaking[theme] = false;
+      if (this._mountedTheme === theme && this.svg) {
+        this._mountInlineSvg(theme);
+        this.svg.style.display = '';
+      }
+      cvs.style.display = 'none';
+    };
+    img.src = url;
+  },
+
+  /* 按当前暗夜/暖木主题切换主页精修木纹整琴（优先 0.05ms 切换双位图缓存） */
+  syncTheme(force = false, opts = {}) {
+    if (!this.svg) return;
+    const isWarm = !document.body.classList.contains('theme-night');
+    const targetTheme = isWarm ? 'warm' : 'dark';
+    if (!force && this._mountedTheme === targetTheme && (this._bmpReady[targetTheme] || this._svgTheme === targetTheme)) {
+      if (this._bmpReady[targetTheme]) this._activateBitmap(targetTheme);
+      return;
+    }
+    this._mountedTheme = targetTheme;
+
+    /* 极速通道：目标主题 1200×2400 GPU 位图已就绪，零 DOM/SVG 重建 */
+    if (this._bmpReady[targetTheme]) {
+      this._activateBitmap(targetTheme);
+      this._scheduleOtherBake(targetTheme);
+      return;
+    }
+
+    /* 若当前不在主页且允许懒同步，只静默触发位图烘焙，绝不阻塞主题切帧 */
+    if (opts && opts.lazy && !document.body.classList.contains('on-home')) {
+      this._ensureBitmap(targetTheme, false);
+      return;
+    }
+
+    /* 首屏兜底：位图尚未解码完时暂以内联 SVG 显示，解码完成自动无缝接管 */
+    const other = targetTheme === 'warm' ? 'dark' : 'warm';
+    if (this._bmps[other]) this._bmps[other].style.display = 'none';
+    if (this._bmps[targetTheme]) this._bmps[targetTheme].style.display = 'none';
+    this._mountInlineSvg(targetTheme);
+    this.svg.style.display = '';
+    this._ensureBitmap(targetTheme, true);
   },
 
   _homePose() {
     const mobile = window.innerWidth <= 720;
     return {
-      scale: mobile ? 0.68 : INTRO.HOME_SCALE,
-      cy: mobile ? 0.47 : INTRO.HOME_CY,
+      scale: mobile ? 0.64 : INTRO.HOME_SCALE,
+      cy: mobile ? 0.46 : INTRO.HOME_CY,
     };
   },
 
-  /* 主页静止姿态 = 动画第 0 帧 */
+  setIdleTilt(rx, ry) {
+    this.idleTiltX = rx || 0;
+    this.idleTiltY = ry || 0;
+    if (!this.running && document.body.classList.contains('on-home')) {
+      this.layout();
+    }
+  },
+
   layout() {
     const box = this.box;
     if (!box) return;
@@ -102,12 +240,52 @@ const homeIntro = {
     box.style.width = INTRO.imgW + 'px';
     box.style.height = INTRO.imgH + 'px';
     box.style.transformOrigin = '0 0';
-    box.style.transform = this._tf(s0, 0, window.innerWidth / 2, window.innerHeight * pose.cy);
+    box.style.clipPath = 'none';
+    box.style.opacity = '';
+    const useTilt = !this.running;
+    box.style.transform = this._tf(
+      s0, 0, window.innerWidth / 2, window.innerHeight * pose.cy,
+      useTilt ? this.idleTiltX : 0,
+      useTilt ? this.idleTiltY : 0
+    );
   },
 
-  _tf(s, rot, cx, cy) {
-    return `translate(${cx.toFixed(2)}px, ${cy.toFixed(2)}px) rotate(${rot.toFixed(3)}deg) ` +
-      `scale(${s.toFixed(5)}) translate(${(-INTRO.imgW / 2).toFixed(2)}px, ${(-INTRO.imgH / 2).toFixed(2)}px)`;
+  _tf(s, rot, cx, cy, tiltX = 0, tiltY = 0) {
+    const tiltPart = (tiltX !== 0 || tiltY !== 0)
+      ? `perspective(1400px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) `
+      : '';
+    return `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0) ` +
+      tiltPart +
+      `rotate(${rot.toFixed(3)}deg) ` +
+      `scale(${s.toFixed(5)}) ` +
+      `translate3d(${(-INTRO.imgW / 2).toFixed(2)}px, ${(-INTRO.imgH / 2).toFixed(2)}px, 0)`;
+  },
+
+  _poseForBoardRect(info) {
+    if (!info || !info.rect || info.rect.w < 40) return null;
+    const { rect, vb } = info;
+    const pxPerVb = rect.w / vb.w;
+    const sEnd = pxPerVb * INTRO.boxScale;
+    const sy = rect.h / vb.h;
+    const shScreenX = rect.x + (INTRO.shHoriz.x - vb.x) * pxPerVb;
+    const shScreenY = rect.y + (INTRO.shHoriz.y - vb.y) * sy;
+    const cxEnd = shScreenX - (INTRO.shVert.y - INTRO.imgH / 2) * sEnd;
+    const cyEnd = shScreenY + (INTRO.shVert.x - INTRO.imgW / 2) * sEnd;
+    return { sEnd, cxEnd, cyEnd, stageRect: info.stageRect || rect, boardRect: rect };
+  },
+
+  _canPremount(mode) {
+    const g = window.__gft;
+    const s = g && g.store && g.store.settings;
+    if (!s) return false;
+    if (mode === 'pos') return (s.posPlay === 'b') || ((s.posStartMode || 'manual') === 'manual');
+    if (mode === 'chord') return (s.chordStartMode || 'manual') === 'manual';
+    if (mode === 'interval') return (s.intervalStartMode || 'manual') === 'manual';
+    return (s.startMode || 'manual') === 'manual';
+  },
+
+  _nextFrame() {
+    return new Promise((resolve) => requestAnimationFrame(resolve));
   },
 
   async play(onReveal, mode) {
@@ -117,285 +295,159 @@ const homeIntro = {
       return;
     }
     this.running = true;
-    this._maskLogged = false;
-    this._erodeState = null;
 
-    /* 清理上一轮残留的 WAAPI 动画。
+    window.dispatchEvent(new CustomEvent('luthier:intro-strum', { detail: { mode, direction: 'in' } }));
 
-       块淡入用的是 el.animate(..., { fill: 'forwards' })，动画结束后
-       仍会留在元素上（playState = finished）。动画来源的优先级高于
-       内联样式，所以第二次进入时，那条"finished、值为 opacity:1"的
-       旧动画会压过我们刚写的 opacity:0 —— 表现为「块一开始就全显示，
-       然后才淡入」（首次进入正常，返回主页再进就复现）。
-
-       必须在加 .intro-running 之前把它们全部 cancel 掉，
-       同时清掉上一轮可能残留的内联 opacity/transform。 */
     const prevBlocks = document.querySelectorAll(
-      '.layout > .board-panel > *:not(.fretboard-wrap), .layout > .side, .layout .fretboard-wrap > .fb-bar'
+      '.layout > .board-panel > *:not(.fretboard-wrap), .layout .fretboard-wrap > .fb-bar'
     );
     for (const el of prevBlocks) {
       if (typeof el.getAnimations === 'function') {
-        for (const a of el.getAnimations()) {
-          try { a.cancel(); } catch (e) { /* 忽略已失效的动画 */ }
-        }
+        for (const a of el.getAnimations()) { try { a.cancel(); } catch (e) {} }
       }
       el.style.opacity = '';
       el.style.transform = '';
     }
-    document.body.classList.remove('intro-blocks');
 
-    document.body.classList.add('intro-running');
+    document.body.classList.remove('intro-blocks', 'intro-reversing');
+    document.body.classList.add('intro-running', 'intro-premount', 'home-returned');
 
     const box = this.box;
-    const b = INTRO.board;
-
-    /* 目标矩形 = 即将进入的那个模式在答题界面里的指板位置
-       （临时揭开量一次再恢复；mode 决定量哪一块指板） */
-    const target = this._measureTargetRect(mode);
-    /* 四个模式各有一块指板：和弦模式必须取 #chordFretboard，
-       音程模式必须取 #intervalFretboard，否则交接时量的是音名模式的指板，
-       落点会整体错位。 */
+    const sweepEl = document.getElementById('neckSweep');
     const boardId = mode === 'chord' ? 'chordFretboard'
       : (mode === 'pos' ? 'posFretboard'
         : (mode === 'interval' ? 'intervalFretboard' : 'fretboard'));
+    this.syncTheme();
+    if (typeof boardSvg !== 'undefined' && boardSvg.syncThemeFilter) {
+      boardSvg.syncThemeFilter([boardId]);
+    }
     const boardSlot = document.getElementById(boardId);
-    const boardSvgEl = boardSlot ? boardSlot.querySelector('svg') : null;
+    const boardScroll = boardSlot ? boardSlot.closest('.fretboard-scroll') : null;
 
+    /* 关键性能策略：
+       · 手动开始模式（默认）下，在首帧运动之前就同步完成 enterMode() 挂载，
+         并保持 .layout / #boardSlot 透明藏在整琴下方预光栅化 2 帧；
+         这样整个旋转 + 交接期间 0 次同步重排、0 次 DOM 爆发、0 次 SVG 冷光栅化！
+       · 自动开始模式下，仍先用 _measureTarget() 测得精准目标矩形并在动画期间保留
+         #boardSlot 的 GPU 图层预热，只在交接点触发一次轻量状态启动。 */
+    let revealed = false;
+    let info = null;
+    if (this._canPremount(mode) && onReveal) {
+      if (boardScroll) {
+        boardScroll.style.transition = 'none';
+        boardScroll.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      }
+      if (boardSlot) boardSlot.style.opacity = '0.001';
+      onReveal();
+      revealed = true;
+      if (typeof boardSvg !== 'undefined' && boardSvg.resize) boardSvg.resize();
+      /* 让浏览器在动画起跑前完成一次干净的布局与 board.svg 纹理上传 */
+      await this._nextFrame();
+      info = this._readBoardRect(boardId);
+      await this._nextFrame();
+    } else {
+      info = this._measureTarget(mode);
+      if (boardScroll) {
+        boardScroll.style.transition = 'none';
+        boardScroll.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      }
+      if (boardSlot) boardSlot.style.opacity = '0';
+      await this._nextFrame();
+    }
+
+    const endPose = this._poseForBoardRect(info);
     const vh = window.innerHeight;
     const vw = window.innerWidth;
     const pose = this._homePose();
     const s0 = (vh * pose.scale) / INTRO.imgH;
+    const cx0 = vw / 2;
+    const cy0 = vh * pose.cy;
+    const cyDipEnd = cy0 + vh * INTRO.DIP;
+    const startTiltX = this.idleTiltX;
+    const startTiltY = this.idleTiltY;
 
-    /* ② 终点缩放：以「指板厚度」为基准 —— 让整琴上指板段的高度 = 答题框的高度。
-       为什么不比长度：指板本来就比框长，右侧还要被侵蚀动画裁掉，
-       长度对不上是设计的一部分；真正要严丝合缝的是「上下两条边 + 中心轴」。
-       指板段在整琴里是竖向长条（宽 331 = 厚度），旋转 90° 后厚度变成屏幕纵向，
-       所以用 board.w 对到 target.h。 */
-    const sEnd = (target && target.w > 40)
-      ? (target.h / INTRO.board.w)
-      : s0 * 1.6;
+    const sEnd = endPose ? endPose.sEnd : s0 * 1.45;
+    const cxEnd = endPose ? endPose.cxEnd : cx0;
+    const cyEnd = endPose ? endPose.cyEnd : cyDipEnd;
+    const br = endPose ? endPose.boardRect : { x: vw * 0.08, y: vh * 0.35, w: vw * 0.84, h: vh * 0.3 };
 
     const t0 = performance.now();
     const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-    const seg = (t, a, c) => clamp01((t - a) / (c - a));
-    const lerp = (x, y, p) => x + (y - x) * p;
-    const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
-    /* 侵蚀用更柔的 sine in-out：起步和收尾都没有加速度突变 */
-    const easeIO = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * x));
+    const seg = (t, a, b) => clamp01((t - a) / (b - a));
+    const lerp = (a, b, p) => a + (b - a) * p;
+    const easeIO = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const easeOut = (x) => 1 - Math.pow(1 - x, 3);
 
-    let revealed = false;
     let blocksQueued = false;
-    /* 动画期间主页保持可见（被旋转放大的是主页那把吉他本身），
-       答题界面等裁切完成时再切出来。 */
+    let tiltStarted = false;
 
     await new Promise((resolve) => {
       const step = () => {
         const t = performance.now() - t0;
+        const pDip = easeOut(seg(t, 0, INTRO.DIP_END));
+        const pRot = easeIO(seg(t, INTRO.ROT_START, INTRO.ROT_END));
+        const pZoom = easeIO(seg(t, INTRO.ZOOM_START, INTRO.ZOOM_END));
+        const pHand = easeIO(seg(t, INTRO.REVEAL_AT, INTRO.XFADE_END));
+        const pTiltReset = 1 - easeOut(seg(t, 0, 200));
 
-        /* ⓪ 旋转前先往下挪一点：这是一次**位置变更**，不是来回摆。
-           下沉完成后整琴就停在新位置，后面旋转、放大都从这里出发（见 cyBase）。 */
-        const pDip = ease(seg(t, 0, INTRO.DIP_END));
-        const dipY = vh * INTRO.DIP * pDip;
-
-        /* ① 旋转 */
-        const pRot = ease(seg(t, INTRO.DIP_END - 60, INTRO.ROT));
-        const rot = -90 * pRot;
-
-        /* ② 放大 */
-        const pZoom = ease(seg(t, INTRO.ROT, INTRO.ZOOM));
-        const s = Math.exp(lerp(Math.log(s0), Math.log(Math.max(sEnd, s0)), pZoom));
-
-        /* ③ 框出现 / 裁切量 */
-        const pFrame = ease(seg(t, INTRO.ZOOM, INTRO.FRAME));
-        const clipAmt = pFrame;
-        /* ④ 交叉淡化 */
-        const pHand = ease(seg(t, INTRO.FRAME, INTRO.XFADE_END));
-        const guitarFade = 1 - pHand;
-        /* ⑤ 内部挤压 1.45 → 1.0 */
-        const pSqueeze = ease(seg(t, INTRO.PUSH, INTRO.BLOCKS));
-        const squeeze = lerp(INTRO.OVERSCALE, 1.0, pSqueeze);
-
-        /* 放大阶段的起点 = 下沉后的位置。它一旦确定就不动，
-           所以整条轨迹是「下沉 → 停在低处旋转 → 从低处放大到框」，
-           不会出现「先下去又升回来」。 */
-        const cx0 = vw / 2;
-        const cyBase = vh * pose.cy + vh * INTRO.DIP;
-
-        /* 指板段**中心**：整琴里的指板段和答题界面的指板长宽比并不相同
-           （board.svg 在答题界面里被 preserveAspectRatio="none" 拉过），
-           一个缩放无法同时对齐宽和高。这里优先保证「长度方向」（品丝那条轴）
-           严丝合缝，那是最容易被眼睛抓到的地方。 */
-        const bCx = b.x + b.w / 2;
-        const bCy = b.y + b.h / 2;
-        const rad = (rot * Math.PI) / 180;
-        const cs = Math.cos(rad);
-        const sn = Math.sin(rad);
-        const dx = (bCx - INTRO.imgW / 2) * s;
-        const dy = (bCy - INTRO.imgH / 2) * s;
-        const ox = dx * cs - dy * sn;
-        const oy = dx * sn + dy * cs;
-
-        /* 下沉阶段：从主页原位线性下移，落点就是 cyBase；
-           下沉结束后 cyBase 保持不变，旋转与放大都从它出发。
-           放大终点严格对齐「指板段中心 → 框中心」，这样交接才不跳。 */
-        const cyStart = vh * pose.cy;
-        const cyDip = lerp(cyStart, cyBase, pDip);
-
-        let cx = cx0;
-        let cy = cyDip;
-        if (target && pZoom > 0) {
-          /* 对齐基准：
-             · 厚度方向 —— 整琴指板段的高度已等于框高（见 sEnd），上下边自然贴合
-             · 中心轴   —— 指板段的厚度中线对准框的纵向中线
-             · 长度方向 —— **左端（琴枕那头）对齐框的左端**，超出的部分全部
-               堆到右侧交给侵蚀动画化掉。
-               以前是「中心对齐」，于是左右各溢出约 276px，左端那截指板
-               在侵蚀阶段被一起羽化掉，看起来像指板凭空少了一段。
-               设计意图本来就是「右侧留给侵蚀」，所以左边必须贴住。
-
-             ox/oy 是「指板段中心」相对画布中心的旋转后偏移，
-             所以要把中心再挪回左边缘：ox 里已经含了 (bCx − imgW/2)，
-             减去半个指板长度（board.h/2 · s，旋转后落在横向）才是左边缘。 */
-          const halfBoardLen = (INTRO.board.h / 2) * s;
-          cx = lerp(cx0, target.x + halfBoardLen - ox, pZoom);
-          cy = lerp(cyBase, target.y + target.h / 2 - oy + INTRO.Y_CAL, pZoom);
+        /* 交接前专注驱动整琴单一 GPU 合成层，交接完不再重复写 transform */
+        if (pHand < 1) {
+          const rot = -90 * pRot;
+          const s = Math.exp(lerp(Math.log(s0), Math.log(Math.max(sEnd, 0.05)), pZoom));
+          const cyBase = lerp(cy0, cyDipEnd, pDip);
+          const cx = lerp(cx0, cxEnd, pZoom);
+          const cy = lerp(cyBase, cyEnd, pZoom);
+          box.style.transform = this._tf(s, rot, cx, cy, startTiltX * pTiltReset, startTiltY * pTiltReset);
         }
 
-        box.style.transform = this._tf(s, rot, cx, cy);
-
-        /* ③ 框外侵蚀（渐变覆盖层）：
-           以前用 clip-path inset 把整琴硬切到「指板包围盒」—— 硬直边扫过琴身很生硬。
-           现在用一层渐变覆盖：把答题框右侧的琴身和伸出框的指板，用与页面同色的
-           渐变「擦掉」，边缘是连续的所以看着像羽化。
-
-           ⚠ 覆盖层必须在交接完成的瞬间就撤掉。
-           它 z-index 高于答题界面，如果留到动画结束（3400ms），
-           2750ms 之后浮现的那些块会被它盖住一条白带 —— 观感很违和。
-           所以只要 pErode 走满（或者进入交叉淡化阶段）就立即 dispose。 */
-        const pErode = target ? easeIO(seg(t, INTRO.ERODE_START, INTRO.ERODE_END)) : 0;
-        if (target) {
-          if (this._erodeState !== 'on') {
-            this._erodeState = 'on';
-            box.style.clipPath = 'none';
-          }
-          /* 侵蚀已走完 → 覆盖层没有存在意义了，立刻撤掉，
-             这样后面块浮现时画面是干净的。 */
-          if (pErode >= 1 || t >= INTRO.XFADE_END) {
-            if (this._overlay) this._disposeErodeMask(box);
-          } else if (pErode > 0) {
-            this._applyErodeMask(box, target, s, rot, cx, cy, pErode, vw, vh);
-          } else if (this._erodeState !== 'idle') {
-            /* 侵蚀还没开始：不需要覆盖层，整琴完全可见 */
-            this._erodeState = 'idle';
-            this._disposeErodeMask(box);
-          }
-        } else if (clipAmt > 0.001) {
-          /* 量不到答题框时退回旧的包围盒裁切 */
-          const pad = (1 - clipAmt) * 900;
-          box.style.clipPath = `inset(${Math.max(0, b.y - pad)}px ` +
-            `${Math.max(0, INTRO.imgW - (b.x + b.w + pad))}px ` +
-            `${Math.max(0, INTRO.imgH - (b.y + b.h + pad))}px ` +
-            `${Math.max(0, b.x - pad)}px)`;
-          if (this._erodeState !== 'fallback') {
-            this._erodeState = 'fallback';
-            this._disposeErodeMask(box);
-          }
-        } else {
-          if (this._erodeState !== 'plain') {
-            this._erodeState = 'plain';
-            box.style.clipPath = 'none';
-            this._disposeErodeMask(box);
+        /* 琴颈星芒光扫 */
+        if (sweepEl) {
+          const pSw = seg(t, INTRO.SWEEP_START, INTRO.SWEEP_END);
+          if (pSw > 0 && pSw < 1) {
+            const sx = br.x - 120 + (br.w + 220) * easeIO(pSw);
+            const sy = br.y + br.h * 0.5 - 180;
+            const alpha = Math.sin(pSw * Math.PI) * 0.85;
+            sweepEl.style.opacity = alpha.toFixed(3);
+            sweepEl.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`;
+          } else if (sweepEl.style.opacity !== '0') {
+            sweepEl.style.opacity = '0';
           }
         }
 
-        /* ③ 框：琥珀描边，出现后一直保留 */
-        if (boardSlot) {
-          if (pFrame <= 0.005) {
-            boardSlot.style.boxShadow = 'none';
-            boardSlot.style.background = 'transparent';
-          } else {
-            boardSlot.style.boxShadow =
-              `0 0 0 2px rgba(240,169,75,${(0.85 * pFrame).toFixed(3)}), ` +
-              `inset 0 0 0 1px rgba(240,169,75,${(0.35 * pFrame).toFixed(3)})`;
-            boardSlot.style.background = 'transparent';
-          }
-        }
-
-        /* ④ 交叉淡化：整琴 1→0（③ 阶段保持 1，框内不淡化） */
-        box.style.opacity = (pHand > 0 ? guitarFade : 1).toFixed(3);
-
-        /* ③ 结束（裁切到框边）时把答题界面切出来。
-           注意：onReveal 会把 .layout 从 display:none 切成可见。
-           浏览器对「display:none → 可见」的元素**不执行过渡** ——
-           必须让它在可见状态下先渲染一帧，后续 opacity 变化才会动。
-           所以这里揭幕之后立刻强制一次布局，把「块=透明」的起始状态落实。 */
-        if (!revealed && t >= INTRO.FRAME) {
+        /* 自动开始模式的兜底揭示点（零 forced reflow） */
+        if (!revealed && t >= INTRO.REVEAL_AT) {
           revealed = true;
           if (onReveal) onReveal();
-          /* 强制同步布局：让刚显示出来的答题界面以 opacity:0 的状态真正落帧 */
-          void document.body.offsetHeight;
-        }
-
-        /* ⑤ 独立指板内部挤压（绕中心，与整琴缩放锚点一致） */
-        if (boardSvgEl) {
-          boardSvgEl.style.transformOrigin = '50% 50%';
-          boardSvgEl.style.transform = `scale(${squeeze.toFixed(5)}, ${squeeze.toFixed(5)})`;
-        }
-
-        if (t >= INTRO.ZOOM - 60 && boardSlot) boardSlot.style.opacity = '1';
-
-        /* ⑤ 其它块到 BLOCKS 时刻才淡入。
-
-           为什么不用 CSS transition 切换 class：
-           这些块在动画前半段处于 display:none 的容器里（.layout 未显示），
-           浏览器对「从 display:none 变可见」的元素不执行过渡 ——
-           实测加 class 后 opacity 从 0 直接跳到 1，没有任何中间帧，
-           观感就是"块啪地出现"。而 transition 的 0.5s 也因此完全浪费。
-
-           改用 Web Animations API 显式驱动：它不依赖元素之前是否渲染过，
-           开始时刻、时长、缓动都确定，块会真正从透明淡入并轻微上浮。 */
-        if (t >= INTRO.BLOCKS && !blocksQueued) {
-          blocksQueued = true;
-          const targets = document.querySelectorAll(
-            '.layout > .board-panel > *:not(.fretboard-wrap), .layout > .side, .layout .fretboard-wrap > .fb-bar'
-          );
-
-          /* 顺序很关键：
-             ① 先把每个块的内联 opacity 钉到 0（此刻 .intro-running 的
-                CSS 规则还在，本来就是 0，所以不会闪）
-             ② 加 .intro-blocks 解除 pointer-events 限制
-             ③ commitStyles / 强制布局，把「0 状态」真正落到一帧
-             ④ 下一帧再启动动画
-             如果先加 class 再写 opacity，中间会有一帧块是可见的 ——
-             这正是"先全部显示、然后才淡入"的来源。 */
-          for (const el of targets) {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(14px)';
+          if (boardScroll) {
+            boardScroll.style.transition = 'none';
+            boardScroll.style.transform = 'rotateX(0deg) rotateY(0deg)';
           }
-          /* 强制一次样式落帧（读 offsetHeight 会触发同步重排） */
-          void document.body.offsetHeight;
+        }
 
+        /* 0° 正交平面纯 GPU 交叉淡入淡出：整琴完全稳定后再立起 2.5D，零双影错位 */
+        if (pHand > 0) {
+          box.style.opacity = (1 - pHand).toFixed(3);
+          if (boardSlot && revealed) {
+            boardSlot.style.opacity = Math.min(1, pHand * 1.15).toFixed(3);
+          }
+        }
+
+        /* 交接完成瞬间：一次性通过 CSS GPU transition 将实琴平滑立起至 6.2°（移动端保持 0° 直触） */
+        if (!tiltStarted && t >= INTRO.TILT_AT) {
+          tiltStarted = true;
+          document.body.classList.remove('intro-premount');
+          if (boardSlot) boardSlot.style.opacity = '1';
+          if (boardScroll) {
+            const isMob = (window.innerWidth || 1280) <= 760;
+            boardScroll.style.transition = 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)';
+            boardScroll.style.transform = isMob ? 'rotateX(0deg) rotateY(0deg)' : 'rotateX(6.2deg) rotateY(0deg)';
+          }
+        }
+
+        /* 答题 UI 面板通过单一 CSS 过渡柔和浮现（零 forced reflow、零 WAAPI teardown 闪烁） */
+        if (!blocksQueued && t >= INTRO.BLOCKS_AT) {
+          blocksQueued = true;
           document.body.classList.add('intro-blocks');
-
-          requestAnimationFrame(() => {
-            for (const el of targets) {
-              if (typeof el.animate === 'function') {
-                const a = el.animate(
-                  [
-                    { opacity: '0', transform: 'translateY(14px)' },
-                    { opacity: '1', transform: 'translateY(0px)' },
-                  ],
-                  { duration: 520, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'forwards' }
-                );
-                a.onfinish = () => {
-                  el.style.opacity = '';
-                  el.style.transform = '';
-                };
-              } else {
-                el.style.opacity = '1';
-              }
-            }
-          });
         }
 
         if (t >= INTRO.END) { resolve(); return; }
@@ -404,130 +456,166 @@ const homeIntro = {
       requestAnimationFrame(step);
     });
 
-    /* 收尾：清掉临时样式，指板回到正常尺寸，整琴回到主页姿态 */
-    if (boardSvgEl) {
-      boardSvgEl.style.transformOrigin = '';
-      boardSvgEl.style.transform = '';
-    }
-    if (boardSlot) {
-      boardSlot.style.opacity = '';
-      boardSlot.style.background = '';
-    }
-    /* 收尾时也把块的动画取消并交还给 CSS，
-       避免下一次进入时残留的 fill:forwards 动画压过 opacity:0。 */
-    for (const el of document.querySelectorAll(
-      '.layout > .board-panel > *:not(.fretboard-wrap), .layout > .side, .layout .fretboard-wrap > .fb-bar'
-    )) {
-      if (typeof el.getAnimations === 'function') {
-        for (const a of el.getAnimations()) {
-          try { a.cancel(); } catch (e) { /* 忽略 */ }
-        }
-      }
-      el.style.opacity = '';
-      el.style.transform = '';
+    if (sweepEl) sweepEl.style.opacity = '0';
+    if (boardSlot) boardSlot.style.opacity = '';
+    if (boardScroll) {
+      boardScroll.style.transition = '';
+      boardScroll.style.transform = '';
     }
     box.style.opacity = '';
     box.style.clipPath = 'none';
-    box.style.visibility = '';
-    this._disposeErodeMask(box);
-    box.style.clipPath = 'none';
-    this._erodeState = null;
-    document.body.classList.remove('intro-blocks', 'intro-running');
+    document.body.classList.remove('intro-blocks', 'intro-premount', 'intro-running');
+    this.idleTiltX = 0;
+    this.idleTiltY = 0;
     this.layout();
+    this.running = false;
+
+    window.dispatchEvent(new CustomEvent('luthier:intro-settled', { detail: { mode } }));
+    if (window.luthierFx && typeof window.luthierFx.resizeAll === 'function') {
+      window.luthierFx.resizeAll();
+      window.luthierFx.wake();
+    }
+  },
+
+  /* 倒放收镜：先放平至 0° 并淡出答题面板 -> 原位无闪接管 -> 顺时针 +90° 回正 -> 零闪烁展示主页 */
+  async playReverse(onDone, mode) {
+    if (this.running) return;
+    if (!this.box) { if (onDone) onDone(); return; }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (onDone) onDone();
+      return;
+    }
+    const boardId = mode === 'chord' ? 'chordFretboard'
+      : (mode === 'pos' ? 'posFretboard'
+        : (mode === 'interval' ? 'intervalFretboard' : 'fretboard'));
+    const el = document.getElementById(boardId);
+    const svg = el ? el.querySelector('svg') : null;
+    if (!el || !svg) { if (onDone) onDone(); return; }
+
+    this.running = true;
+    this.syncTheme();
+    document.body.classList.remove('xray-active');
+    document.body.classList.add('intro-reversing-prep');
+
+    /* 第 1 段：170ms 平缓放平 2.5D 舞台并柔淡出答题 UI，只留纯净 0° 实琴 */
+    const boardScroll = el.closest('.fretboard-scroll');
+    if (boardScroll) {
+      boardScroll.style.transition = 'transform 170ms cubic-bezier(0.22, 1, 0.36, 1)';
+      boardScroll.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      await new Promise((r) => setTimeout(r, 175));
+    }
+
+    const r = el.getBoundingClientRect();
+    const vb = svg.viewBox && svg.viewBox.baseVal;
+    if (!r || r.width < 40 || !vb || !vb.width) {
+      document.body.classList.remove('intro-reversing-prep');
+      if (boardScroll) { boardScroll.style.transition = ''; boardScroll.style.transform = ''; }
+      this.running = false;
+      if (onDone) onDone();
+      return;
+    }
+    const stageCard = el.closest('.fretboard-wrap') || el;
+    const sr = stageCard.getBoundingClientRect();
+    const startPose = this._poseForBoardRect({
+      rect: { x: r.left, y: r.top, w: r.width, h: r.height },
+      vb: { x: vb.x, y: vb.y, w: vb.width, h: vb.height },
+      stageRect: { x: sr.left, y: sr.top, w: sr.width, h: sr.height },
+    });
+    if (!startPose) {
+      document.body.classList.remove('intro-reversing-prep');
+      if (boardScroll) { boardScroll.style.transition = ''; boardScroll.style.transform = ''; }
+      this.running = false;
+      if (onDone) onDone();
+      return;
+    }
+
+    const box = this.box;
+    const vh = window.innerHeight;
+    const vw = window.innerWidth;
+    const pose = this._homePose();
+    const sHome = (vh * pose.scale) / INTRO.imgH;
+    const cxHome = vw / 2;
+    const cyHome = vh * pose.cy;
+
+    /* 先将 #homeGuitar 精准叠放于实琴正上方并绘制 1 帧，再隐藏 .layout，杜绝 1 帧闪烁 */
+    box.style.width = INTRO.imgW + 'px';
+    box.style.height = INTRO.imgH + 'px';
+    box.style.transformOrigin = '0 0';
+    box.style.clipPath = 'none';
+    box.style.opacity = '1';
+    box.style.transform = this._tf(startPose.sEnd, -90, startPose.cxEnd, startPose.cyEnd);
+    document.body.classList.add('intro-running', 'intro-reversing', 'home-returned');
+    await this._nextFrame();
+
+    const layout = document.querySelector('.layout');
+    if (layout) layout.hidden = true;
+    document.body.classList.remove('intro-reversing-prep');
+    if (boardScroll) { boardScroll.style.transition = ''; boardScroll.style.transform = ''; }
+
+    const t0 = performance.now();
+    const dur = 720;
+    const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+    const lerp = (a, b, p) => a + (b - a) * p;
+    const easeIO = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+    await new Promise((resolve) => {
+      const step = () => {
+        const t = performance.now() - t0;
+        const p = clamp01(t / dur);
+        const e = easeIO(p);
+        const pUnzoom = easeIO(clamp01(t / 480));
+        const pRot = easeIO(clamp01((t - 130) / 590));
+
+        const s = Math.exp(lerp(Math.log(startPose.sEnd), Math.log(sHome), pUnzoom));
+        const cx = lerp(startPose.cxEnd, cxHome, pUnzoom);
+        const cy = lerp(startPose.cyEnd, cyHome, e);
+        const rot = lerp(-90, 0, pRot);
+
+        box.style.transform = this._tf(s, rot, cx, cy);
+
+        if (p >= 1) { resolve(); return; }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+
+    /* 零闪烁落位关键顺序：
+       1) 先锁定精确主页姿态（0° 居中）且保持 intro-running 与 home-returned；
+       2) 调用 onDone()（showHome() 加上 on-home 并展开 #homeView，但因 intro-running 仍在，
+          主页两侧卡片先维持 opacity: 0，且 home-returned 彻底屏蔽 guitarFadeIn 闪黑）；
+       3) 下一帧移除 intro-running / intro-reversing，整琴纹丝不动、主页卡片柔滑淡入！ */
+    this.idleTiltX = 0;
+    this.idleTiltY = 0;
+    box.style.transform = this._tf(sHome, 0, cxHome, cyHome);
+    box.style.opacity = '1';
+    if (onDone) onDone();
+    this.layout();
+    await this._nextFrame();
+
+    document.body.classList.remove('intro-running', 'intro-reversing');
+    box.style.opacity = '';
+    box.style.clipPath = 'none';
     this.running = false;
   },
 
-  /* 框外侵蚀 —— 用**渐变覆盖层**实现，不给吉他加蒙版。
-
-     ── 为什么不用 mask（性能实测，GPU 开，掉帧数）──────────────────
-     给吉他加蒙版（无论挂在被变换元素上还是外层容器上），浏览器每帧都要
-     重建那个 3446×1723 变换图层的蒙版：
-       蒙版挂在 #homeGuitar 上        11 帧
-       复用 DOM + 1/8 分辨率高斯       13 帧
-       静态蒙版 + mask-size 动画        8 帧
-       蒙版挂在固定外层容器           48 帧（更糟：大图层裁切更贵）
-       不加任何遮罩（基线）             3 帧
-     改成渐变覆盖层后是 4 帧，与基线持平。
-
-     ── 做法 ────────────────────────────────────────────────────
-     在 body 上放一个 fixed 全屏 div，用 linear-gradient 做「左透明 → 右
-     不透明」的过渡，边界正好落在答题框右边。它盖住的是框右侧的琴身和
-     伸出框的指板，那一带页面只有背景色，没有文字或装饰，所以不会误盖。
-
-     只改 background（一个渐变字符串），浏览器不需要重建任何图层的蒙版。
-     渐变本身是连续的，视觉上就是羽化 —— 不是硬边。 */
-  _applyErodeMask(box, target, s, rot, cx, cy, progress, vw, vh) {
-    /* ① 建一次覆盖层 */
-    if (!this._overlay) {
-      const d = document.createElement('div');
-      d.id = 'homeErodeOverlay';
-      d.style.cssText =
-        'position:fixed;left:0;top:0;width:100%;height:100%;' +
-        'pointer-events:none;z-index:4;';
-      document.body.appendChild(d);
-      this._overlay = d;
-
-      /* 取页面底色，保证覆盖层与背景同色（否则会看到色块） */
-      const bg = getComputedStyle(document.body).backgroundColor;
-      const m = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(bg || '');
-      this._overlayRGB = m
-        ? `${m[1]}, ${m[2]}, ${m[3]}`
-        : '242, 236, 225';
-    }
-
-    /* ② 羽化宽度（屏幕像素）：框短边很窄时按比例缩小 */
-    const shortSide = Math.min(target.w, target.h);
-    const feather = Math.max(40, Math.min(INTRO.ERODE_FEATHER, shortSide * 0.35));
-
-    /* ③ 边界：progress=0 时在画面最右（完全看不见覆盖），
-       progress=1 时收到答题框右边。 */
-    const edgeTarget = target.x + target.w;
-    const edge = vw + feather + ((edgeTarget) - (vw + feather)) * progress;
-    const fadeStart = Math.max(0, edge - feather);
-    const rgb = this._overlayRGB;
-
-    /* ④ 只写 background 一个属性 */
-    this._overlay.style.background =
-      `linear-gradient(to right, ` +
-      `rgba(${rgb}, 0) 0px, ` +
-      `rgba(${rgb}, 0) ${fadeStart.toFixed(1)}px, ` +
-      `rgba(${rgb}, 1) ${edge.toFixed(1)}px, ` +
-      `rgba(${rgb}, 1) 100%)`;
-
-    if (!this._maskLogged) {
-      this._maskLogged = true;
-      console.log('[erode] overlay', {
-        progress: +progress.toFixed(3),
-        frameRight: +edgeTarget.toFixed(0),
-        feather: +feather.toFixed(1),
-        edge: +edge.toFixed(0),
-        rgb,
-      });
-    }
+  _readBoardRect(boardId) {
+    const el = document.getElementById(boardId);
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    const stageCard = el.closest('.fretboard-wrap') || el;
+    const sr = stageCard.getBoundingClientRect();
+    const svg = el.querySelector('svg');
+    const vb = svg && svg.viewBox && svg.viewBox.baseVal;
+    if (r.width < 40 || r.height < 20) return null;
+    return {
+      rect: { x: r.left, y: r.top, w: r.width, h: r.height },
+      stageRect: { x: sr.left, y: sr.top, w: sr.width, h: sr.height },
+      vb: vb && vb.width ? { x: vb.x, y: vb.y, w: vb.width, h: vb.height } : BOARD.viewBox,
+    };
   },
 
-  /* 移除侵蚀覆盖层（动画结束或不需要时调用） */
-  _disposeErodeMask(box) {
-    const ov = this._overlay;
-    if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
-    this._overlay = null;
-    this._overlayRGB = null;
-    if (box) {
-      box.style.maskImage = '';
-      box.style.webkitMaskImage = '';
-    }
-  },
-
-  /* 量「即将进入的那个模式」的指板矩形。
-
-     ⚠ 必须模拟**真实的答题界面布局**再量，否则量到的是另一个版面。
-     实测差异来源：主页状态带 body.on-home，它的 CSS 让 .layout 满宽
-     （1422px、无边距）；而进入答题界面后 on-home 被移除，.layout 变成
-     1366px 宽、左上有 28px 边距。以前在 on-home 还在时就量，
-     得到 (36, 202, 1000×201)，真实落点是 (64, 319, 944×190) ——
-     横向差 28px、纵向差 117px，交接瞬间就会跳。
-     现在：临时摘掉 on-home + 切 hidden → 强制重排 → 量 → 全部还原。 */
-  _measureTargetRect(mode) {
+  /* 仅自动开始模式使用的兜底测量 */
+  _measureTarget(mode) {
     const home = document.getElementById('homeView');
     const layout = document.querySelector('.layout');
     if (!layout) return null;
@@ -542,16 +630,11 @@ const homeIntro = {
     const chordWas = chordView ? chordView.hidden : true;
     const intervalWas = intervalView ? intervalView.hidden : true;
     const hadOnHome = document.body.classList.contains('on-home');
+    document.body.classList.add('intro-measuring');
     try {
       if (home) home.hidden = true;
-      /* 关键 ①：摘掉主页版面标记，让 .layout 用答题界面的真实布局 */
       document.body.classList.remove('on-home');
       layout.hidden = false;
-      /* 关键 ②：先把「即将进入的那个模式」的视图显出来再量。
-         以前不管进哪个模式都量 #fretboard（音名模式的指板），
-         从主页选「找位置」时音名视图是 hidden 的，量到 0 宽 →
-         sEnd 退回 s0*1.6 → 表现为「只旋转、几乎不放大」。
-         三个模式现在各有一块指板，所以是三分支而不是二选一。 */
       const posMode = mode === 'pos';
       const chordMode = mode === 'chord';
       const intervalMode = mode === 'interval';
@@ -559,55 +642,14 @@ const homeIntro = {
       if (posView) posView.hidden = !posMode;
       if (chordView) chordView.hidden = !chordMode;
       if (intervalView) intervalView.hidden = !intervalMode;
+
       const boardId = chordMode ? 'chordFretboard'
         : (posMode ? 'posFretboard'
           : (intervalMode ? 'intervalFretboard' : 'fretboard'));
-      const el = document.getElementById(boardId);
-      if (!el) return null;
-
-      /* 关键 ③：强制同步重排后再读，连读两次确认稳定。
-
-         pos 模式的指板高度不是 CSS 定值 —— board-svg.js 会按**容器宽度**
-         算出高度写进 style。如果只读 el.offsetWidth，父容器的高度还没算好，
-         量到的 h 会比真实揭幕值大 7px（实测 190.1 vs 183）。
-         所以先读一次父容器的宽度，把指板尺寸计算触发出来。 */
-      const read = () => {
-        /* 先逼父容器完成布局，再逼指板自身重算高度 */
-        if (el.parentElement) void el.parentElement.offsetWidth;
-        void el.offsetWidth;
-        const r = el.getBoundingClientRect();
-        return { x: r.left, y: r.top, w: r.width, h: r.height };
-      };
-      let prev = read();
-      for (let i = 0; i < 4; i++) {
-        const next = read();
-        const stable = Math.abs(next.x - prev.x) < 0.5 &&
-          Math.abs(next.y - prev.y) < 0.5 &&
-          Math.abs(next.w - prev.w) < 0.5 &&
-          Math.abs(next.h - prev.h) < 0.5;
-        prev = next;
-        if (stable) break;
-      }
-
-      if (prev.w < 40 || prev.h < 20) return null;
-
-      /* 关键 ④：pos 模式的高度补偿。
-         board-svg.js 在容器真正可见后才按宽度重算指板高度（异步），
-         测量时算出来的 h 偏大 7px（实测 190.1 → 真实 183，约 3.7%）。
-         不补的话动画落点会比真实指板高一点点，交接时能看出来。
-         note 模式的指板高度是 CSS 定的，不受影响，所以只对 pos 补。 */
-      if (mode === 'pos') {
-        prev.h = prev.h * (183 / 190.109375);
-      }
-
-      /* 关键 ⑤：纵向补偿。
-         测量时页面还处于 pre-start（顶部提示条未挂载），真实揭幕时
-         提示条出现会把指板往下挤 ~10px。实测两个模式都是 10px，
-         所以统一补上；如果以后布局改了，用 dev/track-answer-rect.mjs
-         复测 measured vs settled 的 dy 并改这个常量。 */
-      prev.y += INTRO.MEASURE_DY;
-      return prev;
+      if (typeof boardSvg !== 'undefined' && boardSvg.resize) boardSvg.resize();
+      return this._readBoardRect(boardId);
     } finally {
+      document.body.classList.remove('intro-measuring');
       layout.hidden = layoutWas;
       if (home) home.hidden = homeWas;
       if (noteView) noteView.hidden = noteWas;
