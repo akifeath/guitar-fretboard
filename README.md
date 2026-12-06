@@ -93,6 +93,9 @@ luthier.js              主题切换、导航、抽屉、透视与 HUD 控制
 luthier-fx.js           Canvas 星点连线与弦颤动效
 luthier-shatter.js      控件增强与矢量图标装配
 assets/guitar/          指板与整琴源 SVG
+assets/favicon.png      木吉他标签页图标（64×64）
+assets/apple-touch-icon.png  主屏幕应用图标（180×180）
+favicon.ico             多分辨率站点图标
 samples/acoustic/       35 个木吉他单音采样
 screenshots/            文档截图与动图
 .nojekyll               让 GitHub Pages 原样发布，跳过 Jekyll
