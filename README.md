@@ -4,7 +4,7 @@
 
 在线地址：<https://akifeath.github.io/guitar-fretboard/>
 
-![主页（暗夜舞台）](screenshots/home-night.jpg)
+![主页入场与指板切换](screenshots/demo-intro.gif)
 
 ## 四个练习模式
 
@@ -15,10 +15,12 @@
 | **和弦** | 收录 8,437 条真人可按指法。支持「按名摆指」（拖动选弦位、右键或触屏「横按模式」画横按）和「看指辨名」 |
 | **音程** | 分「两点辨音程」和「起点寻目标」，可设上下行方向、跨八度匹配与启用音程范围 |
 
-![音名模式](screenshots/mode-note.jpg)
+![和弦摆指、错音碎裂与自动复现](screenshots/demo-chord.gif)
 
 <details>
-<summary>查看找位置、和弦、音程模式截图</summary>
+<summary>查看各模式静态高清截图</summary>
+
+![音名模式](screenshots/mode-note.jpg)
 
 ![找位置模式](screenshots/mode-pos.jpg)
 
@@ -36,9 +38,20 @@
 - **真实采样与音孔交互**：内置 35 个木吉他单音采样（E2–D5），支持出题自动发声、和弦上下扫弦试听；推入全琴视野看到音孔时，点击音孔可直接重听当前题目。
 - **本地记录与迁移**：四个模式的练习记录、卡片熟练度、限时、音量和筛选条件相互独立，保存在浏览器的 `localStorage` 中。换设备或换域名时，可在「设置 → 数据与重置」中导出或导入 JSON 备份。
 
+![双主题切换（暗夜舞台 / 暖纸工坊）](screenshots/demo-theme.gif)
+
+![全琴镜头切换与 X-Ray 掌握度透视](screenshots/demo-xray.gif)
+
+<details>
+<summary>查看主页与透视高清截图</summary>
+
+![主页（暗夜舞台）](screenshots/home-night.jpg)
+
 ![暖纸工坊主题](screenshots/home-warm.jpg)
 
 ![全指板掌握度透视](screenshots/xray-mode.jpg)
+
+</details>
 
 ## 快捷键
 
@@ -81,7 +94,7 @@ luthier-fx.js           Canvas 星点连线与弦颤动效
 luthier-shatter.js      控件增强与矢量图标装配
 assets/guitar/          指板与整琴源 SVG
 samples/acoustic/       35 个木吉他单音采样
-screenshots/            文档截图
+screenshots/            文档截图与动图
 .nojekyll               让 GitHub Pages 原样发布，跳过 Jekyll
 ```
 
