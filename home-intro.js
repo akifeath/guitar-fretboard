@@ -80,7 +80,7 @@ const homeIntro = {
     const defIds = [
       'bodyWood', 'spruceGrain', 'bodySheen', 'rosewoodBoard', 'rosewoodGrain',
       'metalFret', 'boneNut', 'pearlInlay', 'soundholeDeep', 'tortoiseGuard',
-      'ebonyBridge', 'chromeTuner',
+      'ebonyBridge', 'chromeTuner', 'strapChrome', 'strapStem', 'strapFelt', 'strapShadow',
     ];
     defIds.forEach((did) => {
       inner = inner

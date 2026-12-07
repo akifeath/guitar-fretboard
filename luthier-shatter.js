@@ -1140,6 +1140,12 @@
     bindDynamicObservers();
     bindGlobalPointerFX();
 
+    document.querySelectorAll('.sg-btn').forEach(syncRimPath);
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.sg-btn').forEach(syncRimPath);
+      if (typeof window.__revealAppFromBoot === 'function') window.__revealAppFromBoot();
+    });
+
     setTimeout(() => {
       decorateAllStaticButtons();
       document.querySelectorAll('.sg-btn').forEach(syncRimPath);
@@ -1147,8 +1153,8 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(boot, 90));
+    document.addEventListener('DOMContentLoaded', boot);
   } else {
-    setTimeout(boot, 90);
+    boot();
   }
 })();

@@ -12,8 +12,62 @@
 <link rel="stylesheet" href="style.css" />
 <link rel="stylesheet" href="luthier.css" />
 <link rel="stylesheet" href="luthier-shatter.css" />
+<style id="bootCloakStyle">
+  html.app-booting,
+  html.app-booting body {
+    background: #0B080E !important;
+    overflow: hidden !important;
+  }
+  html.app-booting.boot-warm,
+  html.app-booting.boot-warm body {
+    background: #EDE2D0 !important;
+  }
+  html.app-booting .app,
+  html.app-booting .home-guitar,
+  html.app-booting .stage-spotlight,
+  html.app-booting .stage-grain,
+  html.app-booting .guitar-aura {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: none !important;
+  }
+  html.app-ready .app,
+  html.app-ready .home-guitar {
+    transition: opacity 0.22s ease;
+  }
+</style>
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.add('app-booting');
+  try {
+    if (localStorage.getItem('luthier25d-theme') === 'warm') d.classList.add('boot-warm');
+  } catch (e) {}
+  window.__revealAppFromBoot = function () {
+    if (!d.classList.contains('app-booting')) return;
+    if (window.__bootCloakTimer) { clearTimeout(window.__bootCloakTimer); window.__bootCloakTimer = 0; }
+    d.classList.add('app-ready');
+    d.classList.remove('app-booting', 'boot-warm');
+    setTimeout(function () { d.classList.remove('app-ready'); }, 320);
+  };
+  window.addEventListener('load', window.__revealAppFromBoot);
+  window.__bootCloakTimer = setTimeout(window.__revealAppFromBoot, 6000);
+})();
+</script>
 </head>
 <body>
+<script>
+(function () {
+  var b = document.body;
+  var t = 'night';
+  try {
+    var s = localStorage.getItem('luthier25d-theme');
+    if (s === 'warm' || s === 'night') t = s;
+  } catch (e) {}
+  if (t === 'night') b.classList.add('theme-night');
+  b.classList.add('on-home');
+})();
+</script>
 <!-- 2.5D 舞台聚光灯、尾段倒计时暗角、吉他暖光晕与转场星芒光扫（全 GPU 合成零重绘） -->
 <div class="stage-spotlight" id="stageSpotlight" aria-hidden="true"></div>
 <div class="stage-vignette" id="stageVignette" aria-hidden="true"></div>

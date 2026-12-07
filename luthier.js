@@ -2592,8 +2592,8 @@ html.theme-vt-dawn::view-transition-new(root) {
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(start, 60));
+    document.addEventListener('DOMContentLoaded', start);
   } else {
-    setTimeout(start, 60);
+    start();
   }
 })();
