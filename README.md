@@ -42,6 +42,17 @@
 
 ![全琴镜头切换与 X-Ray 掌握度透视](screenshots/demo-xray.gif)
 
+## 移动端页面
+
+针对 `760px` 以下竖屏单独重做了移动端布局：主页改为木吉他居中、四模式入口环绕排布；练习页精简了顶栏与计秒信息，切到「全琴」视角时会自动将当前题目品位居入 1:1 全景视野，并可通过指板下方的迷你把位标尺左右拖曳查看 0–21 品。
+
+<p align="center">
+  <img src="screenshots/mobile-home.jpg" width="200" alt="移动端主页" />
+  <img src="screenshots/mobile-note.jpg" width="200" alt="移动端音名模式" />
+  <img src="screenshots/mobile-fullcam.jpg" width="200" alt="移动端全琴追焦与把位标尺" />
+  <img src="screenshots/mobile-chord.jpg" width="200" alt="移动端和弦模式" />
+</p>
+
 <details>
 <summary>查看主页与透视高清截图</summary>
 
@@ -92,6 +103,9 @@ home-intro.js           主页与转场动画
 luthier.js              主题切换、导航、抽屉、透视与 HUD 控制
 luthier-fx.js           Canvas 星点连线与弦颤动效
 luthier-shatter.js      控件增强与矢量图标装配
+mobile.css              移动端（≤ 760px）专属样式
+mobile-home.js          移动端主页星空与环绕卡片增强
+mobile-cam.js           移动端全琴 1:1 智能追焦与迷你标尺
 assets/guitar/          指板与整琴源 SVG
 assets/favicon.png      木吉他标签页图标（64×64）
 assets/apple-touch-icon.png  主屏幕应用图标（180×180）
@@ -106,6 +120,11 @@ screenshots/            文档截图与动图
 推荐使用较新版本的 Chrome、Edge、Safari 或 Firefox。移动端触屏可用，和弦摆指可通过操作栏的「横按模式」开关配合拖动设置大横按。
 
 ## 更新记录
+
+### 2026-12-08
+- 新增移动端（`≤ 760px`）专属 UI 与交互模块（`mobile.css`、`mobile-home.js`、`mobile-cam.js`），桌面端布局保持不变。
+- 重构移动端主页为星空背景与环绕式玻璃入口，精简了练习页的单行顶栏、抬头计秒条、选项按键排布与底部声音控制栏。
+- 新增移动端「全琴」1:1 全景镜头与题目自动追焦，指板下方提供 `0–21` 品迷你把位标尺可自由拖曳；音程跨度超出单屏时支持边缘快捷跳转及「同屏看 A–B」缩览。
 
 ### 2026-12-06
 - 界面改版为「暗夜舞台 / 暖纸工坊」双主题木吉他舞台，加入入场旋转推镜与返回倒放收镜动画。

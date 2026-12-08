@@ -1369,7 +1369,8 @@ const boardSvg = {
 
     const w = host.clientWidth || host.getBoundingClientRect().width;
     if (!w || w < 10) return;
-    const minH = isMob ? (BOARD.mobileMinH || 148) : BOARD.minH;
+    const fitOverview = isMob && !!(host.closest('.fretboard-wrap') && host.closest('.fretboard-wrap').classList.contains('mob-fit-overview'));
+    const minH = fitOverview ? 64 : (isMob ? (BOARD.mobileMinH || 148) : BOARD.minH);
     const h = Math.max(minH, Math.round(w * ratio));
     host.style.height = h + 'px';
   },
