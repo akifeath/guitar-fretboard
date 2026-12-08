@@ -407,6 +407,17 @@ canvas:focus-visible {
   touch-action: manipulation;
   cursor: pointer;
 }
+#chordFretboard {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#chordView.chord-play-a #chordFretboard {
+  touch-action: none;
+}
 
 /* 指板 SVG 铺满容器；高度由 board-svg.js 按 viewBox 等比写入。
    board.svg 的内容在 viewBox 里上下各留了一点空白，这里用负的上下留白把它收掉。 */

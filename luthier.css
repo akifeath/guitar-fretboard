@@ -181,7 +181,7 @@ body.theme-night .top-actions {
   border-radius: 999px !important;
   box-shadow: none !important;
 }
-.top-actions .btn.ghost:hover {
+.top-actions .btn.ghost:hover:not(:disabled) {
   color: #231911 !important;
   background: rgba(197, 94, 34, 0.08) !important;
 }
@@ -192,7 +192,7 @@ body.theme-night .top-actions {
   padding: 6px 14px !important;
   font-weight: 600 !important;
 }
-.top-actions .luthier-home-btn:hover {
+.top-actions .luthier-home-btn:hover:not(:disabled) {
   border-color: #C55E22 !important;
   color: #B45218 !important;
   background: #FFFDF9 !important;
@@ -209,7 +209,7 @@ body.theme-night .lnav-tab { color: #8B7D6D; }
 body.theme-night .lnav-tab:hover,
 body.theme-night .lnav-tab.active { color: #FFF8EC; }
 body.theme-night .top-actions .btn.ghost { color: #A69887 !important; }
-body.theme-night .top-actions .btn.ghost:hover { color: #FFF8EC !important; background: rgba(255,255,255,0.07) !important; }
+body.theme-night .top-actions .btn.ghost:hover:not(:disabled) { color: #FFF8EC !important; background: rgba(255,255,255,0.07) !important; }
 body.theme-night .top-actions .luthier-home-btn {
   background: rgba(38, 30, 23, 0.92) !important;
   border-color: #413529 !important;
@@ -478,7 +478,7 @@ body.on-home.theme-night .hm-track { background: #33281E; }
   padding: 6px 10px !important;
   font-size: 12.5px !important;
 }
-.home-foot .btn:hover {
+.home-foot .btn:hover:not(:disabled) {
   background: rgba(197, 94, 34, 0.08) !important;
 }
 .home-stats-link {
@@ -577,7 +577,7 @@ body.theme-night .layout > aside.side .stat-title {
   font-weight: 600;
   cursor: pointer;
 }
-.luthier-drawer-close:hover {
+.luthier-drawer-close:hover:not(:disabled) {
   background: #C55E22;
   color: #FFFDF8;
   border-color: #C55E22;
@@ -947,7 +947,7 @@ body.xray-active .fretboard-wrap > .fb-bar {
   cursor: pointer;
   transition: all 0.18s ease;
 }
-.lcam-chip:hover { color: #241A12; background: rgba(197, 94, 34, 0.08); }
+.lcam-chip:hover:not(:disabled) { color: #241A12; background: rgba(197, 94, 34, 0.08); }
 .lcam-chip.active {
   background: rgba(197, 94, 34, 0.12);
   border-color: rgba(197, 94, 34, 0.45);
@@ -1285,10 +1285,10 @@ body.theme-night .interval-actions {
   font-weight: 600 !important;
   box-shadow: 0 4px 14px rgba(180, 82, 24, 0.28) !important;
 }
-.listen-bar .btn.listen:hover,
-.pos-actions .btn.pos-listen:hover,
-.chord-actions .btn.chord-listen:hover,
-.interval-actions .btn.interval-listen:hover {
+.listen-bar .btn.listen:hover:not(:disabled),
+.pos-actions .btn.pos-listen:hover:not(:disabled),
+.chord-actions .btn.chord-listen:hover:not(:disabled),
+.interval-actions .btn.interval-listen:hover:not(:disabled) {
   filter: brightness(1.06);
 }
 
@@ -1520,7 +1520,7 @@ body.xray-active .xray-dock { display: flex; }
   font-weight: 700;
   cursor: pointer;
 }
-.btn-amber-solid:hover { filter: brightness(1.06); }
+.btn-amber-solid:hover:not(:disabled) { filter: brightness(1.06); }
 .btn-dark-ghost {
   height: 40px;
   padding: 0 16px;
@@ -1532,7 +1532,7 @@ body.xray-active .xray-dock { display: flex; }
   font-weight: 500;
   cursor: pointer;
 }
-.btn-dark-ghost:hover { border-color: #F0A347; color: #FFF8EC; }
+.btn-dark-ghost:hover:not(:disabled) { border-color: #F0A347; color: #FFF8EC; }
 
 @keyframes xrayFadeIn {
   from { opacity: 0; transform: translateY(8px); }
@@ -2338,7 +2338,7 @@ body.theme-night .modal .btn.icon {
   border-color: #413428 !important;
   background: #261E17 !important;
 }
-body.theme-night .modal .btn.icon:hover {
+body.theme-night .modal .btn.icon:hover:not(:disabled) {
   color: #FFF8EC !important;
   border-color: #6B5640 !important;
   background: #33281E !important;

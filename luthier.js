@@ -1495,6 +1495,7 @@ html.theme-vt-dawn::view-transition-new(root) {
         e.preventDefault();
         e.stopImmediatePropagation();
         if (window.homeIntro.running || themeSwitchBusy || activeThemeVT) return;
+        if (g.audio && typeof g.audio.stopChord === 'function') g.audio.stopChord();
         toggleDrawer(false);
         if (document.body.classList.contains('xray-active')) setXRayActive(false);
         window.homeIntro.playReverse(() => {

@@ -32,13 +32,67 @@
     { n: 1, midi: 64, name: 'E' },
   ];
 
-  // E2 \u2192 D5 \u6BCF\u4E2A\u534A\u97F3\u90FD\u6709\u91C7\u6837\uFF1A\u4F4E\u97F3\u533A\u7528\u539F\u58F0\uFF08\u957F\u5EF6\u97F3\uFF09\uFF0C\u9AD8\u97F3\u533A\u7528\u539F\u58F0\uFF0C\u907F\u514D\u53D8\u8C03\u9020\u6210\u7684\u673A\u68B0\u611F
+  // Meta Steel Guitar (Vel03) 125 \u4E2A\u5206\u5F26\u91C7\u6837\uFF08E2 \u2192 C6\uFF09\uFF1A\u79BB\u7EBF\u5BF9\u9F50\u54CD\u5EA6 + \u5EF6\u97F3\u88C1\u77ED\u6DE1\u51FA + 128k MP3
+  // 6 \u5F26 7 \u54C1 B2 \u539F\u5E93\u7F3A\u5931\uFF0C\u81EA\u52A8\u7531 5 \u5F26\u539F\u751F B2 \u4EE3\u507F\uFF1B1 \u5F26 21 \u54C1 C#6 \u7531 C6 \u5347 +1 \u534A\u97F3
   const SAMPLE_NOTES = [
-    'E2', 'F2', 'Fs2', 'G2', 'Gs2', 'A2', 'As2', 'B2',
-    'C3', 'Cs3', 'D3', 'Ds3', 'E3', 'F3', 'Fs3', 'G3', 'Gs3', 'A3', 'As3', 'B3',
-    'C4', 'Cs4', 'D4', 'Ds4', 'E4', 'F4', 'Fs4', 'G4', 'Gs4', 'A4', 'As4', 'B4',
-    'C5', 'Cs5', 'D5',
+    // 6 \u5F26 (E2\u2013C4\uFF0C\u7F3A 7 \u54C1 B2 \u7531 5 \u5F26\u539F\u751F s5-B2 \u4EE3\u507F)
+    's6-E2', 's6-F2', 's6-Fs2', 's6-G2', 's6-Gs2', 's6-A2', 's6-As2',
+    's6-C3', 's6-Cs3', 's6-D3', 's6-Ds3', 's6-E3', 's6-F3', 's6-Fs3',
+    's6-G3', 's6-Gs3', 's6-A3', 's6-As3', 's6-B3', 's6-C4',
+    // 5 \u5F26 (A2\u2013F4)
+    's5-A2', 's5-As2', 's5-B2', 's5-C3', 's5-Cs3', 's5-D3', 's5-Ds3',
+    's5-E3', 's5-F3', 's5-Fs3', 's5-G3', 's5-Gs3', 's5-A3', 's5-As3',
+    's5-B3', 's5-C4', 's5-Cs4', 's5-D4', 's5-Ds4', 's5-E4', 's5-F4',
+    // 4 \u5F26 (D3\u2013As4)
+    's4-D3', 's4-Ds3', 's4-E3', 's4-F3', 's4-Fs3', 's4-G3', 's4-Gs3',
+    's4-A3', 's4-As3', 's4-B3', 's4-C4', 's4-Cs4', 's4-D4', 's4-Ds4',
+    's4-E4', 's4-F4', 's4-Fs4', 's4-G4', 's4-Gs4', 's4-A4', 's4-As4',
+    // 3 \u5F26 (G3\u2013Ds5)
+    's3-G3', 's3-Gs3', 's3-A3', 's3-As3', 's3-B3', 's3-C4', 's3-Cs4',
+    's3-D4', 's3-Ds4', 's3-E4', 's3-F4', 's3-Fs4', 's3-G4', 's3-Gs4',
+    's3-A4', 's3-As4', 's3-B4', 's3-C5', 's3-Cs5', 's3-D5', 's3-Ds5',
+    // 2 \u5F26 (B3\u2013G5)
+    's2-B3', 's2-C4', 's2-Cs4', 's2-D4', 's2-Ds4', 's2-E4', 's2-F4',
+    's2-Fs4', 's2-G4', 's2-Gs4', 's2-A4', 's2-As4', 's2-B4', 's2-C5',
+    's2-Cs5', 's2-D5', 's2-Ds5', 's2-E5', 's2-F5', 's2-Fs5', 's2-G5',
+    // 1 \u5F26 (E4\u2013C6)
+    's1-E4', 's1-F4', 's1-Fs4', 's1-G4', 's1-Gs4', 's1-A4', 's1-As4',
+    's1-B4', 's1-C5', 's1-Cs5', 's1-D5', 's1-Ds5', 's1-E5', 's1-F5',
+    's1-Fs5', 's1-G5', 's1-Gs5', 's1-A5', 's1-As5', 's1-B5', 's1-C6',
   ];
+  // \u9636\u6BB5 1 \u9AA8\u67B6\u97F3\uFF1A\u5747\u5300\u5206\u5E03\u4E8E E2\u2013C6\uFF086 \u5F26\u5168\u8986\u76D6\uFF0C\u5171 12 \u4E2A\u951A\u70B9\uFF0C\u9996\u79D2\u5185\u52A0\u8F7D\u5B8C\u5373\u53EF\u96F6\u5EF6\u8FDF\u515C\u5E95\u5168\u6307\u677F\uFF09
+  const SKELETON_SAMPLES = [
+    's6-E2', 's6-Gs2', 's5-C3', 's4-E3', 's3-Gs3', 's2-C4',
+    's1-E4', 's1-G4', 's1-B4', 's1-Ds5', 's1-G5', 's1-C6',
+  ];
+  const SAMPLE_STR_MAP = { LowE: 6, A: 5, D: 4, G: 3, B: 2, HighE: 1 };
+  const SAMPLE_STR_KEY = { 6: 'LowE', 5: 'A', 4: 'D', 3: 'G', 2: 'B', 1: 'HighE' };
+  const SAMPLE_OPEN_MIDI = { 6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64 };
+  const SAMPLE_META_CACHE = new Map();
+  function sampleMetaOf(name) {
+    if (SAMPLE_META_CACHE.has(name)) return SAMPLE_META_CACHE.get(name);
+    let strKey = '';
+    let s = 0;
+    let note = String(name || '');
+    const shortM = /^s([1-6])-([A-G]s?\d)$/.exec(note);
+    if (shortM) {
+      s = Number(shortM[1]);
+      strKey = SAMPLE_STR_KEY[s] || '';
+      note = shortM[2];
+    } else {
+      const full = /^INSGuitarSteel_String([^_]+)_Vel03_([A-G]s?\d)_01$/.exec(note);
+      if (full) {
+        strKey = full[1];
+        s = SAMPLE_STR_MAP[strKey] || 0;
+        note = full[2];
+      }
+    }
+    const m = /^([A-G])(s?)(\d)$/.exec(note);
+    const midi = m ? ({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] === 's' ? 1 : 0) + (Number(m[3]) + 1) * 12) : 0;
+    const meta = { name: String(name || ''), strKey: strKey, s: s, note: note, midi: midi, fret: s ? (midi - SAMPLE_OPEN_MIDI[s]) : 0 };
+    SAMPLE_META_CACHE.set(name, meta);
+    return meta;
+  }
   const SAMPLE_BASE = 'samples/acoustic/';
   // \u53D8\u8C03\u6821\u6B63\uFF08\u97F3\u5206/\u534A\u97F3\uFF09\uFF1A\u5347\u8C03\u4F1A\u628A\u91C7\u6837\u97F3\u51C6\u62C9\u4F4E\uFF0C\u8FD9\u91CC\u505A\u8865\u507F\uFF0C\u4FDD\u8BC1\u9AD8\u628A\u4F4D\u97F3\u9AD8\u51C6\u786E
   const RATE_CORRECTION_CENTS_PER_SEMI = 1.4;
@@ -228,7 +282,7 @@
   function sizeFor(mode) {
     const m = mode || store.settings.mode;
     const raw = m === 'pos' ? store.settings.posSize : store.settings.size;
-    return clamp(Number(raw) || 10, 5, 30);
+    return clamp(Number(raw) || 10, 1, 30);
   }
   function noveltyFor(mode) {
     const m = mode || store.settings.mode;
@@ -1713,12 +1767,96 @@
     lastMidi: 64,
     fallbackEl: null,
 
-    // \u91C7\u6837\u540D "Cs3" \u2192 midi
+    // \u91C7\u6837\u540D \u2192 midi / \u5F26\u53F7 / URL
     sampleMidi(name) {
-      const m = name.match(/^([A-G])(s?)(\d)$/);
-      if (!m) return 0;
-      const base = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]];
-      return base + (m[2] === 's' ? 1 : 0) + (Number(m[3]) + 1) * 12;
+      return sampleMetaOf(name).midi;
+    },
+
+    sampleString(name) {
+      return sampleMetaOf(name).s;
+    },
+
+    sampleUrl(name) {
+      if (typeof SAMPLE_DATA !== 'undefined' && SAMPLE_DATA) {
+        if (SAMPLE_DATA[name]) return SAMPLE_DATA[name];
+        const m = sampleMetaOf(name);
+        if (m.note && SAMPLE_DATA[m.note]) return SAMPLE_DATA[m.note];
+      }
+      return SAMPLE_BASE + name + '.mp3';
+    },
+
+    inflight: new Map(),
+
+    loadSample(name) {
+      if (!this.ctx) return Promise.resolve(false);
+      if (this.buffers.has(name)) return Promise.resolve(true);
+      if (this.inflight.has(name)) return this.inflight.get(name);
+      const url = this.sampleUrl(name);
+      const p = fetch(url)
+        .then((res) => {
+          if (!res.ok) throw new Error(name + '.mp3 HTTP ' + res.status);
+          return res.arrayBuffer();
+        })
+        .then((arr) => this.ctx.decodeAudioData(arr))
+        .then((buf) => {
+          this.buffers.set(name, buf);
+          this.inflight.delete(name);
+          if (!this.ready) this.ready = true;
+          updateSoundStatus();
+          return true;
+        })
+        .catch((e) => {
+          this.inflight.delete(name);
+          this.lastError = (e && e.message ? e.message : String(e));
+          this.failed.push(name);
+          return false;
+        });
+      this.inflight.set(name, p);
+      return p;
+    },
+
+    async loadBatch(names, concurrency) {
+      const queue = names.slice();
+      const workers = Array.from({ length: Math.max(1, concurrency || 4) }, async () => {
+        while (queue.length) {
+          const name = queue.shift();
+          await this.loadSample(name);
+        }
+      });
+      await Promise.all(workers);
+    },
+
+    /* \u6309\u97F3\u9AD8\u4E0E\u5F26\u4F4D\u6311\u9009\u6700\u5339\u914D\u7684\u91C7\u6837\u540D\uFF08\u4E0D\u8981\u6C42\u5DF2\u52A0\u8F7D\uFF09 */
+    bestSampleNameFor(midi, stringNumber) {
+      let best = null;
+      let bestScore = Infinity;
+      const hasStr = typeof stringNumber === 'number' && stringNumber >= 1 && stringNumber <= 6;
+      for (const name of SAMPLE_NOTES) {
+        const meta = sampleMetaOf(name);
+        const dist = Math.abs(meta.midi - midi);
+        let tie = 0;
+        if (hasStr) {
+          tie = meta.s ? Math.abs(meta.s - stringNumber) : 99;
+        } else {
+          if (midi >= 64) tie = meta.s === 1 ? 0 : (10 + Math.abs(meta.fret));
+          else tie = (meta.fret >= 0 && meta.fret <= 4) ? meta.s : (20 + Math.abs(meta.fret));
+        }
+        const score = dist * 1000 + tie;
+        if (score < bestScore) { bestScore = score; best = name; }
+      }
+      return best;
+    },
+
+    /* \u9636\u6BB5 2 \u9898\u5E93\u5077\u8DD1\u9884\u52A0\u8F7D\uFF1A\u628A\u5373\u5C06\u53D1\u58F0\u7684 1\u20136 \u4E2A\u97F3\u63D2\u961F\u63D0\u524D\u89E3\u7801 */
+    prefetch(targets) {
+      if (!this.ctx || this.useFallback || this.loadMode === 'element') return;
+      const list = Array.isArray(targets) ? targets : [targets];
+      list.forEach((item) => {
+        if (!item || typeof item.midi !== 'number' || !isFinite(item.midi)) return;
+        const s = typeof item.s === 'number' ? item.s : (typeof item.stringNumber === 'number' ? item.stringNumber : null);
+        const name = this.bestSampleNameFor(item.midi, s);
+        if (name && !this.buffers.has(name)) this.loadSample(name);
+      });
     },
 
     init() {
@@ -1792,88 +1930,78 @@
         this.harmonic.gain.value = 0.12;
         this.harmonic.connect(this.master);
 
-        // \u5148\u52A0\u8F7D\u6700\u5E38\u7528\u7684\u4E2D\u97F3\u533A\uFF0C\u8BA9\u7B2C\u4E00\u58F0\u5C3D\u5FEB\u80FD\u54CD\uFF1B\u5176\u4F59\u653E\u5728\u540E\u53F0\u52A0\u8F7D
-        // \u6CE8\u610F\uFF1Adata:/blob: \u662F\u5DF2\u7ECF\u5185\u5D4C\u7684\u91C7\u6837\uFF0C\u4E0D\u9700\u8981\u518D\u4E0B\u8F7D
-        const load = (name) => new Promise((resolve) => {
-          const midi = this.sampleMidi(name);
-          if (this.buffers.has(midi)) { resolve(true); return; }
-          const url = (typeof SAMPLE_DATA !== 'undefined' && SAMPLE_DATA && SAMPLE_DATA[name])
-            ? SAMPLE_DATA[name]
-            : SAMPLE_BASE + name + '.mp3';
-          fetch(url)
-            .then((res) => {
-              if (!res.ok) throw new Error(name + '.mp3 HTTP ' + res.status);
-              return res.arrayBuffer();
-            })
-            .then((arr) => this.ctx.decodeAudioData(arr))
-            .then((buf) => {
-              this.buffers.set(midi, buf);
-              if (!this.ready) { this.ready = true; updateSoundStatus(); }
-              resolve(true);
-            })
-            .catch((e) => {
-              // \u8BB0\u4E0B\u662F\u4E0B\u8F7D\u5931\u8D25\u8FD8\u662F\u89E3\u7801\u5931\u8D25\uFF0C\u72B6\u6001\u680F\u91CC\u7ED9\u7528\u6237\u660E\u786E\u63D0\u793A
-              this.lastError = (e && e.message ? e.message : String(e));
-              this.failed.push(name);
-              resolve(false);
-            });
-        });
-        const midiOfSample = (n) => this.sampleMidi(n);
-        // \u5DF2\u5185\u5D4C\u7684\u91C7\u6837\u4F18\u5148\u52A0\u8F7D\uFF0C\u5176\u6B21\u624D\u662F\u8FD1\u4E2D\u97F3\u533A
-        const embedded = (n) => (typeof SAMPLE_DATA !== 'undefined' && SAMPLE_DATA && SAMPLE_DATA[n]) ? 0 : 1;
+        // \u4E09\u9636\u6BB5\u52A0\u8F7D\uFF1A
+        //   1) 6 \u8DEF\u5E76\u53D1\u4F18\u5148\u52A0\u8F7D 12 \u4E2A\u5168\u7434\u9AA8\u67B6\u97F3\uFF08E2\u2013C6 \u7B49\u8DDD\u951A\u70B9\uFF09\u2192 0.5 \u79D2\u5185\u5373\u53EF\u5168\u6307\u677F\u515C\u5E95\u51FA\u58F0
+        //   2) \u51FA\u9898/\u5F00\u8F6E\u65F6\u7531 prefetch() \u5B9E\u65F6\u63D2\u961F\u62C9\u53D6\u5373\u5C06\u53D1\u58F0\u7684\u9898\u76EE\u91C7\u6837
+        //   3) 4 \u8DEF\u5E76\u53D1\u540E\u53F0\u8865\u9F50\u5168\u90E8 125 \u4E2A\u5206\u5F26\u91C7\u6837\uFF08\u4EC5 ~7.19 MB\uFF0C\u89E3\u7801\u5185\u5B58 ~78 MB\uFF09
+        const skeletonSet = new Set(SKELETON_SAMPLES);
+        const isEmbedded = (n) => (typeof SAMPLE_DATA !== 'undefined' && SAMPLE_DATA && (SAMPLE_DATA[n] || SAMPLE_DATA[sampleMetaOf(n).note])) ? 0 : 1;
+        const canonRank = (n) => {
+          const m = sampleMetaOf(n);
+          if (m.midi >= 64) return m.s === 1 ? 0 : 1;
+          return (m.fret >= 0 && m.fret <= 4) ? 0 : 1;
+        };
         const priority = SAMPLE_NOTES.slice().sort((a, b) =>
-          (embedded(a) - embedded(b)) ||
-          (Math.abs(midiOfSample(a) - 60) - Math.abs(midiOfSample(b) - 60)));
+          (isEmbedded(a) - isEmbedded(b)) ||
+          ((skeletonSet.has(a) ? 0 : 1) - (skeletonSet.has(b) ? 0 : 1)) ||
+          (canonRank(a) - canonRank(b)) ||
+          (Math.abs(sampleMetaOf(a).midi - 60) - Math.abs(sampleMetaOf(b).midi - 60)));
         const first = priority.slice(0, 12);
         const rest = priority.slice(12);
         // file:// \u76F4\u63A5\u6253\u5F00\u65F6 fetch \u4E00\u5B9A\u88AB CORS \u62E6\uFF0C\u522B\u767D\u8DD1\u4E00\u8F6E\uFF1A\u76F4\u63A5\u8D70 <audio> \u5143\u7D20\u901A\u8DEF
         const isFileProtocol = (typeof location !== 'undefined' && location.protocol === 'file:');
         if (isFileProtocol) {
           this.loadMode = 'element';
-          await this.loadViaAudioElement(priority.join(','));
+          await this.loadViaAudioElement(first.join(','), 6);
           this.ready = this.elementNodes.size > 0;
           this.failed = [];
           updateSoundStatus();
+          // \u9636\u6BB5 3 \u540E\u53F0\u8865\u9F50\u5176\u4F59 113 \u4E2A <audio> \u5143\u7D20\uFF0C\u907F\u514D\u963B\u585E\u5165\u573A\u7436\u97F3\u4E0E\u9996\u8F6E\u5F00\u58F0
+          this.loadViaAudioElement(rest.join(','), 6).then(() => updateSoundStatus());
           return;
         }
-        for (const name of first) { await load(name); updateSoundStatus(); }   // \u9010\u4E2A\u52A0\u8F7D\uFF1A\u79D2\u7EA7\u5C31\u80FD\u51FA\u58F0
+        await this.loadBatch(first, 6);
         this.ready = this.buffers.size > 0;
         // \u524D 12 \u4E2A\u5168\u90E8\u5931\u8D25\uFF08\u4F8B\u5982\u90E8\u7F72\u5728\u9650\u5236 fetch \u7684\u73AF\u5883\uFF09\u2192 \u6362 <audio> \u5143\u7D20\u65B9\u5F0F\u91CD\u8BD5
         if (!this.ready) {
-          const okEl = await this.loadViaAudioElement(priority.join(','));
+          const okEl = await this.loadViaAudioElement(priority.join(','), 12);
           this.ready = this.buffers.size > 0 || this.elementNodes.size > 0;
           if (okEl && this.ready) { this.loadMode = 'element'; this.failed = []; }
         }
-        // \u540E\u53F0\u8865\u9F50\u5176\u4F59\u97F3\u9AD8
-        (async () => {
-          for (const name of rest) await load(name);
-          updateSoundStatus();
-        })();
+        // \u540E\u53F0 4 \u8DEF\u5E76\u53D1\u8865\u9F50\u5176\u4F59 113 \u4E2A\u5206\u5F26\u91C7\u6837
+        this.loadBatch(rest, 4).then(() => updateSoundStatus());
       }
     },
 
     /* \u5907\u7528\u52A0\u8F7D\u65B9\u5F0F\uFF1A<audio> \u5143\u7D20\u4E0D\u53D7 fetch \u7684\u672C\u5730\u6587\u4EF6\u9650\u5236\uFF08file:// \u6253\u5F00\u65F6\u7528\uFF09 */
-    loadViaAudioElement(names) {
-      const list = String(names).split(',');
+    loadViaAudioElement(names, concurrency) {
+      const list = String(names).split(',').filter(Boolean);
+      const workersCount = Math.max(1, Number(concurrency) || 12);
       // file:// \u4E0B\u4E0D\u80FD\u7ED9\u5A92\u4F53\u5143\u7D20\u8BBE crossOrigin\uFF1A\u6D4F\u89C8\u5668\u4F1A\u53D1\u8D77\u5E26 CORS \u7684\u8BF7\u6C42\uFF0C
       // \u672C\u5730\u6587\u4EF6\u6CA1\u6709 Access-Control-Allow-Origin \u5934\uFF0C\u52A0\u8F7D\u76F4\u63A5\u88AB\u62D2\uFF08loadeddata \u6C38\u8FDC\u4E0D\u89E6\u53D1\uFF09\u3002
       const isFile = (typeof location !== 'undefined' && location.protocol === 'file:');
       const one = (name) => new Promise((resolve) => {
-        const midi = this.sampleMidi(name);
-        if (this.buffers.has(midi)) { resolve(true); return; }
+        const meta = sampleMetaOf(name);
+        if (this.buffers.has(name) || this.elementNodes.has(name)) { resolve(true); return; }
         try {
           const el = new Audio();
           el.preload = 'auto';
           if (!isFile) el.crossOrigin = 'anonymous';
-          el.src = (typeof SAMPLE_DATA !== 'undefined' && SAMPLE_DATA && SAMPLE_DATA[name]) ? SAMPLE_DATA[name] : SAMPLE_BASE + name + '.mp3';
+          el.src = this.sampleUrl(name);
           const done = (fn) => { clearTimeout(timer); fn(); };
-          const timer = setTimeout(() => done(() => resolve(false)), 8000);
+          const timer = setTimeout(() => done(() => resolve(false)), 12000);
           el.addEventListener('loadeddata', () => {
             // file:// \u4E0B fetch/XHR \u90FD\u88AB\u62E6\uFF0C\u53EA\u6709\u5143\u7D20\u672C\u8EAB\u80FD\u8BFB\uFF1A
             // \u76F4\u63A5\u4FDD\u5B58\u5143\u7D20\u3001\u7528\u7EAF <audio> \u64AD\u653E\uFF08\u4E0D\u80FD\u63A5\u8FDB Web Audio\uFF0C\u5426\u5219\u8DE8\u6E90\u4F1A\u9759\u97F3\uFF09
             if (isFile) {
-              this.elementNodes.set(midi, { el: el });
-              if (!this.ready) { this.ready = true; this.loadMode = 'element'; updateSoundStatus(); }
+              this.elementNodes.set(name, { el: el, midi: meta.midi, s: meta.s, name: name });
+              if (!this.ready) {
+                this.ready = true;
+                this.loadMode = 'element';
+                updateSoundStatus();
+              } else if (this.elementNodes.size % 10 === 0 || this.elementNodes.size >= SAMPLE_NOTES.length) {
+                updateSoundStatus();
+              }
               done(() => resolve(true));
               return;
             }
@@ -1881,14 +2009,23 @@
             fetch(el.src)
               .then((r) => r.arrayBuffer())
               .then((a) => this.ctx.decodeAudioData(a))
-              .then((buf) => { this.buffers.set(midi, buf); if (!this.ready) { this.ready = true; updateSoundStatus(); } done(() => resolve(true)); })
+              .then((buf) => { this.buffers.set(name, buf); if (!this.ready) { this.ready = true; updateSoundStatus(); } done(() => resolve(true)); })
               .catch(() => done(() => resolve(false)));
           }, { once: true });
           el.addEventListener('error', () => done(() => resolve(false)), { once: true });
           el.load();
         } catch (e) { resolve(false); }
       });
-      return Promise.allSettled(list.map(one)).then((rs) => rs.some((r) => r.value));
+      const queue = list.slice();
+      const workers = Array.from({ length: workersCount }, async () => {
+        let any = false;
+        while (queue.length) {
+          const n = queue.shift();
+          if (await one(n)) any = true;
+        }
+        return any;
+      });
+      return Promise.all(workers).then((rs) => rs.some(Boolean));
     },
 
     makeImpulse(seconds, decay) {
@@ -1906,25 +2043,36 @@
       return buf;
     },
 
-    nearestBuffer(midi) {
+    pickNearest(map, targetMidi, stringNumber, getPayload) {
       let best = null;
-      let bestDist = Infinity;
-      this.buffers.forEach((buf, m) => {
-        const d = Math.abs(m - midi);
-        if (d < bestDist) { bestDist = d; best = { midi: m, buf: buf }; }
+      let bestScore = Infinity;
+      const hasStr = typeof stringNumber === 'number' && stringNumber >= 1 && stringNumber <= 6;
+      map.forEach((val, key) => {
+        const meta = (val && typeof val.midi === 'number') ? val : sampleMetaOf(key);
+        const dist = Math.abs(meta.midi - targetMidi);
+        let tie = 0;
+        if (hasStr) {
+          tie = meta.s ? Math.abs(meta.s - stringNumber) : 99;
+        } else {
+          if (targetMidi >= 64) tie = meta.s === 1 ? 0 : (10 + Math.abs(meta.fret || 0));
+          else tie = (meta.fret >= 0 && meta.fret <= 4) ? (meta.s || 0) : (20 + Math.abs(meta.fret || 0));
+        }
+        const score = dist * 1000 + tie;
+        if (score < bestScore) {
+          bestScore = score;
+          best = Object.assign({ midi: meta.midi, s: meta.s || 0, name: String(key) }, getPayload(val));
+        }
       });
       return best;
     },
 
-    /** \u5143\u7D20\u901A\u8DEF\uFF1A\u627E\u6700\u63A5\u8FD1\u7684\u97F3\u9AD8\u91C7\u6837 */
-    nearestElement(midi) {
-      let best = null;
-      let bestDist = Infinity;
-      this.elementNodes.forEach((node, m) => {
-        const d = Math.abs(m - midi);
-        if (d < bestDist) { bestDist = d; best = { midi: m, node: node }; }
-      });
-      return best;
+    nearestBuffer(midi, stringNumber) {
+      return this.pickNearest(this.buffers, midi, stringNumber, (buf) => ({ buf: buf }));
+    },
+
+    /** \u5143\u7D20\u901A\u8DEF\uFF1A\u627E\u6700\u63A5\u8FD1\u7684\u97F3\u9AD8\u4E0E\u5F26\u4F4D\u91C7\u6837 */
+    nearestElement(midi, stringNumber) {
+      return this.pickNearest(this.elementNodes, midi, stringNumber, (node) => ({ node: node }));
     },
 
     /**
@@ -1938,17 +2086,19 @@
       const el = near.node.el;
       const semis = midi - near.midi;
       const cents = semis > 0 ? semis * RATE_CORRECTION_CENTS_PER_SEMI : 0;
-      /* \u5EF6\u8FDF\u8D77\u64AD\u7684\u4EE4\u724C\uFF1AstopChord() \u4F1A\u628A\u5B83 +1\uFF0C\u5C4A\u65F6\u8FD8\u5728\u7B49 canplay \u7684\u56DE\u8C03\u5FC5\u987B\u653E\u5F03\u3002
-         \u6CA1\u6709\u8FD9\u9053\u95F8\uFF0C\u300C\u505C\u300D\u4E4B\u540E\u5143\u7D20\u5C31\u7EEA\u4ECD\u7136\u4F1A\u81EA\u5DF1\u54CD\u8D77\u6765\u3002 */
-      const token = this.elementPlayToken;
-      /* \u5355\u97F3\u6A21\u5F0F\u540C\u4E00\u65F6\u523B\u53EA\u54CD\u4E00\u4E2A\uFF1A\u5176\u5B83\u5143\u7D20\u5148\u505C\u6389\uFF0C\u907F\u514D\u53E0\u97F3\u3002
+      /* \u5355\u97F3\u6A21\u5F0F\u540C\u4E00\u65F6\u523B\u53EA\u54CD\u4E00\u4E2A\uFF1A\u4F5C\u5E9F\u5F85\u8D77\u64AD\u7684\u626B\u5F26/canplay\uFF0C\u5E76\u505C\u6389\u5176\u5B83\u5143\u7D20\u907F\u514D\u53E0\u97F3\u3002
          \u548C\u5F26\uFF08poly\uFF09\u5FC5\u987B\u8DF3\u8FC7\u8FD9\u4E00\u6B65\u2014\u2014\u5426\u5219\u6BCF\u6839\u5F26\u8D77\u64AD\u90FD\u4F1A\u6390\u6389\u524D\u4E00\u6839\uFF0C
          5 \u6839\u5F26\u7684\u548C\u5F26\u542C\u8D77\u6765\u53EA\u5269\u6700\u540E\u4E00\u4E2A\u97F3\uFF08\u5386\u53F2 bug\uFF09\u3002 */
       if (!o.poly) {
+        if (this.chordBatch) this.stopChord();
+        else this.elementPlayToken++;
         this.elementNodes.forEach((node) => {
           if (node.el !== el && !node.el.paused) { try { node.el.pause(); } catch (e) {} }
         });
       }
+      /* \u5EF6\u8FDF\u8D77\u64AD\u7684\u4EE4\u724C\uFF1AstopChord() \u6216\u65B0\u7684\u5355\u97F3\u64AD\u653E\u4F1A\u628A\u5B83 +1\uFF0C\u5C4A\u65F6\u8FD8\u5728\u7B49 canplay \u7684\u56DE\u8C03\u5FC5\u987B\u653E\u5F03\u3002
+         \u6CA1\u6709\u8FD9\u9053\u95F8\uFF0C\u300C\u505C\u300D\u4E4B\u540E\u5143\u7D20\u5C31\u7EEA\u4ECD\u7136\u4F1A\u81EA\u5DF1\u54CD\u8D77\u6765\u3002 */
+      const token = this.elementPlayToken;
       const go = () => {
         if (token !== this.elementPlayToken) return;
         /* \u548C\u5F26\u91CC\u4E24\u6839\u5F26\u53EF\u80FD\u843D\u5230\u540C\u4E00\u4E2A\u91C7\u6837\uFF08\u540C\u5EA6\u3001\u6216\u90FD\u8D85\u51FA\u91C7\u6837\u97F3\u57DF\uFF09\uFF1A
@@ -1983,11 +2133,15 @@
      */
     play(midi, velocity, opts) {
       const vel = velocity === undefined ? 0.86 : velocity;
+      const o = opts || {};
+      const strNum = (o.cell && typeof o.cell.s === 'number')
+        ? o.cell.s
+        : (typeof o.stringNumber === 'number' ? o.stringNumber : null);
       this.lastMidi = midi;
-      if (this.useFallback) { playViaElement(midi); return true; }
+      if (this.useFallback) { playViaElement(midi, strNum); return true; }
       // file:// \u76F4\u63A5\u6253\u5F00\u65F6\u8D70\u7EAF <audio> \u5143\u7D20\u901A\u8DEF\uFF08\u4E0D\u4F9D\u8D56 AudioContext\uFF0C\u4E5F\u4E0D\u4F1A\u56E0\u8DE8\u6E90\u9759\u97F3\uFF09
       if (this.loadMode === 'element' && this.elementNodes.size) {
-        const near = this.nearestElement(midi);
+        const near = this.nearestElement(midi, strNum);
         if (!near) return false;
         this.playElementNode(near, midi, vel, opts);
         return true;
@@ -1995,14 +2149,15 @@
       if (!this.ctx) return false;
       if (this.ctx.state === 'suspended') this.ctx.resume();
       if (!this.ready) {
-        // \u91C7\u6837\u8FD8\u6CA1\u52A0\u8F7D\u5B8C\u65F6\uFF0C\u5148\u8BB0\u4E0B\u6765\uFF0C\u52A0\u8F7D\u5B8C\u6210\u540E\u8865\u653E
+        // \u91C7\u6837\u8FD8\u6CA1\u52A0\u8F7D\u5B8C\u65F6\uFF0C\u4F18\u5148\u62C9\u53D6\u5F53\u524D\u97F3\u5E76\u8BB0\u4E0B\u6765\uFF0C\u9AA8\u67B6\u97F3\u52A0\u8F7D\u5B8C\u6210\u540E\u8865\u653E
+        this.prefetch({ midi: midi, s: strNum });
         const ctxReady = this.loadingPromise;
         (ctxReady || Promise.resolve()).then(() => {
           if (this.ready && this.lastMidi === midi) this.play(midi, vel, opts);
         });
         return false;
       }
-      const near = this.nearestBuffer(midi);
+      const near = this.nearestBuffer(midi, strNum);
       if (!near) return false;
 
       const t0 = this.ctx.currentTime + 0.01;
@@ -2183,13 +2338,15 @@
       const o = opts || {};
       const strumUp = o.strum === 'strumUp';
       const block = o.strum === 'block';
-      /* \u5F52\u4E00\u6210 { midi, stringNumber } \u5E76\u6309\u626B\u5F26\u65B9\u5411\u91CD\u6392\u3002
-         \u6CA1\u6709 stringNumber \u7684\u6761\u76EE\u6309\u4F20\u5165\u987A\u5E8F\u5904\u7406\uFF08\u8C03\u7528\u65B9\u5DF2\u4FDD\u8BC1\u662F\u5F26\u5E8F\uFF09\u3002 */
+      /* \u5F52\u4E00\u6210 { midi, stringNumber, sampleStr } \u5E76\u6309\u626B\u5F26\u65B9\u5411\u91CD\u6392\u3002
+         \u6CA1\u6709 stringNumber \u7684\u6761\u76EE\u6309\u4F20\u5165\u987A\u5E8F\u5904\u7406\uFF08\u5982\u97F3\u7A0B\u63ED\u793A\u4F20\u5165 { midi, s, f } \u4FDD\u6301\u4E25\u683C\u987A\u5E8F\uFF0C\u4F46\u4ECD\u7528 s \u7CBE\u786E\u9009\u5F26\uFF09\u3002 */
       let list = (Array.isArray(midis) ? midis : [])
         .map((m, i) => {
-          if (typeof m === 'number' && isFinite(m)) return { midi: m, stringNumber: null, order: i };
+          if (typeof m === 'number' && isFinite(m)) return { midi: m, stringNumber: null, sampleStr: null, order: i };
           if (m && typeof m.midi === 'number' && isFinite(m.midi)) {
-            return { midi: m.midi, stringNumber: typeof m.stringNumber === 'number' ? m.stringNumber : null, order: i };
+            const sn = typeof m.stringNumber === 'number' ? m.stringNumber : null;
+            const ss = sn !== null ? sn : (typeof m.s === 'number' ? m.s : null);
+            return { midi: m.midi, stringNumber: sn, sampleStr: ss, order: i };
           }
           return null;
         })
@@ -2230,10 +2387,10 @@
         const ms = block ? 0 : Math.max(0, Number(o.msPerString) || 18);
         const baseVel = o.velocity === undefined ? 0.86 : o.velocity;
         const vel = baseVel / Math.sqrt(seq.length);
-        seq.forEach((midi, i) => {
+        list.forEach((item, i) => {
           const t = setTimeout(() => {
             if (!this.chordBatch || this.chordBatch.id !== batchId) return;
-            this.play(midi, vel, { poly: true, batchId: batchId });
+            this.play(item.midi, vel, { poly: true, batchId: batchId, stringNumber: item.sampleStr });
           }, i * ms);
           batch.timers.push(t);
         });
@@ -2252,8 +2409,9 @@
       const t0 = this.ctx.currentTime + 0.02;
       const self = this;
 
-      seq.forEach((midi, i) => {
-        const near = this.nearestBuffer(midi);
+      list.forEach((item, i) => {
+        const midi = item.midi;
+        const near = this.nearestBuffer(midi, item.sampleStr);
         if (!near) return;
 
         const start = t0 + (i * strum) / 1000;
@@ -2474,12 +2632,9 @@
   }
 
   /* \u515C\u5E95\u64AD\u653E\uFF1A\u6CA1\u6709 Web Audio \u65F6\u7528 <audio> \u76F4\u63A5\u64AD\u653E\u91C7\u6837\uFF08\u81EA\u52A8\u97F3\u91CF\u8F83\u51C6\uFF09 */
-  function playViaElement(midi) {
-    const name = SAMPLE_NOTES.reduce((best, n) => {
-      const d = Math.abs(audio.sampleMidi(n) - midi);
-      return d < best.d ? { n: n, d: d } : best;
-    }, { n: 'A4', d: Infinity }).n;
-    const el = new Audio(SAMPLE_BASE + name + '.mp3');
+  function playViaElement(midi, stringNumber) {
+    const name = audio.bestSampleNameFor(midi, stringNumber) || SAMPLE_NOTES[0];
+    const el = new Audio(audio.sampleUrl(name));
     const snd = soundOf(store.settings.mode);
     el.muted = !!snd.muted;
     el.volume = clamp(clamp(snd.volume, 0, 100) / 100, 0, 1);
@@ -2506,7 +2661,7 @@
     if (audio.ready) {
       const isElementMode = audio.loadMode === 'element' && audio.elementNodes && audio.elementNodes.size;
       const loaded = isElementMode ? audio.elementNodes.size : audio.buffers.size;
-      const bad = isElementMode ? [] : audio.failed.filter((n) => !audio.buffers.has(audio.sampleMidi(n)));
+      const bad = isElementMode ? [] : audio.failed.filter((n) => !audio.buffers.has(n));
       let txt = '\u771F\u5B9E\u6728\u5409\u4ED6\u91C7\u6837 \u00B7 \u5DF2\u52A0\u8F7D ' + loaded + ' / ' + total + ' \u4E2A\u97F3\u9AD8';
       if (isElementMode) txt += '\uFF08\u672C\u5730\u6587\u4EF6\u6A21\u5F0F\uFF09';
       if (bad.length) txt += '\uFF08' + bad.length + ' \u4E2A\u4E0D\u53EF\u7528\uFF09';
@@ -3040,6 +3195,14 @@
     buildOptions(round.current);
     updateFeedback('', '');
     renderSidebar();
+    if (audio.ctx) {
+      const nextIt = round.queue && round.queue[round.idx + 1];
+      const isPos = store.settings.mode === 'pos';
+      audio.prefetch([round.current, nextIt].filter(Boolean).map((it) => ({
+        midi: questionToneMidi(it),
+        s: (!isPos || posPlayA()) ? it.s : undefined,
+      })));
+    }
     if (!round.booted) {
       // \u542F\u52A8\u9636\u6BB5\uFF1A\u53EA\u628A\u9762\u677F\u6446\u51FA\u6765\uFF08\u4E0D\u663E\u793A\u5F00\u59CB\u533A\u3001\u4E0D\u542F\u52A8\u8BA1\u65F6\uFF09
       const startBox = $('#startBox');
@@ -3127,9 +3290,20 @@
     if (autoPlayFor(store.settings.mode)) {
       const key = item.key;
       const isPos = store.settings.mode === 'pos';
+      const cellOpt = (!isPos || posPlayA()) && item.s ? { s: item.s, f: item.f } : undefined;
+      const opts = isPos
+        ? (cellOpt ? { skipVisual: true, cell: cellOpt } : { skipVisual: true })
+        : (cellOpt ? { cell: cellOpt } : undefined);
       ensureAudio().then(() => {
+        const nextIt = round.queue && round.queue[round.idx + 1];
+        if (nextIt) {
+          audio.prefetch({
+            midi: questionToneMidi(nextIt),
+            s: (!isPos || posPlayA()) ? nextIt.s : undefined,
+          });
+        }
         if (round.current && round.current.key === key && round.state === 'asking' && !round.waitStart) {
-          audio.play(questionToneMidi(item), undefined, isPos ? { skipVisual: true } : undefined);
+          audio.play(questionToneMidi(item), undefined, opts);
         }
       });
     }
@@ -3811,6 +3985,14 @@
     /* current \u5230\u8FD9\u4E00\u6B65\u624D\u5C31\u4F4D\uFF1A\u56FE1 \u7684\u8BAD\u7EC3\u5BF9\u8C61\u3001\u56FE4 \u7684\u5F53\u524D\u77E5\u8BC6\u70B9\u90FD\u4F9D\u8D56\u5B83\uFF0C
        \u6240\u4EE5\u4FA7\u680F\u5FC5\u987B\u5728\u8FD9\u91CC\u8865\u4E00\u6B21\uFF08startChordRound \u90A3\u6B21\u6E32\u67D3\u65F6 current \u8FD8\u662F null\uFF09\u3002 */
     renderSidebar();
+
+    if (audio.ctx) {
+      const preTargets = [];
+      [chordRound.current, chordRound.queue && chordRound.queue[chordRound.idx + 1]].forEach((q) => {
+        if (q && q.fr) chordSoundingList(q.fr).forEach((n) => preTargets.push(n));
+      });
+      if (preTargets.length) audio.prefetch(preTargets);
+    }
 
     if (chordRound.waitStart) {
       showChordWaitToStart();
@@ -4828,6 +5010,27 @@
     /* \u4E0E\u548C\u5F26\u540C\u7406\uFF1A\u56FE1 \u7684\u300C\u8BAD\u7EC3\u5BF9\u8C61\u300D\u548C \u56FE4 \u7684\u5F53\u524D\u77E5\u8BC6\u70B9\u8981\u7B49 current \u5C31\u4F4D\u624D\u6709\u5185\u5BB9 */
     renderSidebar();
 
+    if (audio.ctx) {
+      const ivTargets = [];
+      const addIvCell = (c) => {
+        if (c && typeof c.s === 'number' && typeof c.f === 'number') {
+          ivTargets.push({ midi: midiOf(c.s, c.f), s: c.s });
+        }
+      };
+      addIvCell(intervalRound.cellA);
+      addIvCell(intervalRound.cellB);
+      addIvCell(intervalRound.start);
+      (intervalRound.targets || []).slice(0, 2).forEach(addIvCell);
+      const nextIv = intervalRound.queue && intervalRound.queue[intervalRound.idx + 1];
+      if (nextIv) {
+        addIvCell(nextIv.cellA);
+        addIvCell(nextIv.cellB);
+        addIvCell(nextIv.start);
+        (nextIv.targets || []).slice(0, 2).forEach(addIvCell);
+      }
+      if (ivTargets.length) audio.prefetch(ivTargets);
+    }
+
     if (intervalRound.waitStart) {
       showIntervalWaitToStart();
     } else {
@@ -4949,7 +5152,7 @@
     const cell = intervalRound.play === 'b' ? intervalRound.start : intervalRound.cellA;
     if (!cell) return;
     const midi = midiOf(cell.s, cell.f);
-    ensureAudio().then(() => audio.play(midi, 0.8));
+    ensureAudio().then(() => audio.play(midi, 0.8, { cell: { s: cell.s, f: cell.f } }));
   }
 
   /* \u7B54\u540E\u64AD\u653E\u5B8C\u6574\u97F3\u7A0B\uFF1AA \u2192 B\uFF08\u6216 \u8D77\u70B9 \u2192 \u4E3B\u7B54\u6848\uFF09\uFF0C\u7B54\u5BF9\u7B54\u9519\u90FD\u64AD\uFF08D10/D21 \u56FA\u5B9A\u884C\u4E3A\uFF09 */
@@ -5007,7 +5210,7 @@
       /* \u70B9\u9009\u53D1\u58F0\uFF1A\u9ED8\u8BA4\u5173\uFF08D22\uFF09\uFF0C\u5F00\u542F\u540E\u4EC5\u9996\u6B21\u9009\u4E2D\u53D1\u58F0 */
       if (snap.clickSound && !soundOf('interval').muted) {
         const midi = midiOf(cell.s, cell.f);
-        ensureAudio().then(() => audio.play(midi, 0.8));
+        ensureAudio().then(() => audio.play(midi, 0.8, { cell: { s: cell.s, f: cell.f } }));
       }
     }
     syncIntervalUI();
@@ -5528,8 +5731,9 @@
 
     // \u518D\u542C\u4E00\u6B21\u6B63\u786E\u97F3\uFF08\u8F83\u8F7B\uFF09\uFF0C\u52A0\u6DF1\u8BB0\u5FC6
     const key = q.key;
+    const replayOpt = (!posMode || posPlayA()) && q.s ? { cell: { s: q.s, f: q.f } } : undefined;
     ensureAudio().then(() => {
-      if (round.current && round.current.key === key) audio.play(questionToneMidi(q), isCorrect ? 0.65 : 0.95);
+      if (round.current && round.current.key === key) audio.play(questionToneMidi(q), isCorrect ? 0.65 : 0.95, replayOpt);
     });
 
     // \u7B54\u9519\u540E\u6682\u505C\uFF1A\u7528\u6237\u542C\u5B8C/\u786E\u8BA4\u540E\u6309 Enter \u6216\u70B9\u6309\u94AE\u518D\u8FDB\u5165\u4E0B\u4E00\u9898
@@ -6153,7 +6357,13 @@
     /* \u7528\u6237\u6446\u7684\u6A2A\u6309\uFF08\u7EA2\u661F\u7834\u788E\u590D\u73B0\u7B54\u6848\u540E\u4E0D\u518D\u53E0\u52A0\u7528\u6237\u65E7\u6A2A\u6309\uFF09 */
     if (!(chordRound.state === 'answered' && chordRound.revealAnswer && chordRound.lastOk === false)) {
       (chordRound.barres || []).forEach((b) => {
-        if (item.pins.indexOf(b.s1) >= 0 && item.pins.indexOf(b.s2) >= 0) return;
+        const blo = Math.min(b.s1, b.s2);
+        const bhi = Math.max(b.s1, b.s2);
+        let allPinned = true;
+        for (let s = blo; s <= bhi; s += 1) {
+          if (item.pins.indexOf(s) < 0) { allPinned = false; break; }
+        }
+        if (allPinned) return;
         paint.barres.push({ s1: b.s1, s2: b.s2, f: b.f, kind: 'picked' });
       });
     }
@@ -6252,6 +6462,17 @@
     return !chordIsPinned(s) && chordStringAllowed(s) && chordFretAllowed(f);
   }
 
+  /** \u6A2A\u6309\u843D\u5728\u6216\u8DE8\u8FC7\u67D0\u6839\u5F26\u65F6\uFF0C\u82E5\u8BE5\u5F26\u662F\u9489\u5B50\uFF0C\u68C0\u67E5\u7269\u7406\u5408\u6CD5\u6027\uFF1A
+   *  \u9489\u5B50\u5728\u540C\u54C1\uFF08\u98DF\u6307\u6A2A\u6309\u538B\u4F4F\u5B83\uFF09\u6216\u66F4\u9AD8\u54C1\uFF08\u5176\u4F59\u624B\u6307\u6309\u5728\u6A2A\u6309\u524D\u65B9\uFF09\u5747\u5408\u6CD5\uFF1B
+   *  \u9489\u5B50\u5728\u66F4\u4F4E\u54C1\u6216\u7A7A\u5F26\uFF08pinF < f\uFF09\u5219\u4E0D\u53EF\u6A2A\u6309\u3002 */
+  function chordPinAllowsBarre(s, f) {
+    if (!chordIsPinned(s)) return true;
+    const item = chordRound.current;
+    if (!item) return false;
+    const pinF = item.fr[6 - s];
+    return pinF != null && pinF >= f;
+  }
+
   /** \u70B9\u843D\u5728\u54EA\u6761\u5DF2\u6709\u6A2A\u6309\u4E0A */
   function chordBarreAt(cell) {
     const list = chordRound.barres || [];
@@ -6312,11 +6533,11 @@
     const T = chordTheory();
     if (!T) return;
     const midi = T.STANDARD_TUNING[idx] + f;
-    ensureAudio().then(() => { audio.play(midi, 0.5); });
+    ensureAudio().then(() => { audio.play(midi, 0.5, { cell: { s: 6 - idx, f: f } }); });
   }
 
   /**
-   * \u753B\u4E00\u6761\u6A2A\u6309\uFF1As1..s2 \u4E4B\u95F4\u6BCF\u6839\u5F26\u90FD\u8981\u53D1\u58F0\u4E14\u4E0D\u662F\u9489\u5B50\uFF0C\u4E14\u540C\u54C1\u3002
+   * \u753B\u4E00\u6761\u6A2A\u6309\uFF1As1..s2 \u4E4B\u95F4\u6BCF\u6839\u5F26\u90FD\u8981\u53D1\u58F0\uFF0C\u4E14\u82E5\u7ECF\u8FC7\u9489\u5B50\u5F26\u5176\u54C1\u4F4D\u5FC5\u987B >= f\uFF08\u9489\u5B50\u672C\u8EAB\u4E0D\u53D8\uFF09\u3002
    * \u4E0D\u884C\u5C31\u8FD4\u56DE false\uFF08\u4E0D\u843D\u5B50\uFF09\u3002
    */
   function chordAddBarre(s1, s2, f) {
@@ -6326,12 +6547,17 @@
     const lo = Math.min(s1, s2);
     const hi = Math.max(s1, s2);
     if (hi - lo < 1) return false;
+    let nonPinned = 0;
     for (let s = lo; s <= hi; s += 1) {
-      if (chordIsPinned(s)) return false;
       if (!chordStringAllowed(s)) return false;
+      if (!chordPinAllowsBarre(s, f)) return false;
+      if (!chordIsPinned(s)) nonPinned += 1;
     }
-    /* \u6A2A\u6309\u8986\u76D6\u7684\u5F26\u6539\u6210\u540C\u54C1\uFF0C\u5E76\u6E05\u6389\u8FD9\u4E9B\u5F26\u4E0A\u7684\u5355\u70B9 */
-    for (let s = lo; s <= hi; s += 1) chordRound.frets[6 - s] = f;
+    if (nonPinned < 1) return false;
+    /* \u6A2A\u6309\u8986\u76D6\u7684\u975E\u9489\u5B50\u5F26\u6539\u6210\u540C\u54C1\uFF0C\u9489\u5B50\u5F26\u4FDD\u6301\u9898\u9762\u54C1\u4F4D\u4E0D\u52A8 */
+    for (let s = lo; s <= hi; s += 1) {
+      if (!chordIsPinned(s)) chordRound.frets[6 - s] = f;
+    }
     chordRound.barres = (chordRound.barres || []).filter((b) => {
       const blo = Math.min(b.s1, b.s2);
       const bhi = Math.max(b.s1, b.s2);
@@ -6372,6 +6598,7 @@
       clearTimeout(chordRound.pendingReveal);
       chordRound.pendingReveal = null;
     }
+    if (store.settings.mode !== 'chord' || ui.screen !== 'practice') return false;
     if ((chordRound.play || 'a') !== 'a') return false;
     if (chordRound.state !== 'answered' || chordRound.lastOk !== false || chordRound.revealAnswer) return false;
     const item = chordRound.current;
@@ -6522,12 +6749,48 @@
     chordRound.previewBarre = null;
   }
 
+  function chordBarreDragString(cv, ev, startS, fret) {
+    let rawS = null;
+    const hit = boardHit(cv, ev);
+    if (hit) {
+      rawS = hit.s;
+    } else if (typeof boardSvg !== 'undefined' && boardSvg.loaded && typeof boardSvg._toView === 'function') {
+      const rect = cv.getBoundingClientRect();
+      if (rect && rect.width >= 10 && rect.height >= 10) {
+        const p = boardSvg._toView(rect, ev.clientX, ev.clientY, cv.id || 'chordFretboard');
+        let bestS = startS;
+        let bestDy = Infinity;
+        for (let s = 1; s <= 6; s += 1) {
+          const sy = boardSvg.cellCenter(s, fret).y;
+          const dy = Math.abs(sy - p.y);
+          if (dy < bestDy) { bestDy = dy; bestS = s; }
+        }
+        rawS = bestS;
+      }
+    }
+    if (rawS == null) return null;
+    /* \u4ECE\u8D77\u70B9\u5F26\u5411\u76EE\u6807\u5F26\u9010\u5F26\u63A8\u8FDB\uFF0C\u9047\u9759\u97F3\u5F26\u6216\u4E0D\u5408\u6CD5\u9489\u5B50\u5373\u505C\u5728\u5176\u524D\u4E00\u6839\uFF0C
+       \u907F\u514D\u624B\u6307/\u9F20\u6807\u5FAE\u5E45\u6ED1\u51FA\u5230\u5916\u4FA7\u9759\u97F3\u5F26\u5BFC\u81F4\u6574\u6761\u6A2A\u6309\u677E\u624B\u6D88\u5931\u3002 */
+    const step = rawS >= startS ? 1 : -1;
+    let best = startS;
+    for (let s = startS; ; s += step) {
+      if (!chordStringAllowed(s) || !chordPinAllowsBarre(s, fret)) break;
+      best = s;
+      if (s === rawS) break;
+    }
+    return best;
+  }
+
   function bindChordBoard(cv) {
     if (!cv) return;
 
     cv.addEventListener('contextmenu', (ev) => {
       if (store.settings.mode !== 'chord') return;
       ev.preventDefault();          // \u53F3\u952E\u7559\u7ED9\u6A2A\u6309\uFF0C\u4E0D\u5F39\u83DC\u5355
+    });
+    cv.addEventListener('dragstart', (ev) => {
+      if (store.settings.mode !== 'chord') return;
+      ev.preventDefault();
     });
 
     cv.addEventListener('pointerdown', (ev) => {
@@ -6557,9 +6820,14 @@
         }
       }
 
-      if (!chordCellAllowed(cell.s, cell.f)) return;
-
       const wantBarre = ev.button === 2 || !!chordRound.barreMode;
+      const canStart = wantBarre
+        ? (chordCellAllowed(cell.s, cell.f)
+          || (cell.f > 0 && chordFretAllowed(cell.f) && chordStringAllowed(cell.s) && chordPinAllowsBarre(cell.s, cell.f)))
+        : chordCellAllowed(cell.s, cell.f);
+      if (!canStart) return;
+
+      if (ev.cancelable) ev.preventDefault();
       chordDrag = {
         id: ev.pointerId,
         barre: wantBarre,
@@ -6580,21 +6848,32 @@
         const dx = ev.clientX - chordDrag.x0;
         const dy = ev.clientY - chordDrag.y0;
         if (!chordDrag.moved && Math.abs(dx) + Math.abs(dy) > 4) chordDrag.moved = true;
-        const cell = boardHit(cv, ev);
-        if (!cell) return;
-        chordDrag.last = cell;
         if (chordDrag.barre) {
           const f = chordDrag.start.f;
           if (f > 0 && chordFretAllowed(f)) {
-            const s1 = Math.min(chordDrag.start.s, cell.s);
-            const s2 = Math.max(chordDrag.start.s, cell.s);
-            chordRound.previewBarre = { s1: s1, s2: s2, f: f };
-            /* \u6A2A\u6309\u9884\u89C8\u65F6\u4E0D\u8981\u5355\u70B9\u9884\u89C8\uFF0C\u4E24\u4E2A\u4E00\u8D77\u753B\u4F1A\u82B1 */
-            chordRound.preview = null;
+            const targetS = chordBarreDragString(cv, ev, chordDrag.start.s, f);
+            if (targetS == null) return;
+            chordDrag.last = { s: targetS, f: f };
+            const s1 = Math.min(chordDrag.start.s, targetS);
+            const s2 = Math.max(chordDrag.start.s, targetS);
+            if (s2 > s1) {
+              chordRound.previewBarre = { s1: s1, s2: s2, f: f };
+              /* \u6A2A\u6309\u9884\u89C8\u65F6\u4E0D\u8981\u5355\u70B9\u9884\u89C8\uFF0C\u4E24\u4E2A\u4E00\u8D77\u753B\u4F1A\u82B1 */
+              chordRound.preview = null;
+            } else {
+              chordRound.previewBarre = null;
+              chordRound.preview = chordCellAllowed(targetS, f) ? { s: targetS, f: f } : null;
+            }
           } else {
+            const cell = boardHit(cv, ev);
+            if (!cell) return;
+            chordDrag.last = cell;
             chordRound.preview = chordCellAllowed(cell.s, cell.f) ? cell : null;
           }
         } else {
+          const cell = boardHit(cv, ev);
+          if (!cell) return;
+          chordDrag.last = cell;
           /* \u5355\u70B9\u62D6\u52A8\uFF1A\u53EA\u5438\u9644\u5230\u8BB8\u53EF\u5F26\u4E0E\u8BB8\u53EF\u54C1\u683C */
           chordRound.preview = chordCellAllowed(cell.s, cell.f) ? { s: cell.s, f: cell.f } : null;
           chordRound.previewBarre = null;
@@ -6624,12 +6903,12 @@
 
       if (drag.barre) {
         const f = drag.start.f;
-        if (f > 0 && drag.moved) {
-          const s1 = Math.min(drag.start.s, drag.last.s);
-          const s2 = Math.max(drag.start.s, drag.last.s);
+        const s1 = Math.min(drag.start.s, drag.last.s);
+        const s2 = Math.max(drag.start.s, drag.last.s);
+        if (f > 0 && drag.moved && s2 > s1) {
           chordAddBarre(s1, s2, f);
         } else if (f >= 0) {
-          /* \u6CA1\u62D6\u52A8 = \u5F53\u6210\u666E\u901A\u5355\u70B9 */
+          /* \u6CA1\u8DE8\u5F26\u62D6\u52A8\uFF08\u542B\u89E6\u5C4F\u8F7B\u5FAE\u6296\u52A8\uFF09= \u5F53\u6210\u666E\u901A\u5355\u70B9 */
           chordPlace(drag.start.s, f);
         }
       } else {
@@ -7934,6 +8213,11 @@
       barreBtn.hidden = readOnly;
       barreBtn.classList.toggle('on', !!chordRound.barreMode);
     }
+    const chordViewEl = $('#chordView');
+    if (chordViewEl) {
+      chordViewEl.classList.toggle('chord-play-a', !readOnly && asking);
+      chordViewEl.classList.toggle('chord-barre-on', !readOnly && asking && !!chordRound.barreMode);
+    }
     const mask = $('#chordStartMask');
     if (mask) mask.hidden = !chordRound.waitStart;
     /* \u300C\u770B\u7B54\u6848\u300D\u5728 A \u73A9\u6CD5\u4F5C\u7B54\u4E2D\uFF0C\u6216\u7B54\u9519\u5904\u4E8E\u7B2C\u4E00\u62CD\u8BCA\u65AD\u6001\uFF08\u5C1A\u672A\u590D\u73B0\u7B54\u6848\uFF09\u65F6\u53EF\u89C1\uFF1B
@@ -8814,6 +9098,7 @@
     /* \u548C\u5F26\u6A21\u5F0F\u4E5F\u4E00\u5E76\u6682\u505C\uFF1A\u8BA1\u65F6\u505C\u3001\u97F3\u9891\u505C\uFF0C\u4F46\u72B6\u6001\u4FDD\u7559\uFF0C\u56DE\u6765\u80FD\u7EE7\u7EED */
     if (chordRound.timer) { clearInterval(chordRound.timer); chordRound.timer = null; }
     if (chordRound.pendingNext) { clearTimeout(chordRound.pendingNext); chordRound.pendingNext = null; }
+    if (chordRound.pendingReveal) { clearTimeout(chordRound.pendingReveal); chordRound.pendingReveal = null; }
     chordRound.waitStart = false;
     if (typeof audio !== 'undefined' && audio.stopChord) audio.stopChord();
     closeModals();
@@ -8833,6 +9118,12 @@
   /** \u4ECE\u4E3B\u9875\u8FDB\u5165\u67D0\u4E2A\u7EC3\u4E60\u6A21\u5F0F */
   function enterMode(mode) {
     if (store.settings.mode !== mode) {
+      if (store.settings.mode === 'chord') {
+        if (chordRound.timer) { clearInterval(chordRound.timer); chordRound.timer = null; }
+        if (chordRound.pendingNext) { clearTimeout(chordRound.pendingNext); chordRound.pendingNext = null; }
+        if (chordRound.pendingReveal) { clearTimeout(chordRound.pendingReveal); chordRound.pendingReveal = null; }
+        if (typeof audio !== 'undefined' && audio.stopChord) audio.stopChord();
+      }
       store.settings.mode = mode;
       /* \u6A21\u5F0F\u53D8\u4E86 \u2192 \u517C\u5BB9\u5B57\u6BB5\u4E0E\u8BBE\u7F6E\u9762\u677F\u91CC\u7684\u8303\u56F4\u5355\u9009\u90FD\u8981\u6362\u6210\u8FD9\u4E2A\u6A21\u5F0F\u81EA\u5DF1\u7684\u503C\uFF0C
          \u5426\u5219\u4F1A\u663E\u793A\u4E0A\u4E00\u4E2A\u6A21\u5F0F\u7684\u8303\u56F4\uFF08\u4E09\u4E2A\u6A21\u5F0F\u7684\u8303\u56F4\u662F\u4E92\u76F8\u72EC\u7ACB\u7684\uFF09\u3002 */
@@ -9972,7 +10263,10 @@
     ensureAudio().then(() => {
       if (!audio.ready) { updateFeedback('\u58F0\u97F3\u8FD8\u5728\u52A0\u8F7D\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5\u2026', 'info'); return; }
       const skipVis = store.settings.mode === 'pos' && round.state === 'asking';
-      audio.play(questionToneMidi(round.current), undefined, skipVis ? { skipVisual: true } : undefined);
+      const cur = round.current;
+      const cellOpt = (cur && (store.settings.mode !== 'pos' || posPlayA()) && cur.s) ? { s: cur.s, f: cur.f } : undefined;
+      const opts = skipVis ? (cellOpt ? { skipVisual: true, cell: cellOpt } : { skipVisual: true }) : (cellOpt ? { cell: cellOpt } : undefined);
+      audio.play(questionToneMidi(cur), undefined, opts);
     });
   }
 

@@ -836,6 +836,19 @@ body.theme-night:not(.on-home) .mob-star-flare.f-top-r {
     scrollbar-width: none;
     padding-bottom: 2px !important;
   }
+  /* 和弦 A 玩法指板拖拽防滚屏拦截：普通把位与横按模式下必须 touch-action: none，杜绝竖向跨弦拖横按触发 pointercancel；
+     全琴（high）未开横按模式时允许横向 pan-x 拖琴颈，开启横按模式后即刻锁定滚动以稳画横按。 */
+  #chordView.chord-play-a .fretboard-wrap:not([data-cam="high"]) .fretboard-scroll,
+  #chordView.chord-play-a .fretboard-wrap.mob-fit-overview .fretboard-scroll,
+  #chordView.chord-play-a .fretboard-wrap:not([data-cam="high"]) #chordFretboard,
+  #chordView.chord-play-a .fretboard-wrap.mob-fit-overview #chordFretboard,
+  #chordView.chord-barre-on .fretboard-scroll,
+  #chordView.chord-barre-on #chordFretboard {
+    touch-action: none !important;
+  }
+  #chordView.chord-play-a:not(.chord-barre-on) .fretboard-wrap[data-cam="high"]:not(.mob-fit-overview) #chordFretboard {
+    touch-action: pan-x !important;
+  }
   .fretboard-wrap[data-cam="high"]:not(.mob-fit-overview) .fretboard-scroll::-webkit-scrollbar {
     display: none;
   }

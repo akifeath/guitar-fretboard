@@ -2055,7 +2055,7 @@ body.theme-night .interval-actions:not([hidden]) {
   box-shadow: none !important;
   transition: color 0.18s ease !important;
 }
-.lcam-chip:hover {
+.lcam-chip:hover:not(:disabled) {
   color: var(--sg-ink) !important;
   background: transparent !important;
 }
@@ -2755,7 +2755,7 @@ body:not(.theme-night) #xrayDock .btn-dark-ghost {
   background: rgba(255, 252, 246, 0.88);
   color: #3D2B1C;
 }
-body:not(.theme-night) #xrayDock .btn-dark-ghost:hover {
+body:not(.theme-night) #xrayDock .btn-dark-ghost:hover:not(:disabled) {
   border-color: #C25D1E;
   color: #C25D1E;
 }
@@ -3075,7 +3075,7 @@ html body #settingsModal .settings-nav .snav:not([hidden])::before {
   transition: opacity 0.16s ease, transform 0.16s ease;
 }
 
-html body #settingsModal .settings-nav .snav:hover {
+html body #settingsModal .settings-nav .snav:hover:not(:disabled) {
   border-color: var(--sg-chip-edge) !important;
   background: var(--sg-chip-bg) !important;
   color: var(--sg-ink) !important;
