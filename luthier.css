@@ -2375,14 +2375,21 @@ body:not(.theme-night) .interval-feedback .ifb-right {
   border-left-color: rgba(120, 92, 62, 0.24);
 }
 
-/* 5–12 / 12–21 聚焦焦段 & 找位置模式：隐藏琴头 e/B/G/D/A/E 音名标尺（防止找位置单弦/全板寻音在琴头透题），指板占满 100% 宽度 */
+/* 5–12 / 12–21 聚焦焦段、找位置模式，或用户关闭空弦音名：隐藏琴头 e/B/G/D/A/E 音名标尺，指板占满 100% 宽度 */
 .fretboard-wrap.cam-focused .luthier-string-gutter,
-#posView .luthier-string-gutter {
+#posView .luthier-string-gutter,
+body.hide-string-gutter .luthier-string-gutter {
   display: none !important;
 }
 .fretboard-wrap.cam-focused .fretboard-svg,
-#posView .fretboard-svg {
+#posView .fretboard-svg,
+body.hide-string-gutter .fretboard-svg {
   width: 100% !important;
+}
+@media (min-width: 761px) {
+  body.hide-string-gutter .fretboard-wrap:not(.cam-focused) > .fb-bar {
+    left: 10px !important;
+  }
 }
 .fretboard-wrap.cam-focused > .fb-bar,
 #posView .fretboard-wrap > .fb-bar {
@@ -2432,7 +2439,8 @@ body:not(.theme-night) .interval-feedback .ifb-right {
     overflow: visible !important;
   }
   .fretboard-wrap.cam-focused .fretboard-svg,
-  #posView .fretboard-svg {
+  #posView .fretboard-svg,
+  body.hide-string-gutter .fretboard-svg {
     width: 100% !important;
   }
   .fretboard-svg .board-svg {

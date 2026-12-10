@@ -1053,12 +1053,17 @@ body.theme-night:not(.on-home) .mob-star-flare.f-top-r {
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.96), 0 0 2px rgba(0, 0, 0, 0.92) !important;
   }
 
+  body.hide-string-gutter .luthier-string-gutter {
+    display: none !important;
+  }
   .fretboard-svg {
     width: calc(100% - 22px) !important;
     min-height: 132px !important;
   }
   .fretboard-wrap.cam-focused .fretboard-svg,
-  #posView .fretboard-svg {
+  #posView .fretboard-svg,
+  body.hide-string-gutter .fretboard-wrap:not([data-cam="high"]) .fretboard-svg,
+  body.hide-string-gutter .fretboard-wrap[data-cam="high"].mob-fit-overview .fretboard-svg {
     width: 100% !important;
   }
 

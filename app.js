@@ -120,6 +120,7 @@
     autoStartOnNext: true,  // \u70B9\u201C\u4E0B\u4E00\u9898 / Enter\u201D\u540E\uFF1A\u76F4\u63A5\u5F00\u59CB\u5012\u8BA1\u65F6\uFF08\u4E0D\u7528\u518D\u70B9\u5F00\u59CB\uFF09
     autoNextOnCorrect: false, // \u7B54\u5BF9\u540E\u81EA\u52A8\u8FDB\u5165\u4E0B\u4E00\u9898\u5E76\u76F4\u63A5\u5F00\u59CB\u8BA1\u65F6
     debugMode: false,       // \u662F\u5426\u663E\u793A\u9876\u90E8\u8C03\u8BD5\u680F
+    showOpenStrings: true,  // \u662F\u5426\u5728\u6307\u677F\u6700\u5DE6\u4FA7\u663E\u793A\u7A7A\u5F26\u97F3\u540D\uFF08e B G D A E\uFF09
     autoPlay: true,
     /* \u58F0\u97F3\u6309\u6A21\u5F0F\u72EC\u7ACB\uFF1A\u6BCF\u4E2A\u6A21\u5F0F\u5404\u6709\u4E00\u5BF9 muted / volume\uFF08\u89C1 SOUND_FIELDS\uFF09\u3002
        \u4E0B\u9762\u8FD9\u4E24\u4E2A\u53EA\u662F\u517C\u5BB9\u5B57\u6BB5\uFF0C\u6C38\u8FDC\u7B49\u4E8E\u300C\u5F53\u524D\u6A21\u5F0F\u300D\u7684\u90A3\u4E00\u5BF9\uFF08\u89C1 syncLegacySound\uFF09\uFF0C
@@ -8644,10 +8645,11 @@
       b.classList.toggle('active', ocInf ? b.dataset.n === 'inf' : Number(b.dataset.n) === oc);
     });
     $('#optionRange').classList.toggle('off', ocInf);
-    // \u5347\u964D\u8C03\u591A\u9009 / \u8C03\u8BD5\u680F
+    // \u5347\u964D\u8C03\u591A\u9009 / \u8C03\u8BD5\u680F / \u5DE6\u4FA7\u7A7A\u5F26\u97F3\u540D
     syncAccidentalUI();
     if ($('#debugModeSet')) $('#debugModeSet').checked = !!s.debugMode;
     applyDebugMode();
+    applyOpenStringLabels();
     $('#pauseWrong').checked = pauseOnWrongFor(curMode);
     /* \u63A8\u8FDB\u5F00\u5173\uFF08\u97F3\u540D\u4E0E\u627E\u4F4D\u7F6E\u5728 #sec-practice \u5404\u81EA\u540C\u6B65\uFF0C\u548C\u5F26\u4E0E\u97F3\u7A0B\u5728\u4E13\u5C5E\u5206\u533A\u540C\u6B65\uFF09 */
     const pushOn = pushSettingsForCurrentMode();
@@ -10129,6 +10131,22 @@
     }
     syncPosDebugSeg();
     syncDebugBar();
+  }
+
+  /* \u6307\u677F\u5DE6\u4FA7\u7A7A\u5F26\u97F3\u540D\uFF08e B G D A E\uFF09\u663E\u9690\u63A7\u5236\uFF08\u5168\u5C40\u751F\u6548\uFF1B\u627E\u4F4D\u7F6E\u6A21\u5F0F\u7531 CSS \u59CB\u7EC8\u9690\u85CF\u4EE5\u9632\u900F\u9898\uFF09 */
+  function applyOpenStringLabels() {
+    const show = store.settings.showOpenStrings !== false;
+    document.body.classList.toggle('hide-string-gutter', !show);
+    try { localStorage.setItem('luthier25d-open-strings', show ? '1' : '0'); } catch (e) {}
+    document.querySelectorAll('.show-open-strings-set').forEach((el) => {
+      el.checked = show;
+    });
+    if (typeof boardSvg !== 'undefined' && boardSvg.loaded) {
+      boardSvg.resize();
+      if (window.luthierFx && typeof window.luthierFx.wake === 'function') {
+        window.luthierFx.wake();
+      }
+    }
   }
 
   function syncPosDebugSeg() {
@@ -12211,6 +12229,15 @@
       store.settings.debugMode = e.target.checked;
       save();
       applyDebugMode();
+    });
+
+    /* \u2014\u2014 \u8BBE\u7F6E\uFF1A\u6307\u677F\u5DE6\u4FA7\u7A7A\u5F26\u97F3\u540D\uFF08e B G D A E\uFF09\u663E\u9690 \u2014\u2014 */
+    document.querySelectorAll('.show-open-strings-set').forEach((inp) => {
+      inp.addEventListener('change', (e) => {
+        store.settings.showOpenStrings = !!e.target.checked;
+        save();
+        applyOpenStringLabels();
+      });
     });
 
     /* \u2014\u2014 \u8BBE\u7F6E\uFF1A\u627E\u4F4D\u7F6E\u6A21\u5F0F \u2014\u2014 */

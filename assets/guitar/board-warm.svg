@@ -67,11 +67,30 @@
       <stop offset="50%" stop-color="#3b2316"/>
       <stop offset="100%" stop-color="#24140c"/>
     </linearGradient>
-    <linearGradient id="chromeTuner" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="45%" stop-color="#e2e4e8"/>
-      <stop offset="100%" stop-color="#9ca0a8"/>
+    <linearGradient id="chromeTuner" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#3a404a"/>
+      <stop offset="16%" stop-color="#b8c0cc"/>
+      <stop offset="30%" stop-color="#ffffff"/>
+      <stop offset="44%" stop-color="#dce2eb"/>
+      <stop offset="56%" stop-color="#5a626e"/>
+      <stop offset="72%" stop-color="#2a2f37"/>
+      <stop offset="86%" stop-color="#9ba4b2"/>
+      <stop offset="100%" stop-color="#383e47"/>
     </linearGradient>
+    <linearGradient id="tunerStem" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e2127"/>
+      <stop offset="22%" stop-color="#8c94a1"/>
+      <stop offset="42%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#646b77"/>
+      <stop offset="82%" stop-color="#262a31"/>
+      <stop offset="100%" stop-color="#15181c"/>
+    </linearGradient>
+    <radialGradient id="tunerPost" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="38%" stop-color="#d6dce5"/>
+      <stop offset="72%" stop-color="#59606c"/>
+      <stop offset="100%" stop-color="#23272e"/>
+    </radialGradient>
     <linearGradient id="strapChrome" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#3c3935"/>
       <stop offset="15%" stop-color="#84817c"/>
@@ -152,29 +171,41 @@
      style="display:inline"
      transform="rotate(0.32596,1491.72,1611.5)">
     <path
-       style="fill:url(#chromeTuner);fill-opacity:1;stroke:none"
+       style="fill:url(#chromeTuner);fill-opacity:1;stroke:#252930;stroke-width:2.2;stroke-linejoin:round"
        d="m 1274.1228,313.59649 -22.5877,0.4386 -10.5263,-47.14912 -37.9386,0.21929 -9.2105,44.07895 -0.4386,40.13158 11.1842,48.02632 36.6228,-0.6579 10.307,-48.46491 24.5614,-0.2193 z"
        id="path7" />
     <path
-       style="fill:url(#chromeTuner);fill-opacity:1;stroke:none"
+       style="fill:url(#chromeTuner);fill-opacity:1;stroke:#252930;stroke-width:2.2;stroke-linejoin:round"
        d="m 1286.8421,541.22807 -25.8772,0.4386 -10.0877,-46.49123 -38.5965,0.4386 -9.2105,48.24561 0.4386,36.84211 10.9649,46.05263 36.8421,-0.8772 9.6491,-48.24561 h 28.9474 z"
        id="path8" />
     <path
-       style="fill:url(#chromeTuner);fill-opacity:1;stroke:none"
+       style="fill:url(#chromeTuner);fill-opacity:1;stroke:#252930;stroke-width:2.2;stroke-linejoin:round"
        d="m 1222.3684,723.24562 38.1579,-0.4386 9.2105,46.49123 h 29.8246 l 1.7544,37.2807 h -31.579 l -9.6491,48.68421 -36.8421,-0.4386 -10.0877,-44.29824 -0.4386,-40.35088 z"
        id="path9" />
     <path
-       style="fill:url(#chromeTuner);fill-opacity:1;stroke:none"
+       style="fill:url(#chromeTuner);fill-opacity:1;stroke:#252930;stroke-width:2.2;stroke-linejoin:round"
        d="m 1695.1754,310.96491 h 23.6843 l 9.2105,-45.61403 37.2807,-0.8772 10.9649,46.05264 1.3158,39.91228 -10.9649,46.27193 -38.1579,-0.4386 -9.4298,-49.3421 -25,0.21929 z"
        id="path10" />
     <path
-       style="fill:url(#chromeTuner);fill-opacity:1;stroke:none"
+       style="fill:url(#chromeTuner);fill-opacity:1;stroke:#252930;stroke-width:2.2;stroke-linejoin:round"
        d="m 1721.2719,492.10526 h 37.5 l 10.3071,44.29825 0.8771,41.66667 -10.9649,46.49123 -36.6228,-0.4386 -10.9649,-48.68421 -27.6316,0.2193 2.4123,-36.18421 24.3421,-0.2193 z"
        id="path11" />
     <path
-       style="fill:url(#chromeTuner);fill-opacity:1;stroke:none"
+       style="fill:url(#chromeTuner);fill-opacity:1;stroke:#252930;stroke-width:2.2;stroke-linejoin:round"
        d="m 1713.3772,720.17544 h 38.3772 l 10.0877,45.61404 0.4386,38.81579 -10.5263,47.14912 -37.7193,0.2193 -9.6491,-48.68421 h -30.7018 l 1.9737,-36.40351 28.0702,0.87719 z"
        id="path12" />
+    <rect x="1251" y="318" width="23.5" height="30" rx="3" fill="url(#tunerStem)" opacity="0.92"/>
+    <rect x="1253" y="316" width="4.5" height="34" rx="1.5" fill="#252930" opacity="0.45"/>
+    <rect x="1261" y="545.5" width="27" height="28.799999999999997" rx="3" fill="url(#tunerStem)" opacity="0.92"/>
+    <rect x="1263" y="543.5" width="4.5" height="32.8" rx="1.5" fill="#252930" opacity="0.45"/>
+    <rect x="1270" y="773.3" width="30" height="29.200000000000003" rx="3" fill="url(#tunerStem)" opacity="0.92"/>
+    <rect x="1272" y="771.3" width="4.5" height="33.2" rx="1.5" fill="#252930" opacity="0.45"/>
+    <rect x="1694" y="315" width="24.5" height="28.200000000000003" rx="3" fill="url(#tunerStem)" opacity="0.92"/>
+    <rect x="1712.5" y="313" width="4.5" height="32.2" rx="1.5" fill="#252930" opacity="0.45"/>
+    <rect x="1685" y="542.8" width="25" height="28.200000000000003" rx="3" fill="url(#tunerStem)" opacity="0.92"/>
+    <rect x="1704" y="540.8" width="4.5" height="32.2" rx="1.5" fill="#252930" opacity="0.45"/>
+    <rect x="1675" y="770.6" width="28.5" height="28.4" rx="3" fill="url(#tunerStem)" opacity="0.92"/>
+    <rect x="1697.5" y="768.6" width="4.5" height="32.4" rx="1.5" fill="#252930" opacity="0.45"/>
   </g>
   <g
      id="layer19"
@@ -447,107 +478,112 @@
      style="display:inline"
      transform="rotate(0.32596,1491.72,1611.5)">
     <path
-       style="fill:url(#chromeTuner);fill-opacity:1;stroke:none"
+       style="fill:url(#chromeTuner);fill-opacity:1;stroke:#252930;stroke-width:2;stroke-linejoin:round"
        d="m 1361.1806,312.3055 21.0891,5.27228 14.5763,14.88646 5.8926,20.15875 -4.9622,19.84861 -16.127,16.43713 -21.0891,5.58242 -19.8486,-5.58242 -14.2662,-13.33579 -5.5824,-20.77901 4.9621,-22.01955 15.5067,-15.1966 z"
        id="path31" />
     <path
-       style="fill:url(#chromeTuner);fill-opacity:1;stroke:none"
+       style="fill:url(#chromeTuner);fill-opacity:1;stroke:#252930;stroke-width:2;stroke-linejoin:round"
        d="m 1371.415,540.87466 19.2283,4.65202 16.127,15.19659 5.2723,19.22835 -4.9621,20.46888 -15.5068,16.43713 -19.5384,4.96215 -20.4689,-5.58242 -15.1966,-13.64592 -6.2027,-20.77902 5.5824,-20.46888 14.8865,-15.19659 z"
        id="path32" />
     <path
-       style="fill:url(#chromeTuner);fill-opacity:1;stroke:none"
+       style="fill:url(#chromeTuner);fill-opacity:1;stroke:#252930;stroke-width:2;stroke-linejoin:round"
        d="m 1379.7886,768.51342 22.95,5.89256 13.3358,14.26619 5.2723,19.84861 -4.9622,20.46888 -15.1966,15.81686 -22.9499,4.65202 -17.0574,-4.65202 -14.8865,-14.88645 -6.5128,-19.84862 5.2723,-20.77901 14.2661,-14.88646 z"
        id="path33" />
     <path
-       style="fill:url(#chromeTuner);fill-opacity:1;stroke:none"
+       style="fill:url(#chromeTuner);fill-opacity:1;stroke:#252930;stroke-width:2;stroke-linejoin:round"
        d="m 1594.4017,766.96275 20.4689,5.58242 15.5067,15.1966 5.5825,19.84861 -5.2723,20.15874 -14.8865,15.1966 -21.7094,5.89255 -18.6081,-4.96215 -16.127,-14.57632 -5.5824,-20.77902 5.2723,-21.08915 13.3358,-13.95605 z"
        id="path34" />
     <path
-       style="fill:url(#chromeTuner);fill-opacity:1;stroke:none"
+       style="fill:url(#chromeTuner);fill-opacity:1;stroke:#252930;stroke-width:2;stroke-linejoin:round"
        d="m 1600.9146,538.70372 20.779,5.27229 14.5763,13.95605 6.5128,22.01956 -5.2723,19.84861 -15.1965,15.19659 -20.7791,6.20269 -19.2283,-4.96215 -16.127,-15.81686 -5.8926,-19.84862 6.5129,-21.39928 16.127,-14.57632 c 0,0 16.4371,-6.20269 17.9878,-5.89256 z"
        id="path35" />
     <path
-       style="fill:url(#chromeTuner);fill-opacity:1;stroke:none"
+       style="fill:url(#chromeTuner);fill-opacity:1;stroke:#252930;stroke-width:2;stroke-linejoin:round"
        d="m 1609.2882,310.75482 19.5385,5.89256 14.8864,14.88646 6.5129,20.15874 -4.9622,19.84862 -15.8169,16.43713 -20.1587,4.65202 -20.779,-4.65202 -14.8865,-15.50673 -5.8925,-20.46888 5.5824,-20.15875 15.1966,-15.19659 z"
        id="path36" />
+    <circle cx="1362.1108" cy="347.04056" r="25.5" fill="none" stroke="#252930" stroke-opacity="0.45" stroke-width="2.2"/>
+    <circle cx="1608.6967" cy="346.56351" r="25.5" fill="none" stroke="#252930" stroke-opacity="0.45" stroke-width="2.2"/>
+    <circle cx="1371.9495" cy="574.81622" r="25.5" fill="none" stroke="#252930" stroke-opacity="0.45" stroke-width="2.2"/>
+    <circle cx="1602.715" cy="574.5" r="25.5" fill="none" stroke="#252930" stroke-opacity="0.45" stroke-width="2.2"/>
+    <circle cx="1380.356" cy="803.05194" r="25.5" fill="none" stroke="#252930" stroke-opacity="0.45" stroke-width="2.2"/>
+    <circle cx="1595.1267" cy="801.72327" r="25.5" fill="none" stroke="#252930" stroke-opacity="0.45" stroke-width="2.2"/>
   </g>
   <g
      id="layer16"
      style="display:inline"
      transform="rotate(0.32596,1491.72,1611.5)">
-    <circle
-       style="fill:#d6d9d9;fill-opacity:1;stroke:none"
-       id="path37"
-       cx="1362.1108"
-       cy="347.04056"
-       r="16.995171" />
-    <circle
-       style="fill:#d6d9d9;fill-opacity:1;stroke:none"
-       id="path37-8"
-       cx="1608.6967"
-       cy="346.56351"
-       r="16.995171" />
-    <circle
-       style="fill:#d6d9d9;fill-opacity:1;stroke:none"
-       id="path37-1"
-       cx="1371.9495"
-       cy="574.81622"
-       r="16.995171" />
-    <circle
-       style="fill:#d6d9d9;fill-opacity:1;stroke:none"
-       id="path37-2"
-       cx="1602.715"
-       cy="574.5"
-       r="16.995171" />
-    <circle
-       style="fill:#d6d9d9;fill-opacity:1;stroke:none"
-       id="path37-2-2"
-       cx="1380.356"
-       cy="803.05194"
-       r="16.995171" />
-    <circle
-       style="fill:#d6d9d9;fill-opacity:1;stroke:none"
-       id="path37-2-6"
-       cx="1595.1267"
-       cy="801.72327"
-       r="16.995171" />
+    <circle id="path37" cx="1362.1108" cy="347.04056" r="17.2" fill="url(#tunerPost)" stroke="#252930" stroke-width="2"/>
+    <circle cx="1362.1108" cy="347.04056" r="5.2" fill="#1a1d22" opacity="0.82"/>
+    <circle id="path37-8" cx="1608.6967" cy="346.56351" r="17.2" fill="url(#tunerPost)" stroke="#252930" stroke-width="2"/>
+    <circle cx="1608.6967" cy="346.56351" r="5.2" fill="#1a1d22" opacity="0.82"/>
+    <circle id="path37-1" cx="1371.9495" cy="574.81622" r="17.2" fill="url(#tunerPost)" stroke="#252930" stroke-width="2"/>
+    <circle cx="1371.9495" cy="574.81622" r="5.2" fill="#1a1d22" opacity="0.82"/>
+    <circle id="path37-2" cx="1602.715" cy="574.5" r="17.2" fill="url(#tunerPost)" stroke="#252930" stroke-width="2"/>
+    <circle cx="1602.715" cy="574.5" r="5.2" fill="#1a1d22" opacity="0.82"/>
+    <circle id="path37-2-2" cx="1380.356" cy="803.05194" r="17.2" fill="url(#tunerPost)" stroke="#252930" stroke-width="2"/>
+    <circle cx="1380.356" cy="803.05194" r="5.2" fill="#1a1d22" opacity="0.82"/>
+    <circle id="path37-2-6" cx="1595.1267" cy="801.72327" r="17.2" fill="url(#tunerPost)" stroke="#252930" stroke-width="2"/>
+    <circle cx="1595.1267" cy="801.72327" r="5.2" fill="#1a1d22" opacity="0.82"/>
   </g>
   <g
      id="layer17"
      style="display:inline"
      transform="rotate(0.32596,1491.72,1611.5)">
+    <!-- 顶部徽标：展翼木灵冠（飞鸟双翼 + 珍珠菱形徽心与暖金内芯） -->
     <path
-       style="fill:#b4b4b8;fill-opacity:1;stroke:none"
-       d="m 1499.1904,428.91609 28.8425,4.03175 -15.5067,31.94386 -17.9878,19.84861 -3.7216,-1.24054 8.3736,-23.26009 z"
-       id="path38" />
+       id="path41"
+       fill="url(#pearlInlay)"
+       d="M 1473,245 Q 1442,216 1400,225 Q 1421,243 1447,251 Q 1424,254 1409,264 Q 1441,266 1471,257 Z" />
     <path
-       style="fill:#b4b4b8;fill-opacity:1;stroke:none"
-       d="m 1442.7459,432.6377 30.0831,-3.72161 0.3101,29.46278 7.7534,25.1209 -2.1709,1.86081 -18.298,-18.29794 z"
-       id="path39" />
+       id="path42"
+       fill="url(#pearlInlay)"
+       d="M 1496,245 Q 1527,216 1569,225 Q 1548,243 1522,251 Q 1545,254 1560,264 Q 1528,266 1498,257 Z" />
     <path
-       style="fill:#b4b4b8;fill-opacity:1;stroke:none"
-       d="m 1502.2918,490.943 18.2979,8.9939 -13.6459,13.95606 -5.2723,20.77901 -3.7216,25.74117 -7.7534,287.80486 -4.0317,0.31014 -11.1649,-289.0454 -4.0317,-26.05131 -5.8926,-19.22834 -13.956,-14.26619 18.6081,-8.9939 10.8547,18.91821 5.2722,19.53847 7.1331,-20.46888 z"
-       id="path40" />
+       id="path48"
+       fill="url(#pearlInlay)"
+       d="M 1484.5,196 L 1495,216 L 1484.5,227 L 1474,216 Z" />
     <path
-       style="fill:#b4b4b8;fill-opacity:1;stroke:none"
-       d="m 1526.7544,198.46491 21.2719,29.60527 -3.0702,6.57894 14.2544,12.9386 -20.3947,47.80702 -29.8246,13.15789 -32.0175,-0.65789 7.6754,-15.13158 h -51.7544 L 1475,200 Z"
-       id="path41" />
+       id="path49"
+       fill="url(#pearlInlay)"
+       d="M 1484.5,231 L 1501,254 L 1484.5,299 L 1468,254 Z" />
     <path
-       style="fill:#b4b4b8;fill-opacity:1;stroke:none"
-       d="m 1452.4123,206.35965 16.6667,-5.92105 -41.6667,92.32456 -11.4035,-8.11404 z"
-       id="path42" />
+       id="path50"
+       fill="#d89742"
+       d="M 1484.5,244 L 1491,254 L 1484.5,264 L 1478,254 Z" />
     <path
-       style="fill:#000000;fill-opacity:1;stroke:none"
-       d="m 1495.8333,209.53947 24.1228,-0.54824 14.4737,21.27193 -22.2587,-0.2193 -22.6974,51.09649 -3.6184,1.42544 -23.0263,0.10965 z"
-       id="path48" />
+       id="path50-hi"
+       fill="#ffebb8"
+       d="M 1484.5,246 L 1488.5,253 L 1484.5,257 L 1480.5,253 Z" />
+    <!-- 中部花纹：流羽燕尾花枝（对称飞羽 + 金芯水滴 + 镂空长尾） -->
     <path
-       style="fill:#000000;fill-opacity:1;stroke:none"
-       d="m 1524.0132,239.91228 8.2785,-0.10965 -14.0351,31.35965 -10.2522,4.22149 z"
-       id="path49" />
+       id="path38"
+       fill="url(#pearlInlay)"
+       d="M 1481,472 Q 1456,434 1435,392 Q 1458,396 1474,418 Q 1479,436 1483,466 Z" />
     <path
-       style="fill:#000000;fill-opacity:1;stroke:none"
-       d="m 1540.1316,244.29825 8.3333,7.89473 -15.1316,36.29386 -22.1491,9.53948 -13.2675,-0.2193 5.5921,-12.06141 21.6009,-7.45614 z"
-       id="path50" />
+       id="path39"
+       fill="url(#pearlInlay)"
+       d="M 1491,472 Q 1516,434 1537,392 Q 1514,396 1498,418 Q 1493,436 1489,466 Z" />
+    <path
+       id="path38-seed"
+       fill="#d89742"
+       d="M 1486,412 Q 1494,432 1486,456 Q 1478,432 1486,412 Z" />
+    <path
+       id="path38-seed-hi"
+       fill="#ffebb8"
+       d="M 1485.8,418 Q 1490.2,431 1485.8,444 Q 1481.6,431 1485.8,418 Z" />
+    <path
+       id="path40"
+       fill="url(#pearlInlay)"
+       fill-rule="evenodd"
+       d="M 1486.4,474 Q 1508,494 1522,494 Q 1506,520 1497,556 L 1488.8,886 L 1476,556 Q 1467,520 1450,494 Q 1464,494 1486.4,474 Z M 1486.4,485 L 1492,508 L 1486.4,536 L 1480.8,508 Z" />
+    <path
+       id="path40-gem"
+       fill="#d89742"
+       d="M 1486.5,498 L 1490.2,512 L 1486.5,528 L 1482.8,512 Z" />
+    <path
+       id="path40-gem-hi"
+       fill="#ffebb8"
+       d="M 1486.4,501 L 1488.8,511 L 1486.4,517 L 1484,511 Z" />
   </g>
   <g
      id="layer20"

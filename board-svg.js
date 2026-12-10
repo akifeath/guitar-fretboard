@@ -83,7 +83,7 @@ const boardSource = { dark: null, warm: null, error: null };
 const STAGE_DEF_IDS = [
   'bodyWood', 'spruceGrain', 'bodySheen', 'rosewoodBoard', 'rosewoodGrain',
   'metalFret', 'boneNut', 'pearlInlay', 'soundholeDeep', 'tortoiseGuard',
-  'ebonyBridge', 'chromeTuner', 'strapChrome', 'strapStem', 'strapFelt', 'strapShadow',
+  'ebonyBridge', 'chromeTuner', 'tunerStem', 'tunerPost', 'strapChrome', 'strapStem', 'strapFelt', 'strapShadow',
 ];
 
 const boardSvg = {

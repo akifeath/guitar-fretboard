@@ -66,6 +66,9 @@
     if (s === 'warm' || s === 'night') t = s;
   } catch (e) {}
   if (t === 'night') b.classList.add('theme-night');
+  try {
+    if (localStorage.getItem('luthier25d-open-strings') === '0') b.classList.add('hide-string-gutter');
+  } catch (e) {}
   b.classList.add('on-home');
 })();
 </script>
@@ -938,6 +941,11 @@
           <label class="toggle big"><input type="checkbox" id="autoSection" checked /><span>改变范围 / 弦选择后立即开始新一轮</span></label>
           <p class="field-tip" data-scope="pos">找位置模式独立保存这组开关（玩法 A / B 共用），不会改动音名或和弦模式的设置。</p>
         </div>
+        <div class="field" data-scope="note">
+          <label>指板显示</label>
+          <label class="toggle big"><input type="checkbox" id="showOpenStringsSet" class="show-open-strings-set" checked /><span>显示左侧空弦音名（e B G D A E）</span></label>
+          <p class="field-tip">关闭后隐藏指板最左侧的六弦空弦音名标识，全模式生效（找位置模式默认始终隐藏以防透题）。</p>
+        </div>
       </section>
 
       <!-- ========== 和弦模式 ==========
@@ -1176,6 +1184,11 @@
           <label class="toggle big"><input type="checkbox" id="chordClickSoundSet" checked /><span>在指板上按下一个音就播放它的声音（取消该弦不发声）</span></label>
           <p class="field-tip">只影响答题中自己点格子的声音。出题自动播放、揭晓播放、手动试听各自另有开关，不受这一项影响。</p>
         </div>
+        <div class="field" data-scope="chord">
+          <label>指板显示</label>
+          <label class="toggle big"><input type="checkbox" id="chordShowOpenStringsSet" class="show-open-strings-set" checked /><span>显示左侧空弦音名（e B G D A E）</span></label>
+          <p class="field-tip">关闭后隐藏指板最左侧的六弦空弦音名标识，全模式生效（找位置模式默认始终隐藏以防透题）。</p>
+        </div>
 
         <!-- 「出题时试听」「作答后播放」「答题中试听」「揭晓方式」都已按玩法拆进
              #chordASettings / #chordBSettings（策划书 §4.8：字段前缀隔离）。
@@ -1368,6 +1381,11 @@
           </div>
           <label class="toggle big" style="margin-top:10px"><input type="checkbox" id="intervalListenDuringSet" checked /><span>答题中允许重听起点音</span></label>
           <p class="field-tip">答题前<b>只播放起点音</b>，提交后会播放完整正确音程（答对答错都播）。</p>
+        </div>
+        <div class="field" data-scope="interval">
+          <label>指板显示</label>
+          <label class="toggle big"><input type="checkbox" id="intervalShowOpenStringsSet" class="show-open-strings-set" checked /><span>显示左侧空弦音名（e B G D A E）</span></label>
+          <p class="field-tip">关闭后隐藏指板最左侧的六弦空弦音名标识，全模式生效（找位置模式默认始终隐藏以防透题）。</p>
         </div>
 
       </section>
